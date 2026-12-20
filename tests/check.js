@@ -47,4 +47,22 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
     for(let i=0;i<400;i++){const q=M.gen(s,'Max');const right=q.choices.filter(c=>val(c)===val(q.answer));if(right.length!==1)out.push(`${pre}/${k}: ${q.q} answer ${q.answer} choices ${q.choices}`);if(new Set(q.choices).size!==q.choices.length)out.push(`${pre}/${k}: duplicate choices ${q.choices}`);if(!q.steps||q.steps.length<1)out.push(`${pre}/${k}: no hints`);
      if(k==='story'&&s.max<=20&&(+q.answer>Math.max(20,s.max)))out.push(`${pre}/story too big ${q.q}`)}}}return out.slice(0,10)});
   r.forEach(x=>bad('generator: '+x));console.log('generators checked');await ctx.close()}
+ // reading challenges: each one opens, takes the right answer, and finishes
+ {const ctx=await b.newContext();const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto(PAGE);
+  const raw=fs.readFileSync(path.join(__dirname,'saves','v3.4-rich.json'),'utf8');await pg.evaluate(v=>{localStorage.clear();localStorage.setItem('maxellie.craft.v2',v)},raw);await pg.reload();
+  const info=await pg.evaluate(()=>{const M=window.__MEC,p=M.DB().profiles.max;M.setCur('max');['r.cvc.a','r.cvc.i','r.cvc.o','r.cvc.u','r.cvc.e','r.dig','r.blend','r.vce','r.vt','r.rc','r.dip'].forEach(k=>p.skills[k]={log:[],state:'practicing'});p.learn.reading.placed=true;
+   const bad=[];Object.values(M.RW).forEach(x=>{if(!x.emo||/[a-z]/i.test(x.emo))bad.push(x.w)});const emo={};Object.values(M.RW).forEach(x=>{(emo[x.emo]=emo[x.emo]||[]).push(x.w)});Object.entries(emo).forEach(([e,ws])=>{if(ws.length>1)bad.push('same picture: '+ws)});
+   for(let i=0;i<200;i++){const s=M.wordSet(p,'r.cvc.a');if(new Set(s.choices.map(c=>c.emo)).size!==s.choices.length)bad.push('repeat picture in a set')}return bad});
+  info.forEach(x=>bad('reading words: '+x));
+  for(const kind of ['askPassword','askBuild','askChain','askSilly','askHeart','askRune']){
+   await pg.evaluate(k=>{window.__done=undefined;window.__MEC.read[k]('Test',{cancel:1},ok=>{window.__done=ok})},kind);await pg.waitForTimeout(200);
+   for(let step=0;step<40&&(await pg.evaluate(()=>window.__done===undefined));step++){
+    const did=await pg.evaluate(()=>{const m=document.querySelector('#modal');const btn=(sel)=>{const e=m.querySelector(sel);if(e&&!e.disabled){e.click();return true}return false};
+     const rw=m.querySelectorAll('.rword');const word=rw.length?[...rw[rw.length-1].querySelectorAll('.gph')].map(e=>e.dataset.g==='e*'?'e':e.dataset.g).join(''):null;
+     if(m.querySelector('.cb.pic')&&word&&!m.querySelector('#slot'))return btn(`.cb.pic[data-v="${word}"]`)||btn('.cb.pic:not(:disabled)');
+     if(m.querySelector('.tile2')&&!m.querySelector('#slot')&&!m.querySelector('#tl')){const pl=[...m.querySelectorAll('.plank')],at=pl.findIndex(x=>!x.classList.contains('on'));const emo=m.querySelector('.bigemo').textContent,w=Object.values(window.__MEC.RW).find(x=>x.emo===emo).w,gs=window.__MEC.graphs(w).map(g=>g==='e*'?'e':g);const t=[...m.querySelectorAll('.tile2:not(:disabled)')].find(x=>x.textContent===gs[at]);if(t){t.click();return true}return btn('.tile2:not(:disabled)')}
+     if(m.querySelector('#tl'))return btn('#tl');if(/Level \d+!|is level/.test(m.textContent))return btn('.btn');return btn('.cb:not(:disabled)')||btn('.cut')||btn('.tile2:not(:disabled)')});
+    await pg.waitForTimeout(did?700:400)}
+   const d=await pg.evaluate(()=>window.__done);if(d===undefined)bad(`${kind} never finished`);await pg.evaluate(()=>{document.querySelector('#modal').classList.add('hide')})}
+  errs.forEach(e=>bad('reading page error: '+e));console.log('reading challenges checked');await ctx.close()}
  await b.close();console.log(fails?`\n${fails} problem(s) found`:'\nAll checks passed');process.exit(fails?1:0)})();

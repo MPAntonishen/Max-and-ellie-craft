@@ -287,6 +287,14 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .plank.on{border:3px solid #a8743f;background:#8a5a2b}
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.cb.tile2{min-width:76px;font-size:36px;text-transform:none}.cb.tile2.used{opacity:.35}
 .cb.tile2.shake{animation:wob .35s}@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.chain{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0}.chain>div{text-align:center}.chain .rword{margin:6px 0}.chain .arrow{font-size:40px;color:var(--gold)}
+.gph.slot{border:3px dashed var(--gold);color:var(--gold)}
+.scroll{background:#f3e2b8;color:#3a2a12;border-radius:10px;padding:18px 22px;font:900 40px/1.3 Nunito,system-ui,sans-serif;margin:10px auto 16px;max-width:620px;box-shadow:inset 0 0 0 4px #c9a66b}
+.sw{border-radius:6px;padding:0 4px;transition:background .15s}.sw.lit{background:#ffcf3f}
+.cb.hw{font-size:38px;text-transform:none}.heart{color:#ff6fae;text-decoration:underline wavy #ff6fae}
+.rune{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font:900 52px/1 Nunito,system-ui,sans-serif;color:#d07bff;text-shadow:0 0 12px rgba(208,123,255,.6)}
+.rune .cut{width:26px;height:64px;border:0;background:repeating-linear-gradient(to bottom,rgba(255,207,63,.55) 0 6px,transparent 6px 12px) center/3px 100% no-repeat;border-radius:8px;cursor:pointer;position:relative}.rune .cut:hover{background:rgba(255,207,63,.35)}.rune .cut::after{content:"";position:absolute;inset:-4px -6px}
+.rune .chunk{background:#2a1f3a;border-radius:10px;padding:6px 12px;box-shadow:0 0 0 3px #6b4a9b}.rune .dot{margin:0 8px;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -515,7 +523,7 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
 /* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
-const APPVER='3.7',PRE='maxellie.craft.pre.';
+const APPVER='3.8',PRE='maxellie.craft.pre.';
 let preRaw=null;
 if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
@@ -601,7 +609,7 @@ function track(q,ok,hints,secs,v,e6){const p=P(),id=skillOf(q),cat=q.cat;let k=p
  else if(k.state==='practicing'){if(L.length>=5&&firsts(5)<=2)k.state='learning';else if(L.length>=15&&firsts(15)>=13&&days(15)>=3){k.state='strong';k.step=0;k.due=t+REVIEW[0]}}
  else if(k.state==='strong'&&t>=(k.due||0)){if(ok){k.step=Math.min(REVIEW.length-1,(k.step||0)+1);k.due=t+REVIEW[k.step]}else{k.state='practicing';delete k.due}}
  save()}
-const SKN=id=>{const [d,c,x]=id.split('.');if(d==='m'){const nm={add:'Adding',sub:'Taking away',missing:'Missing numbers',compare:'Comparing numbers'}[c];if(nm)return `${nm} within ${x}`;if(c==='mult')return `${x} times table`;if(c==='div')return `Dividing by ${x}`;return CATS[c]?CATS[c].n:id}return (window.RSK&&RSK[id]&&RSK[id].n)||id};
+const SKN=id=>{const [d,c,x]=id.split('.');if(d==='m'){const nm={add:'Adding',sub:'Taking away',missing:'Missing numbers',compare:'Comparing numbers'}[c];if(nm)return `${nm} within ${x}`;if(c==='mult')return `${x} times table`;if(c==='div')return `Dividing by ${x}`;return CATS[c]?CATS[c].n:id}return (window.RSK&&RSK[id]&&RSK[id].n)||({'r.sent':'Reading sentences','r.heart':'Heart words (said, was, the)'})[id]||id};
 function progressHtml(p){const ids=Object.keys(p.skills).filter(id=>p.skills[id].log.length);
  const order={help:0,learning:1,practicing:2,strong:3};
  const rows=ids.map(id=>({id,k:p.skills[id],v:skillView(p.skills[id])})).sort((a,b)=>a.id[0]!==b.id[0]?(a.id<b.id?-1:1):order[a.v.cls]-order[b.v.cls]);
@@ -725,10 +733,88 @@ function askBuild(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retr
    fbk.textContent='Not that one. Say the word slowly. What sound comes next?';say(`Say ${w} slowly. What sound comes next?`,{raw:1})});
   const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
  render()}
+/* ---- Word Chain Mining: change one sound to make the next word ---- */
+function chainPairs(p,sk){const ok=new Set(unlocked(p)),out=[];const ws=Object.values(RW).filter(x=>ok.has(x.sk)&&x.sk!=='r.big');
+ for(const a of ws)for(const b of ws){if(a===b||a.emo===b.emo)continue;const ga=graphs(a.w),gb=graphs(b.w);if(ga.length!==gb.length)continue;const d=ga.map((g,i)=>g!==gb[i]?i:-1).filter(i=>i>=0);if(d.length===1&&ga[d[0]]!=='e*'&&gb[d[0]]!=='e*')out.push({a,b,i:d[0],from:ga[d[0]],to:gb[d[0]],sk:b.sk})}
+ const mine=out.filter(x=>x.sk===sk);return mine.length?mine:out}
+function askChain(title,opt,done){const p=P();let wrong=0,counted=false,retry=false;const sk0=pickRSkill(p);
+ if(!chainPairs(p,sk0).length)return askPassword(title,opt,done);
+ const render=()=>{const pr=pick(chainPairs(p,sk0)),ga=graphs(pr.a.w),gb=graphs(pr.b.w),t0=performance.now();let wq=0,over=false;
+  const V=['a','e','i','o','u','ee','ai','oa','oo','ow','oy','ar','or','ir'],pool=/^[aeiou]/.test(pr.to)?V:['b','c','d','f','g','h','l','m','n','p','r','s','t','sh','ch','ck','th'];
+  const ch=shuf([pr.to].concat(shuf(pool.filter(x=>x!==pr.to&&x!==pr.from)).slice(0,2)));
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try this chain.</p>':''}<p class="dim2">Change one sound to make the new word.</p>
+   <div class="chain"><div><span class="bigemo">${pr.a.emo}</span>${tileHtml(pr.a.w)}</div><span class="arrow">➜</span><div><span class="bigemo">${pr.b.emo}</span><div class="rword">${gb.map((g,i)=>i===pr.i?`<span class="gph slot" id="slot">?</span>`:`<span class="gph" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div></div></div>
+   <div class="tiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say(`This says ${pr.a.w}. Change one sound to make ${pr.b.w}.`,{raw:1}),150);
+  wireGph(mod);const fbk=$('#fbk');
+  mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===pr.to;
+   if(!counted){counted=true;track({cat:'read',skill:pr.sk,q:pr.b.w,answer:pr.b.w,kind:'chain'},ok,0,(performance.now()-t0)/1000,v,pr.i===0?'first sound':'aeiou'.includes(pr.to)?'vowel sound':pr.i===gb.length-1?'last sound':'blend or team')}
+   if(ok){over=true;$('#slot').textContent=v;$('#slot').classList.add('lit');say(pr.b.w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
+   wrong++;wq++;b.disabled=true;fbk.className='fb2 no';
+   if(wq>=2){over=true;$('#slot').textContent=pr.to;$('#slot').dataset.g=pr.to;fbk.innerHTML=`${esc(pr.a.w)} becomes ${esc(pr.b.w)}: ${esc(pr.from)} changes to ${esc(pr.to)}.<div class="mrow"><button class="btn go" id="tl" disabled>Try another chain</button></div>`;const rw=mod.querySelectorAll('.rword')[1];await blendShow(rw,pr.b.w);const tl=$('#tl');if(tl){tl.disabled=false;tl.onclick=()=>{retry=true;render()};tl.focus()}return}
+   fbk.textContent=`Not quite. Say ${pr.b.w} slowly. Which sound is new?`;say(`Say ${pr.b.w} slowly. Which sound is new?`,{raw:1})});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
+/* ---- Silly or True? short sentences made only of decodable words ---- */
+const ANIM={cat:['run','sit','nap','dig'],dog:['run','sit','nap','dig','swim'],pig:['run','sit','nap','dig'],rat:['run','dig','nap'],hen:['run','sit','nap'],fox:['run','dig','nap','swim'],duck:['swim','nap','sit'],frog:['hop','swim','sit'],crab:['dig','swim'],bug:['sit','dig']};
+const THINGS=['cup','pot','box','bed','hat','pen','bus','van','mop','sock','rock','drum','tent'];
+const VERBS=['run','sit','nap','dig','swim','hop'];
+const SENT=[['The sun is hot.',1],['A fish can swim.',1],['A duck can quack.',1],['A hen has an egg.',1],['A frog can hop.',1],['A crab can dig.',1],['A dog can run.',1],['A pig can nap.',1],
+ ['A fish can run.',0],['The sun is wet.',0],['A rock can sing.',0],['A cup can jump.',0],['A dog has six legs.',0],['A bus can swim.',0],['A sock can hop.',0],['A bed can run.',0],['A hat can dig.',0],['A drum can nap.',0]];
+function sentence(){if(Math.random()<.5){const [t,ok]=pick(SENT);return{t,ok:!!ok}}if(Math.random()<.5){const a=pick(Object.keys(ANIM));return{t:`A ${a} can ${pick(ANIM[a])}.`,ok:true}}return{t:`A ${pick(THINGS)} can ${pick(VERBS)}.`,ok:false}}
+function askSilly(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p));if(fi<RSEQ.indexOf('r.dig'))return askPassword(title,opt,done);
+ const ss=[];const seen=new Set();while(ss.length<3){const s1=sentence();if(!seen.has(s1.t)){seen.add(s1.t);ss.push(s1)}}let i=0,allFirst=true;const t0=performance.now();
+ const one=()=>{const s1=ss[i];let tried=false;
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Story Scroll ${i+1} of 3: read it. Is it true, or silly?</p><div class="scroll">${s1.t.split(' ').map(w=>`<span class="sw">${esc(w)}</span>`).join(' ')}</div>
+   <div class="ch"><button class="cb" data-v="1">✅ True</button><button class="cb" data-v="0">🤪 Silly</button></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  const fbk=$('#fbk');
+  mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(tried)return;tried=true;const ok=(b.dataset.v==='1')===s1.ok;mod.querySelectorAll('.cb').forEach(x=>x.disabled=true);
+   if(!ok)allFirst=false;
+   if(ok){b.classList.add('right');fbk.className='fb2';fbk.innerHTML=`<b class="yes">${s1.ok?'Yes, that\'s true!':'Ha, that\'s silly!'}</b>`;say(s1.t,{raw:1})}
+   else{fbk.className='fb2 no';fbk.innerHTML=`Let's read it together: "${esc(s1.t)}" That's ${s1.ok?'true':'silly'}!`;const ws=[...mod.querySelectorAll('.sw')];for(const w of ws){w.classList.add('lit');await sleep(450)}say(s1.t+(s1.ok?' That is true.':' That is silly.'),{raw:1});await sleep(900)}
+   await sleep(900);i++;if(i<3)return one();
+   if(!counted){counted=true;track({cat:'read',skill:'r.sent',q:ss.map(x=>x.t).join(' '),answer:''},allFirst,0,(performance.now()-t0)/1000,'',allFirst?'':'other')}
+   rDone(opt,done,allFirst,fbk)});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};let counted=false;
+ one()}
+/* ---- Heart Words: common words with a tricky part; hear it, find it ---- */
+const HEART=[['the','e'],['a','a'],['is','s'],['to','o'],['of','of'],['said','ai'],['was','as'],['you','ou'],['are','are'],['they','ey'],['what','a'],['have','e'],['do','o'],['one','one'],['two','wo'],['from','o'],['come','o'],['some','o'],['here','ere'],['there','ere'],['where','ere'],['could','oul'],['would','oul'],['who','wh']];
+const HLOOK={the:['then','she','he'],a:['at','an','I'],is:['it','in','his'],to:['too','go','do'],of:['off','on','if'],said:['sad','sand','sail'],was:['saw','wax','as'],you:['yes','your','yum'],are:['ear','art','car'],they:['then','the','them'],what:['that','wet','hat'],have:['hive','gave','had'],do:['go','to','dot'],one:['on','own','won'],two:['tow','too','twin'],from:['form','frog','for'],come:['cone','came','cub'],some:['same','sock','son'],here:['her','hear','hen'],there:['three','then','their'],where:['were','when','here'],could:['cold','cloud','cod'],would:['wood','world','wild'],who:['how','why','hop']};
+function askHeart(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p)),n=Math.min(HEART.length,8+fi*2),k=p.skills['r.heart'];
+ let wrong=0,counted=false;const [w,tricky]=pick(HEART.slice(0,n)),ch=shuf([w].concat(HLOOK[w])),t0=performance.now();let over=false;
+ const shown=w.replace(tricky,`<span class="heart">${tricky}</span>`);
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Heart word! Listen, then tap the word you hear.</p><div class="qrow">${spk(w,'')}<span class="dim2">Hear it again</span></div>
+  <div class="ch">${ch.map(c=>`<button class="cb hw" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+ setTimeout(()=>say(`Find the word: ${w}.`,{raw:1,force:1}),150);const fbk=$('#fbk');
+ mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
+  if(!counted){counted=true;track({cat:'read',skill:'r.heart',q:w,answer:w},ok,0,(performance.now()-t0)/1000,v,'heart word')}
+  if(ok||wrong>=1){over=true;mod.querySelectorAll('.cb').forEach(x=>{x.disabled=true;if(x.dataset.v===w){x.classList.add('right');x.innerHTML=shown}});
+   fbk.className=ok?'fb2':'fb2 no';fbk.innerHTML=`${ok?'<b class="yes">Yes!</b> ':''}<b>${esc(w)}</b>: the part with the heart is the tricky part to learn by heart.`;say(w,{raw:1});await sleep(1600);return rDone(opt,done,ok&&wrong===0,fbk)}
+  wrong++;b.disabled=true;fbk.className='fb2 no';fbk.textContent=`That says "${v}". Listen again!`;say(`That says ${v}. Listen again. ${w}.`,{raw:1})});
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}}
+Object.assign(ERRN,{'heart word':'Mixes up common tricky words','split':'Splits big words in the wrong place'});
+/* ---- Rune Reading: split a big word into chunks, then read it ---- */
+function askRune(title,opt,done){const p=P();if(RSEQ.indexOf(frontier(p))<RSEQ.indexOf('r.rc'))return askPassword(title,opt,done);
+ const w=pick(RSK['r.big'].words),T=RW[w],cut=T.parts[0].length,t0=performance.now();let wrong=0,stage=0,over=false,counted=false;
+ const letters=[...w];
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2" id="rh">Magic rune! Tap between two letters to split the big word into two chunks.</p>
+  <div class="rune" id="rune">${letters.map((c,i)=>`<span class="rl">${c}</span>${i<letters.length-1?`<button class="cut" data-c="${i+1}" aria-label="split here"></button>`:''}`).join('')}</div><div id="rp"></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+ if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say('Magic rune! Tap between two letters to split the big word into two chunks.',{raw:1}),150);
+ const fbk=$('#fbk');
+ const toPics=()=>{stage=1;$('#rune').innerHTML=T.parts.map(x=>`<span class="chunk">${x}</span>`).join('<span class="dot">·</span>');$('#rh').textContent='Now read each chunk, then put them together. Which picture is it?';
+  const set=[T].concat(shuf(RSK['r.big'].words.filter(x=>x!==w).map(x=>RW[x])).slice(0,3));$('#rp').innerHTML=`<div class="ch pics">${shuf(set).map(x=>`<button class="cb pic" data-v="${x.w}">${x.emo}</button>`).join('')}</div>`;
+  $('#rp').querySelectorAll('.cb').forEach(b=>b.onclick=()=>{if(over)return;const ok=b.dataset.v===w;if(ok){over=true;b.classList.add('right');say(T.parts.join(', ')+'. '+w,{raw:1});if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},wrong===0,0,(performance.now()-t0)/1000,w,'')}return rDone(opt,done,wrong===0,fbk)}
+   wrong++;b.disabled=true;fbk.className='fb2 no';fbk.textContent=`That's "${b.dataset.v}". Read the chunks: ${T.parts.join(' · ')}.`;say(`That's ${b.dataset.v}. Read the chunks: ${T.parts.join(', ')}.`,{raw:1})})};
+ mod.querySelectorAll('.cut').forEach(b=>b.onclick=()=>{if(stage)return;const c=+b.dataset.c;
+  if(c===cut){fbk.className='fb2';fbk.innerHTML='<b class="yes">Good split!</b>';toPics()}
+  else{wrong++;fbk.className='fb2 no';if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},false,0,(performance.now()-t0)/1000,'','split')}
+   if(wrong>=2){fbk.textContent=`Split it like this: ${T.parts.join(' · ')}. Each chunk has one vowel sound.`;toPics()}else fbk.textContent='Try another spot. Each chunk needs a vowel (a, e, i, o, u).'}});
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}}
+
 /* which reading challenge fits each obstacle */
-const RFIT={bridge:'build',bat:'password',boulder:'password',chest:'password',egg:'password',craft:'password',enchant:'password',battle:'any'};
+const RFIT={bridge:'build',bat:'password',boulder:'chain',chest:'silly',egg:'heart',craft:'password',enchant:'rune',battle:'any'};
 function readingTurn(opt){const p=P(),L=p.learn;if(!L.reading||!L.reading.on||!L.reading.placed||opt.noRead)return false;const mix=(L.mix&&L.mix.reading!=null)?L.mix.reading:40;return Math.random()*100<mix}
-function askReading(title,opt,done){const kind=RFIT[opt.kind]||'any',k=kind==='any'?(Math.random()<.6?'password':'build'):kind;return k==='build'?askBuild(title,opt,done):askPassword(title,opt,done)}
+function askReading(title,opt,done){const kind=RFIT[opt.kind]||'any',k=kind==='any'?pick(['password','password','build','chain','heart']):kind;return ({build:askBuild,chain:askChain,silly:askSilly,heart:askHeart,rune:askRune}[k]||askPassword)(title,opt,done)}
 /* Cave Scan: a short solo check (Password Words, getting harder) that finds where each kid starts */
 const SCAN=[['r.cvc.a','r.cvc.i','r.cvc.o','r.cvc.u','r.cvc.e'],['r.dig'],['r.blend'],['r.vce'],['r.vt'],['r.rc'],['r.dip'],['r.big']];
 function caveScan(then){const p=P();let lv=0,n=0,right=0;
@@ -765,7 +851,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.7</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.8</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Learning settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>${(()=>{const u=getUndo();return u&&u.profile&&!DB.profiles[u.id]?`<div class="addp"><button class="btn ghost" id="undorm">Bring back ${esc(u.profile.name)} (removed today)</button></div>`:''})()}</section>`;
@@ -1105,7 +1191,7 @@ async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(
   if(left){renderWorld();return}const ar=Wd.area,was=areasOpen(p);p.stage++;p.adv.battle=null;save();Wd=null;const nu=areasOpen(p)>was?AREAS[was]:null;notice(`${img(ar.mon[4].spr,ar.mon[4].pal,'big')}<h2>${esc(ar.n)} cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>${nu?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(nu.n)}!</p>`:''}`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
-window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB};/* for tests/check.js */
+window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB,RW,RSK,graphs,chainPairs,wordSet,setCur:id=>{cur=id},read:{askPassword,askBuild,askChain,askSilly,askHeart,askRune}};/* for tests/check.js */
 show('title');
 if(bootMsg)notice(bootMsg==='snap'?'<h2>We fixed a save problem</h2><p>The saved game on this computer was damaged, so we loaded the most recent daily backup. A copy of the damaged save was kept too.</p>':'<h2>We found a save problem</h2><p>The saved game on this computer could not be read. A copy was kept safe. Ask a grown-up to load a save file or backup code.</p>',[['OK',()=>{}]]);
 }
