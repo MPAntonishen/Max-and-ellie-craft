@@ -127,6 +127,21 @@ textarea{width:100%;min-height:80px;font-size:13px;word-break:break-all}
 /* battle */
 .arena{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:56px 14px 26px;border-radius:12px;min-height:340px;
  background:radial-gradient(circle at 8% 38%,rgba(255,160,60,.28),transparent 22%),radial-gradient(circle at 92% 38%,rgba(255,160,60,.28),transparent 22%),radial-gradient(ellipse at 50% 120%,rgba(79,227,224,.18),transparent 60%),linear-gradient(#150f1c,#2e2338 55%,#4a3c50 76%,#3a2e40);box-shadow:0 0 0 4px var(--edge),0 0 0 8px #4a3c50}
+.arena.a-lush{background:radial-gradient(circle at 8% 38%,rgba(255,170,80,.25),transparent 22%),radial-gradient(circle at 92% 38%,rgba(255,170,80,.25),transparent 22%),radial-gradient(ellipse at 50% 120%,rgba(123,224,123,.3),transparent 60%),linear-gradient(#0b160d,#1d3620 55%,#2f5a2c 76%,#24461f)}
+.arena.a-lush .cr{background:#ffa83f;border-radius:50%;box-shadow:0 0 12px 3px rgba(255,168,63,.6)}.arena.a-lush .stal{background:#0b1a0c}
+.arena.a-lava{background:radial-gradient(ellipse at 50% 115%,rgba(255,110,30,.65),transparent 55%),radial-gradient(circle at 8% 38%,rgba(255,120,40,.3),transparent 22%),radial-gradient(circle at 92% 38%,rgba(255,120,40,.3),transparent 22%),linear-gradient(#160604,#341208 55%,#6a220a 78%,#c2420f)}
+.arena.a-lava .cr{background:#ff7a2a;box-shadow:0 0 14px 4px rgba(255,122,42,.7)}.arena.a-lava .stal{background:#120403}
+.arena.a-amethyst{background:radial-gradient(circle at 8% 38%,rgba(208,123,255,.3),transparent 22%),radial-gradient(circle at 92% 38%,rgba(208,123,255,.3),transparent 22%),radial-gradient(ellipse at 50% 120%,rgba(208,123,255,.3),transparent 60%),linear-gradient(#100820,#271843 55%,#45306a 76%,#362458)}
+.arena.a-amethyst .cr{background:#d07bff;box-shadow:0 0 12px 3px rgba(208,123,255,.7)}.arena.a-amethyst .stal{background:#0e0618}
+.arena.a-diamond{background:radial-gradient(circle at 8% 38%,rgba(127,240,255,.22),transparent 22%),radial-gradient(circle at 92% 38%,rgba(127,240,255,.22),transparent 22%),radial-gradient(ellipse at 50% 120%,rgba(191,248,255,.3),transparent 60%),linear-gradient(#08121a,#1c2c38 55%,#38505f 76%,#2a3c4a)}
+.arena.a-diamond .cr{background:#fff;box-shadow:0 0 14px 4px rgba(127,240,255,.8)}.arena.a-diamond .stal{background:#060c12}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0;text-align:left}
+.area{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;min-height:150px;color:#fff;align-items:flex-start;white-space:normal}
+.area small{font-family:Nunito,sans-serif;font-size:14px;font-weight:700;opacity:.85;text-transform:none;letter-spacing:0;line-height:1.3}
+.area .aimg{display:flex;gap:4px;font-size:30px}.area .aimg img{width:36px;height:auto}
+.btn.area.a-cave{background:linear-gradient(#2e2338,#4a3c50)}.btn.area.a-lush{background:linear-gradient(#1d3620,#3f7a36)}.btn.area.a-lava{background:linear-gradient(#341208,#b2420f)}.btn.area.a-amethyst{background:linear-gradient(#271843,#6a4a9a)}.btn.area.a-diamond{background:linear-gradient(#1c2c38,#4f8aa0)}
+.area.locked{background:#1a1520;border:2px dashed #4a3c50;opacity:.7}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.who span{display:flex;flex-direction:column;align-items:center;width:96px;font-size:12px;font-weight:700}.who img{width:44px;height:auto}
 .arena .stal{position:absolute;left:0;right:0;top:0;height:44px;background:#0d0910;pointer-events:none}
 .arena .cr{position:absolute;width:10px;height:10px;background:var(--cy);transform:rotate(45deg);box-shadow:0 0 12px 3px rgba(79,227,224,.6);animation:tw 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes tw{50%{opacity:.35}}
@@ -284,6 +299,14 @@ boulder:{p:{R:'#7d7685',r:'#a39cab',D:'#4e4856'},d:[
 "....RRRR....","..RRrrRRRR..",".RrrRRRRRRR.",".RrRRRRRRDR.","RRRRRRRRRDDR","RRRRRRRDDDRR","RRRRRRRRRRRR",".RRRRRRRDRR.","..RRRRRRRR.."]},
 chest:{p:{k:'#5a3414',A:'#b0702e',Y:'#ffcf3f'},d:[
 ".kkkkkkkkkk.",".kAAAAAAAAk.",".kAAAAAAAAk.",".kkkkYYkkkk.",".kAAAYYAAAk.",".kAAAAAAAAk.",".kAAAAAAAAk.",".kkkkkkkkkk."]},
+frog:{p:{F:'#5cb85c',f:'#a8e6a1',W:'#fff',E:'#1a1a1a',M:'#2e6b2e'},d:[
+".FFF....FFF.","FWWEF..FWWEF","FWWEFFFFWWEF","FFFFFFFFFFFF","FFFFFFFFFFFF","FMFFFFFFFFMF",".FMMMMMMMMF.","FffFFFFFFffF","ff.FF..FF.ff"]},
+golem:{p:{G:'#6b4a3a',g:'#8a6a55',E:'#ffcf3f',C:'#ff7a2a',D:'#3a2a22'},d:[
+"..GGGGGGGG..","..GggggggG..","..GEEggEEG..","..GGGGGGGG..","..GDDDDDDG..","GGGGGGGGGGGG","GgGCGGGGCGgG","GgGGCGGCGGgG","GG.GGGGGG.GG","GG.GGCGGG.GG","...GG..GG...","..GGG..GGG.."]},
+crab:{p:{K:'#9b4dff',k:'#d0a8ff',W:'#fff',E:'#1a1a1a'},d:[
+"KK........KK","K.K......K.K",".KK.W..W.KK.","..K.E..E.K..","..KKKKKKKK..",".KkkKKKKkkK.","KKKKKKKKKKKK","K.K.K..K.K.K"]},
+beetle:{p:{B:'#3a8a3a',b:'#7be07b',H:'#1a1a1a',E:'#ffff66',L:'#1a1a1a'},d:[
+"....H..H....",".....HH.....","....HEEH....","..BBBHHBBB..",".BbbBBBBbbB.","LBbBBBBBBbBL",".BBBBBBBBBB.","LBBBBBBBBBBL","..BB.LL.BB.."]},
 gem:{p:{C:'#4fe3e0',c:'#d8ffff'},d:["..CCCC..",".CcCCcC.","CCCCCCCC",".CCCCCC.","..CCCC..","...CC..."]},
 egg:{p:{E:'#fff1d6',s:'#ff8fb1'},d:["...EE...","..EEEE..",".EEsEEE.",".EEEEsE.","EEsEEEEE","EEEEEsEE",".EEEEEE.","..EEEE.."]},
 sword:{p:{W:'#dfe3ea',h:'#6b4423',H:'#ffcf3f'},d:[".......W","......WW",".....WW.","....WW..",".h.WW...","..hW....",".hHh....","H..h...."]},
@@ -305,6 +328,33 @@ const MON=[
  {n:'Wobble Rock',spr:'jelly',pal:{J:'#8a8f99',j:'#c2c6cc',M:'#3a3a44'},say:'Rock burp!',pj:'rock'},
  {n:'Blahblahblahblah the Dummy',spr:'dummy',say:'Blah blah blah blah blah!',by:'Max',pj:'blah',area:.3,areaSay:'BLAH BLAH BLAH at everybody!'},
  {n:'King Blahzilla',spr:'dummy',pal:{S:'#9b6bd6',T:'#ffd23f',L:'#5a3a8a'},say:'BLAAAAAAH!',boss:true,pj:'blah',area:.5,areaSay:'MEGA BLAAAAH! The whole team covers their ears!'}];
+const AREAS=[
+ {id:'cave',n:'Crystal Cave',blurb:'The classic cave, with torches, crystals and King Blahzilla.',mon:MON,sleepy:{n:'sleepy bat',spr:'bat'},gem:null,boulder:null,
+  bg:'#0b0710',floor:['#3b3040',['#463a4c','#30273a','#4d4152']],wall:['#5e5568',['#6b6275','#544b5e'],'#463f50','#7c7387'],ore:['#4fe3e0','#ffcf3f'],glowOre:0,liq:['#1f5fbf','#2a6fd1','#5fa0f0'],amb:'dust',vig:'10,6,16',decor:null},
+ {id:'lush',n:'Lush Caves',blurb:'Mossy and green, with glow berries, pink flowers and hopping frogs.',
+  mon:[{n:'Hoppy Moss Frog',spr:'frog',say:'Ribbit-bonk!',pj:'blob'},{n:'Mossy Mushroom',spr:'mush',pal:{R:'#4caf50',W:'#d8ff9a',M:'#2e6b2e'},say:'Moss sneeze!',pj:'spore'},{n:'Silly the Jilly the Jungle Jelly',spr:'jelly',pal:{J:'#5ad15a',j:'#c2f5c2',M:'#1f6b1f'},say:'Leafy jiggle SPLAT!',by:'Ellie',pj:'blob'},{n:'Glow Beetle',spr:'beetle',say:'Bzzzz glow!',pj:'star',area:.3,areaSay:'The Glow Beetle flashes at everybody!'},{n:'Big Bossy Bullfrog',spr:'frog',pal:{F:'#2e7d32',f:'#ffd23f',M:'#7a1f1f'},say:'RIBBIT RUMBLE!',boss:true,pj:'wave',area:.5,areaSay:'A giant belly flop shakes the whole team!'}],
+  sleepy:{n:'sleepy frog',spr:'frog'},gem:{C:'#3fe36a',c:'#d8ffd8'},boulder:{R:'#5d6b4a',r:'#7f9468',D:'#3d4a30'},
+  bg:'#06100a',floor:['#2c3d26',['#3a5230','#25331f','#4a6b38','#5a8a40']],wall:['#4b5d3a',['#5a6f45','#3f4f30'],'#3a4a2c','#7ba05b'],ore:['#ffa83f','#ff8fd0'],glowOre:1,liq:['#1f8f8f','#2aa3a0','#6fe0d0'],amb:'spores',vig:'4,14,8',decor:['#7be07b','#ff8fd0','#ffd23f']},
+ {id:'lava',n:'Lava Lands',blurb:'Hot rocks, rivers of lava and floating embers. Don\'t touch the lava!',
+  mon:[{n:'Lava Blob',spr:'jelly',pal:{J:'#ff6a1a',j:'#ffd23f',M:'#8a1f00',E:'#2a0a00'},say:'Bloop... SIZZLE!',pj:'fireball'},{n:'Fire Beetle',spr:'beetle',pal:{B:'#c0392b',b:'#ff9f3f'},say:'Hot hot bzzz!',pj:'flames',area:.3,areaSay:'The Fire Beetle sprays sparks at everybody!'},{n:'Magma Golem',spr:'golem',say:'Rock... and... ROLL!',pj:'rock'},{n:'Blahblahblahblah the Toasty Dummy',spr:'dummy',pal:{S:'#d9773a',T:'#ff5a2a',L:'#6b2a10'},say:'Blah blah... OUCH, HOT!',by:'Max',pj:'blah',area:.3,areaSay:'Toasty BLAH BLAH at everybody!'},{n:'Volcano King Golem',spr:'golem',pal:{G:'#2a1a1a',g:'#4a2a2a',C:'#ffcf3f',E:'#ff3a1a'},say:'ERUPTION TIME!',boss:true,pj:'bigfire',area:.5,areaSay:'The Volcano King erupts on the whole team!'}],
+  sleepy:{n:'sleepy fire bat',spr:'bat',pal:{V:'#c0392b',Z:'#ffcf3f'}},gem:{C:'#ff4a5a',c:'#ffd0d6'},boulder:{R:'#3a3236',r:'#5a5056',D:'#ff7a2a'},
+  bg:'#140604',floor:['#2a1a16',['#3a221a','#1f1210','#4a2a1e','#5a2a14']],wall:['#3a2c2c',['#4a3838','#2c2020'],'#1f1616','#5a4444'],ore:['#ff7a2a','#ffcf3f'],glowOre:1,liq:['#e2551f','#ff7a2a','#ffd23f'],lava:1,amb:'embers',vig:'20,6,2',decor:['#ff7a2a','#ffcf3f']},
+ {id:'amethyst',n:'Amethyst Grotto',blurb:'Purple crystals everywhere that sparkle and glow.',
+  mon:[{n:'Crystal Crab',spr:'crab',say:'Snip snap sparkle!',pj:'claw'},{n:'Amethyst Golem',spr:'golem',pal:{G:'#6b4a9b',g:'#9b7bd0',C:'#f0c8ff',E:'#fff',D:'#3a2a5a'},say:'Crystal crunch!',pj:'diamond'},{n:'Silly the Jilly the Sparkly Jelly',spr:'jelly',pal:{J:'#b06bff',j:'#e8ccff',M:'#4a1f7a'},say:'Sparkle jiggle SPLAT!',by:'Ellie',pj:'blob',area:.3,areaSay:'Sparkly jelly splashes everybody!'},{n:'Purple Puff Mushroom',spr:'mush',pal:{R:'#9b6bd6',W:'#f0c8ff',M:'#4a2a7a'},say:'Puff puff!',pj:'spore'},{n:'Empress Amethyzilla',spr:'crab',pal:{K:'#6a1fbf',k:'#ffcf3f'},say:'BOW TO THE SPARKLE!',boss:true,pj:'starfall',area:.5,areaSay:'A crystal storm hits the whole team!'}],
+  sleepy:{n:'sleepy crystal crab',spr:'crab'},gem:{C:'#c07bff',c:'#f0d8ff'},boulder:{R:'#6b5a85',r:'#9b88b8',D:'#c07bff'},
+  bg:'#0c0614',floor:['#2a1f3a',['#35284a','#21182e','#3f2f58','#6a4a9a']],wall:['#4a3a66',['#5a4880','#3d2f55'],'#33264a','#8a6fc0'],ore:['#d07bff','#f0c8ff'],glowOre:1,liq:['#4a3fbf','#5a4fd1','#a08ff0'],amb:'sparkles',vig:'12,4,20',decor:['#c07bff','#f0c8ff']},
+ {id:'diamond',n:'Diamond Depths',blurb:'The deepest cave. Shiny diamonds, icy water and the Diamond King.',
+  mon:[{n:'Diamond Crab',spr:'crab',pal:{K:'#4fd8e8',k:'#e8ffff'},say:'Shiny snip!',pj:'claw'},{n:'Ice Beetle',spr:'beetle',pal:{B:'#7fb8d8',b:'#ffffff',E:'#4fe3e0'},say:'Brrr-zzzz!',pj:'wave'},{n:'Diamond Golem',spr:'golem',pal:{G:'#5a6b7b',g:'#8a9bab',C:'#7ff0ff',E:'#ffffff',D:'#2a3440'},say:'Diamond body slam!',pj:'diamond'},{n:'Blahblahblahblah the Diamond Dummy',spr:'dummy',pal:{S:'#a8e8f0',T:'#ffffff',L:'#4a7a8a'},say:'Blah blah... I am SO shiny!',by:'Max',pj:'blah',area:.3,areaSay:'Shiny BLAH BLAH at everybody!'},{n:'Diamond King Blahzilla',spr:'dummy',pal:{S:'#4fe3e0',T:'#ffffff',L:'#1f6b7a'},say:'BLAAAAH! BOW TO MY BLING!',boss:true,by:'Max',pj:'blah',area:.5,areaSay:'MEGA DIAMOND BLAAAH! The whole team covers their ears!'}],
+  sleepy:{n:'sleepy ice bat',spr:'bat',pal:{V:'#7fb8d8',Z:'#ffffff'}},gem:{C:'#bff8ff',c:'#ffffff'},boulder:{R:'#7a8590',r:'#a3adb8',D:'#7ff0ff'},
+  bg:'#040a10',floor:['#28303a',['#323c48','#1f262e','#3a4655','#5a7080']],wall:['#56606b',['#646f7b','#4a535d'],'#3f4750','#8a96a3'],ore:['#7ff0ff','#ffffff'],glowOre:1,liq:['#3f8fbf','#5aa8d8','#d0f0ff'],amb:'glints',vig:'4,10,16',decor:['#bff8ff','#ffffff']}];
+const areaOf=id=>AREAS.find(a=>a.id===id)||AREAS[0];
+const areasOpen=p=>Math.min(AREAS.length,1+Math.max(0,(p.stage||1)-1)+(p.rescues||0));
+function areaMap(mode,a){const i=AREAS.indexOf(a);let m=MAPS[mode].slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0)m=addPools(m,i);return m}
+function addPools(m,seed){const g=m.map(r=>[...r]),H=g.length,W=g[0].length;let sx,sy;g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){sx=x;sy=y}}));
+ const ok=()=>{const seen=new Set([sx+','+sy]),q=[[sx,sy]];while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||'#t~'.includes(c)||seen.has(k))continue;seen.add(k);q.push([X,Y])}}
+  return g.every((r,y)=>r.every((c,x)=>'#t~'.includes(c)||seen.has(x+','+y)))};
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(g[y][x]!=='.'||Math.abs(x-sx)+Math.abs(y-sy)<3||((((x*73856093)^(y*19349663)^(seed*83492791))>>>0)%9)>0)continue;g[y][x]='~';if(!ok())g[y][x]='.'}
+ return g.map(r=>r.join(''))}
 const PETS=[
  {id:'bdragon',n:'Baby Dragon',spr:'dragon',pal:{G:'#e2553f',Y:'#ffd23f',w:'#f79b6b',K:'#8a2a1a'},pw:3,fx:'fire',mv:[['Ember Puff',5,0,'fireball'],['Flame Spin',8,1,'flames'],['Dragon Roar',12,0,'bigfire']]},
  {id:'pony',n:'Rainbow Pony',spr:'unicorn',pal:{P:'#4aa8ff'},pw:3,fx:'rainbow',mv:[['Sparkle Kick',5,0,'star'],['Rainbow Dash',8,0,'rainbow'],['Star Shower',12,1,'starfall']]},
@@ -454,7 +504,7 @@ function notice(html,btns){modal(html+`<div class="mrow">${btns.map((b,i)=>`<but
 let scrName='';
 function show(n,...a){scrName=n;held=null;hud();SCREENS[n](...a);window.scrollTo(0,0)}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-function openAdv(mode){const p=P();if(p.adv[mode])notice(`${img(mode==='rescue'?'hog':'dummy',null,'big')}<h2>${mode==='rescue'?'Rescue Crystal':'Battle Quest'}</h2><p>You have an adventure in progress. Keep going where you left off, or start over?</p>`,[['Continue',()=>startWorld(mode)],['New adventure',()=>{p.adv[mode]=null;save();startWorld(mode)},'ghost']]);else startWorld(mode)}
+function openAdv(mode){const p=P();if(p.adv[mode])notice(`${img(mode==='rescue'?'hog':'dummy',null,'big')}<h2>${mode==='rescue'?'Rescue Crystal':'Battle Quest'}</h2><p>You have an adventure in progress${p.adv[mode]?' in the '+esc(areaOf(p.adv[mode].area).n):''}. Keep going where you left off, or start over?</p>`,[['Continue',()=>startWorld(mode)],['New adventure',()=>pickArea(mode),'ghost']]);else pickArea(mode)}
 function saveFile(){let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed)return notice(`<h2>Save files work in the Mac copy</h2><p>This online version can't save files. Open the copy of Max and Ellie-Craft saved on your Mac to save a game file.</p>`,[['OK',()=>{}]]);const p=P(),d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const blob=new Blob([JSON.stringify({app:'MaxEllieCraft',ver:2,saved:d.toString(),profile:p},null,1)],{type:'application/json'});
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${p.name} Max and Ellie-Craft save ${stamp}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){}
@@ -465,7 +515,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.3</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.4</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Math settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div></section>`;
@@ -567,86 +617,116 @@ battle:[
 "######################"]};
 let Wd=null,held=null,raf=0;
 function mkTex(base,sp,seed,extra){const c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,T,T);let s=seed*7919+13;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<20;i++){x.fillStyle=sp[Math.floor(r()*sp.length)];x.fillRect(Math.floor(r()*T),Math.floor(r()*T),r()<.5?1:2,1)}extra&&extra(x,r);return c}
-let TX=null;
-function buildTex(){TX={floor:[0,1,2,3].map(i=>mkTex('#3b3040',['#463a4c','#30273a','#4d4152'],i+1)),
- wall:[0,1,2,3].map(i=>mkTex('#5e5568',['#6b6275','#544b5e'],i+11,(x,r)=>{x.fillStyle='#463f50';x.fillRect(0,7,T,1);x.fillRect(0,15,T,1);x.fillRect(i%2?4:10,0,1,7);x.fillRect(i%2?11:3,8,1,7);x.fillStyle='#7c7387';x.fillRect(0,0,T,1);if(i===2){x.fillStyle='#4fe3e0';x.fillRect(5,10,2,2);x.fillRect(9,3,1,1)}if(i===3){x.fillStyle='#ffcf3f';x.fillRect(12,4,2,2);x.fillRect(6,11,1,1)}})),
- water:[0,1].map(i=>mkTex('#1f5fbf',['#2a6fd1'],i+30,x=>{x.fillStyle='#5fa0f0';for(let y=2;y<T;y+=5){x.fillRect((y*3+i*5)%12,y,4,1)}}))}}
-function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face};save()}
-function startWorld(mode){const p=P(),sv=p.adv[mode],base=MAPS[mode];
- const okSave=sv&&Array.isArray(sv.g)&&sv.g.length===base.length&&sv.g.every((r,i)=>typeof r==='string'&&r.length===base[i].length);
- Wd={mode,g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
+let TX=null;const TXA={};
+function buildTex(a){if(TXA[a.id])return TXA[a.id];const [fb,fs]=a.floor,[wb,ws,wl,wt]=a.wall,[o1,o2]=a.ore,L=a.liq;
+ const floor=[0,1,2,3].map(i=>mkTex(fb,fs,i+1));
+ const wall=[0,1,2,3].map(i=>mkTex(wb,ws,i+11,(x,r)=>{x.fillStyle=wl;x.fillRect(0,7,T,1);x.fillRect(0,15,T,1);x.fillRect(i%2?4:10,0,1,7);x.fillRect(i%2?11:3,8,1,7);x.fillStyle=wt;x.fillRect(0,0,T,1);
+  if(a.id==='cave'){if(i===2){x.fillStyle=o1;x.fillRect(5,10,2,2);x.fillRect(9,3,1,1)}if(i===3){x.fillStyle=o2;x.fillRect(12,4,2,2);x.fillRect(6,11,1,1)}}
+  else if(a.id==='lush'){x.fillStyle='#3f8f3a';for(let k=0;k<3;k++){const vx=Math.floor(r()*14)+1,vl=3+Math.floor(r()*10);x.fillRect(vx,0,1,vl);x.fillStyle='#5cbf4a';x.fillRect(vx+1,Math.floor(vl/2),1,1);x.fillStyle='#3f8f3a'}if(i>=2){x.fillStyle=i===2?o1:o2;x.fillRect(4,8,2,2);x.fillRect(11,12,2,2)}}
+  else if(a.id==='lava'){if(i>=2){x.fillStyle=o1;let cx=3+i*2;for(let y=1;y<15;y+=2){x.fillRect(cx,y,1,2);cx+=r()<.5?1:-1}x.fillStyle=o2;x.fillRect(cx,7,1,1)}}
+  else if(a.id==='amethyst'){if(i>=2){x.fillStyle=o1;x.fillRect(4,9,3,6);x.fillRect(5,6,1,3);x.fillRect(9,11,2,4);x.fillRect(12,8,2,7);x.fillRect(12,6,1,2);x.fillStyle=o2;x.fillRect(4,10,1,3);x.fillRect(12,9,1,3)}}
+  else if(a.id==='diamond'){if(i>=2){x.fillStyle=o1;[[4,4],[10,9],[6,12]].forEach(([px,py])=>{x.fillRect(px,py,2,2)});x.fillStyle=o2;x.fillRect(4,4,1,1);x.fillRect(10,9,1,1)}}}));
+ const liq=[0,1].map(i=>mkTex(L[0],[L[1]],i+30,x=>{x.fillStyle=L[2];for(let y=2;y<T;y+=5){x.fillRect((y*3+i*5)%12,y,4,1)}if(a.lava){x.fillStyle=L[1];x.fillRect((i*7+3)%14,(i*5+8)%14,2,2)}}));
+ return TXA[a.id]={floor,wall,liq}}
+function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face,area:Wd.area.id};save()}
+function startWorld(mode,areaId){const p=P(),sv=p.adv[mode],area=areaOf(areaId||(sv&&sv.area)||'cave'),base=areaMap(mode,area);
+ const okSave=sv&&(sv.area||'cave')===area.id&&Array.isArray(sv.g)&&sv.g.length===base.length&&sv.g.every((r,i)=>typeof r==='string'&&r.length===base[i].length);
+ Wd={mode,area,parts:[],g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
  Wd.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){Wd.px=Wd.dx=x;Wd.py=Wd.dy=y;r[x]='.'}}));
  if(okSave){Wd.px=Wd.dx=sv.px;Wd.py=Wd.dy=sv.py}
  renderWorld();saveAdv();
- if(okSave)return toast('Welcome back! Your adventure is right where you left it.');
- if(mode==='rescue')notice(`${img('hog',null,'big')}<h2>Oh no!</h2><p>Crystal the hedgehog wandered deep into the caves. Use the arrow keys (or the buttons) to explore and find her!</p><p class="dim2">Solve math to mine boulders, tiptoe past sleepy bats and fix broken bridges. Your adventure saves as you go.</p>`,[["Let's go!",()=>{}]]);
- else notice(`${img('dummy',null,'big')}<h2>Battle Quest · Stage ${p.stage}</h2><p>Teams of silly monsters have moved into the caves! Walk into a monster to battle its gang with your hero and pets.</p><p class="dim2">Watch out for Blahblahblahblah the Dummy (by Max) and Silly the Jilly the Jelly the Ellie (by Ellie)!</p>`,[["Let's battle!",()=>{}]])}
-function renderWorld(){scrName='world';hud();if(!TX)buildTex();
+ if(okSave)return toast(`Welcome back to the ${area.n}!`);
+ const who=`<div class="who">${area.mon.map(m=>`<span>${img(m.spr,m.pal)}<small>${esc(m.n)}${m.boss?' (boss)':''}${m.by?' · by '+m.by:''}</small></span>`).join('')}</div>`;
+ if(mode==='rescue')notice(`${img('hog',null,'big')}<h2>Oh no! ${esc(area.n)}</h2><p>Crystal the hedgehog wandered into the ${esc(area.n)}. Use the arrow keys (or the buttons) to explore and find her!</p><p class="dim2">Solve math to mine boulders, tiptoe past ${esc(area.sleepy.n)}s and fix broken bridges.${area.lava?' Careful, the orange stuff is lava!':''} Your adventure saves as you go.</p>`,[["Let's go!",()=>{}]]);
+ else notice(`<h2>${esc(area.n)} · Stage ${p.stage}</h2><p>${esc(area.blurb)} Walk into a monster to battle its gang with your hero and pets.</p><p class="dim2">Who lives here:</p>${who}`,[["Let's battle!",()=>{}]])}
+function pickArea(mode){const p=P(),open=areasOpen(p);
+ notice(`<h2>Where to, ${esc(p.name)}?</h2><p class="dim2">Clear a Battle Quest stage or rescue Crystal to unlock the next area.</p><div class="areas">${AREAS.map((a,i)=>i<open?`<button class="btn area a-${a.id}" data-ar="${a.id}"><span class="aimg">${a.mon.slice(0,3).map(m=>img(m.spr,m.pal)).join('')}</span><b>${esc(a.n)}</b><small>${esc(a.blurb)}</small></button>`:`<div class="area locked"><span class="aimg">🔒</span><b>${esc(a.n)}</b><small>Clear ${i-open+1} more battle stage${i-open>0?'s':''} or rescue${i-open>0?'s':''} to open</small></div>`).join('')}</div>`,[['Back to camp',()=>show('camp'),'ghost']]);
+ mod.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{closeModal();p.adv[mode]=null;save();startWorld(mode,b.dataset.ar)})}
+function renderWorld(){scrName='world';hud();buildTex(Wd.area);
  scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><span class="goal" id="goal"></span></div><div class="cvwrap"><canvas id="cv" width="${VW*T}" height="${VH*T}"></canvas><div id="toast"></div></div>
  <div class="pad"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="d" data-d="0,1" aria-label="Down">▼</button><button class="r" data-d="1,0" aria-label="Right">▶</button></div><div class="keys">Arrow keys or W A S D to move. Your spot saves when you go back to camp.</div>`;
  $('#bk').onclick=()=>{saveAdv();Wd=null;show('camp')};
- $('#goal').textContent=Wd.mode==='rescue'?'Find Crystal the hedgehog!':`Monster gangs left: ${countMon()}`;
- scr.querySelectorAll('[data-d]').forEach(b=>{const d=b.dataset.d.split(',').map(Number);b.onpointerdown=e=>{e.preventDefault();held=d};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{held=null}))});
+ $('#goal').textContent=(Wd.mode==='rescue'?'Find Crystal the hedgehog!':`Monster gangs left: ${countMon()}`)+' · '+Wd.area.n;
+ scr.querySelectorAll('[data-d]').forEach(b=>{const d=b.dataset.d.split(',').map(Number);b.onpointerdown=e=>{e.preventDefault();press(d)};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>release(d)))});
  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 const countMon=()=>Wd.g.flat().filter(c=>/[1-5]/.test(c)).length;
 let toastT=0;function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2000)}
-function frame(ts){if(!Wd||scrName!=='world')return;const sp=.22;
+/* movement: a tap moves exactly one block; holding walks at a steady speed after a short pause */
+const WALK=8,HOLD_DELAY=320,REPEAT=165;let holdT=0,lastMv=0,queued=null,lastTs=0;
+const arrived=()=>Wd&&Wd.dx===Wd.px&&Wd.dy===Wd.py;
+function press(d){if(!Wd||Wd.busy||modalOpen)return;const now=performance.now();held=d;holdT=now;if(arrived()){lastMv=now;tryMove(d[0],d[1])}else queued=d}
+function release(d){if(held&&held[0]===d[0]&&held[1]===d[1])held=null}
+function frame(ts){if(!Wd||scrName!=='world')return;const dt=Math.min(.05,Math.max(0,(ts-(lastTs||ts))/1000));lastTs=ts;const sp=WALK*dt;
  Wd.dx+=Math.sign(Wd.px-Wd.dx)*Math.min(sp,Math.abs(Wd.px-Wd.dx));Wd.dy+=Math.sign(Wd.py-Wd.dy)*Math.min(sp,Math.abs(Wd.py-Wd.dy));
- if(Wd.dx===Wd.px&&Wd.dy===Wd.py&&held&&!Wd.busy&&!modalOpen)tryMove(held[0],held[1]);
+ if(arrived()&&!Wd.busy&&!modalOpen){const now=performance.now();
+  if(queued){const q=queued;queued=null;lastMv=now;tryMove(q[0],q[1])}
+  else if(held&&now-holdT>=HOLD_DELAY&&now-lastMv>=REPEAT){lastMv=now;tryMove(held[0],held[1])}}
  draw(ts);raf=requestAnimationFrame(frame)}
 function floodSet(x,y,from,to){const g=Wd.g;if(g[y]?.[x]!==from)return;g[y][x]=to;floodSet(x+1,y,from,to);floodSet(x-1,y,from,to);floodSet(x,y+1,from,to);floodSet(x,y-1,from,to)}
 function step(x,y){Wd.px=x;Wd.py=y;saveAdv()}
 function tryMove(dx,dy){if(dx)Wd.face=dx;const x=Wd.px+dx,y=Wd.py+dy,g=Wd.g,c=g[y]?.[x],p=P();if(c==null)return;
  const solve=(title,o,win)=>{Wd.busy=true;held=null;ask(title,Object.assign({cancel:1},o),ok=>{Wd.busy=false;if(ok===null)return;win();hud();saveAdv()})};
  if('#t'.includes(c))return;
- if(c==='~'){held=null;return toast('Too deep to swim! Find a bridge.')}
+ if(c==='~'){held=null;return toast(Wd.area.lava?'Too hot! That\'s lava. Find a bridge.':'Too deep to swim! Find a bridge.')}
  if(c==='o')return;
  if(c==='=')return solve('The bridge is broken! Solve to fix it.',{},()=>{floodSet(x,y,'=','_');toast('Bridge fixed!')});
- if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{spr:'boulder'},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
- if(c==='b')return solve('A sleepy bat! Solve quietly to tiptoe past.',{spr:'bat'},()=>{g[y][x]='.';toast('The bat flutters away. Shhh!')});
+ if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{spr:'boulder',pal:Wd.area.boulder},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
+ if(c==='b')return solve(`A ${Wd.area.sleepy.n}! Solve quietly to tiptoe past.`,{spr:Wd.area.sleepy.spr,pal:Wd.area.sleepy.pal},()=>{g[y][x]='.';toast(`The ${Wd.area.sleepy.n.replace('sleepy ','')} wanders off. Shhh!`)});
  if(c==='C')return solve('A locked chest! Solve to open it.',{spr:'chest'},()=>{g[y][x]='o';const n=R(3,5)+2*enchLv(p,'pick','treasure');p.gems+=n;const egg=Math.random()<.4+eggBonus(p);if(egg)p.eggs++;toast(`+${n} gems${egg?' and a creature egg!':''}`)});
  if(c==='g'){g[y][x]='.';p.gems++;save();hud();toast('+1 gem');return step(x,y)}
  if(c==='e'){g[y][x]='.';p.eggs++;save();hud();toast('A creature egg! Hatch it at the Egg Nest.');return step(x,y)}
- if(c==='H'){Wd.busy=true;held=null;p.gems+=10;p.eggs++;p.rescues++;p.adv.rescue=null;save();hud();return notice(`<div>${heroImg(p,'big')} ${img('hog',null,'big')}</div><h2>You found Crystal!</h2><p>Crystal the hedgehog is safe and snuggly. She gives you <b>10 gems</b> and a <b>creature egg</b> as a thank you!</p>`,[['Back to camp',()=>{Wd=null;show('camp')}],['Play again',()=>startWorld('rescue'),'cy']])}
- if(/[1-5]/.test(c)){held=null;if(c==='5'&&countMon()>1)return toast('King Blahzilla: "Beat my friends first! Blah!"');return startBattle(+c,x,y)}
+ if(c==='H'){Wd.busy=true;held=null;p.gems+=10;p.eggs++;p.rescues++;p.adv.rescue=null;save();hud();return notice(`<div>${heroImg(p,'big')} ${img('hog',null,'big')}</div><h2>You found Crystal!</h2><p>Crystal the hedgehog is safe and snuggly. She gives you <b>10 gems</b> and a <b>creature egg</b> as a thank you!</p>${areasOpen(p)<=AREAS.length&&areasOpen(p)>areasOpen(Object.assign({},p,{rescues:p.rescues-1}))?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(AREAS[areasOpen(p)-1].n)}!</p>`:''}`,[['Back to camp',()=>{Wd=null;show('camp')}],['Play again',()=>startWorld('rescue'),'cy']])}
+ if(/[1-5]/.test(c)){held=null;if(c==='5'&&countMon()>1)return toast(`${Wd.area.mon[4].n}: "Beat my friends first!"`);return startBattle(+c,x,y)}
  step(x,y)}
 function draw(ts){const cv=$('#cv');if(!cv)return;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const W=VW*T,H=VH*T;
  const cx=Math.max(0,Math.min(Wd.w-VW,Wd.dx+.5-VW/2)),cy=Math.max(0,Math.min(Wd.h-VH,Wd.dy+.5-VH/2));
- c.fillStyle='#0b0710';c.fillRect(0,0,W,H);const t=ts/1000;const wf=Math.floor(t*2)%2;const torches=[];
+ const A=Wd.area,X3=TXA[A.id]||buildTex(A);c.fillStyle=A.bg;c.fillRect(0,0,W,H);const t=ts/1000;const wf=Math.floor(t*(A.lava?1.5:2))%2;const torches=[],glows=[];
  const put=(s,X,Y,bob=0,flip=false)=>{const w=s.width,h=s.height,ox=Math.round(X+(T-w)/2),oy=Math.round(Y+T-h-1+bob);if(flip){c.save();c.translate(ox+w,oy);c.scale(-1,1);c.drawImage(s,0,0);c.restore()}else c.drawImage(s,ox,oy)};
  for(let ty=Math.floor(cy);ty<Math.min(Wd.h,cy+VH+1);ty++)for(let tx=Math.floor(cx);tx<Math.min(Wd.w,cx+VW+1);tx++){const ch=Wd.g[ty][tx],X=Math.round((tx-cx)*T),Y=Math.round((ty-cy)*T),v=(tx*7+ty*13)%4;
-  if(ch==='#'||ch==='t'){c.drawImage(TX.wall[v],X,Y);if(ch==='t'){torches.push([X+8,Y+6]);c.fillStyle='#6b4423';c.fillRect(X+7,Y+7,2,6);c.fillStyle=Math.sin(t*12+tx)>0?'#ffcf3f':'#ff8a2a';c.fillRect(X+6,Y+3,4,4);c.fillStyle='#fff3b0';c.fillRect(X+7,Y+4,2,2)}continue}
-  if(ch==='~'||ch==='='||ch==='_'){c.drawImage(TX.water[wf],X,Y);if(ch!=='~'){c.fillStyle='#a8743f';for(let i=0;i<4;i++){if(ch==='='&&(i===1||i===2))continue;c.fillRect(X+i*4,Y+3,3,10)}c.fillStyle='#d8a066';if(ch==='_'){c.fillRect(X,Y+2,T,1);c.fillRect(X,Y+13,T,1)}}continue}
-  c.drawImage(TX.floor[v],X,Y);
-  if(ch==='B')put(spr('boulder'),X,Y);
-  else if(ch==='b'){put(spr('bat'),X,Y,-4+Math.sin(t*3+tx)*1.5);if(Math.floor(t*1.5+tx)%2){c.fillStyle='#d8c8ff';c.fillRect(X+12,Y+1,3,1);c.fillRect(X+13,Y+2,1,1);c.fillRect(X+12,Y+3,3,1)}}
+  if(ch==='#'||ch==='t'){c.drawImage(X3.wall[v],X,Y);if(A.glowOre&&v>=2&&ch==='#')glows.push([X+8,Y+9,A.ore[v-2],T*1.1,.22]);if(ch==='t'){torches.push([X+8,Y+6]);c.fillStyle='#6b4423';c.fillRect(X+7,Y+7,2,6);c.fillStyle=Math.sin(t*12+tx)>0?'#ffcf3f':'#ff8a2a';c.fillRect(X+6,Y+3,4,4);c.fillStyle='#fff3b0';c.fillRect(X+7,Y+4,2,2)}continue}
+  if(ch==='~'||ch==='='||ch==='_'){c.drawImage(X3.liq[wf],X,Y);if(A.lava&&ch==='~'&&(tx+ty)%2===0)glows.push([X+8,Y+8,'#ff7a2a',T*1.6,.28]);if(ch!=='~'){c.fillStyle='#a8743f';for(let i=0;i<4;i++){if(ch==='='&&(i===1||i===2))continue;c.fillRect(X+i*4,Y+3,3,10)}c.fillStyle='#d8a066';if(ch==='_'){c.fillRect(X,Y+2,T,1);c.fillRect(X,Y+13,T,1)}}continue}
+  c.drawImage(X3.floor[v],X,Y);
+  if(A.decor&&ch==='.'){const hh=(tx*31+ty*17)%9;if(hh===0){const dc=A.decor[(tx+ty)%A.decor.length];c.fillStyle=dc;if(A.id==='lush'){c.fillStyle='#5cbf4a';c.fillRect(X+4,Y+11,1,4);c.fillRect(X+6,Y+10,1,5);c.fillRect(X+8,Y+12,1,3);c.fillStyle=dc;c.fillRect(X+5,Y+9,2,2)}else if(A.id==='lava'){c.fillRect(X+3,Y+12,4,1);c.fillRect(X+7,Y+11,3,1);glows.push([X+6,Y+12,dc,T*.8,.18])}else{c.fillRect(X+5,Y+10,2,5);c.fillRect(X+8,Y+12,2,3);c.fillStyle='#fff';c.fillRect(X+5,Y+11,1,2);glows.push([X+7,Y+12,dc,T*.9,.2])}}}
+  if(ch==='B')put(spr('boulder',A.boulder),X,Y);
+  else if(ch==='b'){const sl=A.sleepy;put(spr(sl.spr,sl.pal),X,Y,sl.spr==='bat'?-4+Math.sin(t*3+tx)*1.5:Math.sin(t*1.5+tx)*.6);if(Math.floor(t*1.5+tx)%2){c.fillStyle='#d8c8ff';c.fillRect(X+12,Y+1,3,1);c.fillRect(X+13,Y+2,1,1);c.fillRect(X+12,Y+3,3,1)}}
   else if(ch==='C')put(spr('chest'),X,Y);
   else if(ch==='o'){c.globalAlpha=.45;put(spr('chest'),X,Y);c.globalAlpha=1}
-  else if(ch==='g')put(spr('gem'),X,Y,-3+Math.sin(t*4+tx)*1.2);
+  else if(ch==='g')put(spr('gem',A.gem),X,Y,-3+Math.sin(t*4+tx)*1.2);
   else if(ch==='e')put(spr('egg'),X,Y,-2);
   else if(ch==='H')put(spr('hog'),X,Y,Math.abs(Math.sin(t*3))*-2);
-  else if(/[1-5]/.test(ch)){const m=MON[+ch-1];put(spr(m.spr,m.pal),X,Y,Math.sin(t*4+tx)*1)}}
+  else if(/[1-5]/.test(ch)){const m=A.mon[+ch-1];put(spr(m.spr,m.pal),X,Y,Math.sin(t*4+tx)*1)}}
  const hp=P();put(spr(hp.hero),(Wd.dx-cx)*T,(Wd.dy-cy)*T,(Wd.dx!==Wd.px||Wd.dy!==Wd.py)?-Math.abs(Math.sin(t*14)):0,Wd.face<0);
- const gx=(Wd.dx-cx+.5)*T,gy=(Wd.dy-cy+.5)*T,gr=c.createRadialGradient(gx,gy,T*1.6,gx,gy,T*7);gr.addColorStop(0,'rgba(10,6,16,0)');gr.addColorStop(1,'rgba(10,6,16,.72)');c.fillStyle=gr;c.fillRect(0,0,W,H);
+ const gx=(Wd.dx-cx+.5)*T,gy=(Wd.dy-cy+.5)*T,gr=c.createRadialGradient(gx,gy,T*1.6,gx,gy,T*7);gr.addColorStop(0,`rgba(${A.vig},0)`);gr.addColorStop(1,`rgba(${A.vig},${A.id==='cave'?.72:.62})`);c.fillStyle=gr;c.fillRect(0,0,W,H);
+ glows.forEach(([x,y,col,rad,al])=>{const g3=c.createRadialGradient(x,y,1,x,y,rad);g3.addColorStop(0,col);g3.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=al*(.8+.2*Math.sin(t*2+x));c.fillStyle=g3;c.fillRect(x-rad,y-rad,rad*2,rad*2);c.globalAlpha=1});
+ ambient(c,A,t,cx,cy,W,H);
  torches.forEach(([x,y])=>{const g2=c.createRadialGradient(x,y,1,x,y,T*2.2);g2.addColorStop(0,'rgba(255,190,90,.35)');g2.addColorStop(1,'rgba(255,190,90,0)');c.fillStyle=g2;c.fillRect(x-T*2.2,y-T*2.2,T*4.4,T*4.4)})}
+function ambient(c,A,t,cx,cy,W,H){const ps=Wd.parts,n={dust:14,spores:26,embers:34,sparkles:22,glints:18}[A.amb]||0;
+ while(ps.length<n){const fresh=!ps.init;ps.push({x:cx+Math.random()*VW,y:cy+(fresh?Math.random()*VH:A.amb==='embers'||A.amb==='spores'?VH+.2:Math.random()*VH),s:Math.random(),l:0,L:2+Math.random()*3})}ps.init=1;
+ for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.l+=1/60;if(p.l>p.L||p.y<cy-1||p.x<cx-1||p.x>cx+VW+1||p.y>cy+VH+1){ps.splice(i,1);continue}
+  const X=(p.x-cx)*T,Y=(p.y-cy)*T,fade=Math.min(1,p.l*2,(p.L-p.l)*2);
+  if(A.amb==='dust'){p.x+=.003*Math.sin(t+p.s*9);p.y+=.002;c.fillStyle=`rgba(200,190,220,${.35*fade})`;c.fillRect(X,Y,1,1)}
+  else if(A.amb==='spores'){p.y-=.006;p.x+=.006*Math.sin(t*1.5+p.s*9);c.fillStyle=`rgba(${p.s<.6?'150,255,140':'255,200,120'},${.8*fade})`;c.fillRect(X,Y,2,2);c.fillStyle=`rgba(150,255,140,${.15*fade})`;c.fillRect(X-1,Y-1,4,4)}
+  else if(A.amb==='embers'){p.y-=.018+p.s*.012;p.x+=.008*Math.sin(t*3+p.s*9);c.fillStyle=`rgba(255,${120+Math.floor(p.s*110)},40,${.9*fade})`;c.fillRect(X,Y,p.s<.5?1:2,p.s<.5?1:2)}
+  else if(A.amb==='sparkles'){const tw=Math.max(0,Math.sin(p.l*4));c.fillStyle=`rgba(230,190,255,${tw*fade})`;c.fillRect(X,Y-1,1,3);c.fillRect(X-1,Y,3,1)}
+  else if(A.amb==='glints'){const tw=Math.max(0,Math.sin(p.l*3));c.fillStyle=`rgba(220,250,255,${tw*fade})`;c.fillRect(X,Y-2,1,5);c.fillRect(X-2,Y,5,1);c.fillStyle=`rgba(255,255,255,${tw*fade})`;c.fillRect(X,Y,1,1)}}}
 const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
-addEventListener('keydown',e=>{if(scrName!=='world'||modalOpen)return;const k=KEYS[e.key];if(k){e.preventDefault();held=k}});
-addEventListener('keyup',e=>{const k=KEYS[e.key];if(k&&held&&held[0]===k[0]&&held[1]===k[1])held=null});
+addEventListener('keydown',e=>{if(scrName!=='world'||modalOpen)return;const k=KEYS[e.key];if(!k)return;e.preventDefault();if(e.repeat){if(!held){held=k;holdT=performance.now()}return}press(k)});
+addEventListener('keyup',e=>{const k=KEYS[e.key];if(k)release(k)});
 
 /* ---------- battle: trio vs gang ---------- */
 let B=null;
 const STAL=(()=>{let s='0 0,100% 0,100% 30%';for(let i=19;i>=1;i--){const x=i*5;s+=`,${x+2.5}% ${i%3?30:70}%,${x}% ${i%2?20:45}%`}return `polygon(${s},0 40%)`})();
-function startBattle(n,x,y){const p=P(),lead=MON[n-1],L=p.level,sk=1+.15*(p.stage-1);Wd.busy=true;saveAdv();
+function startBattle(n,x,y){const p=P(),AM=Wd.area.mon,lead=AM[n-1],L=p.level,sk=1+.15*(p.stage-1);Wd.busy=true;saveAdv();
  const team=p.team.map((t,i)=>[t,i]).filter(([t])=>t.on).slice(0,2);
  const allies=[{kind:'h',name:p.name,spr:p.hero,hp:maxHp(p),max:maxHp(p)}].concat(team.map(([t,i])=>{const d=petDef(t.id);return{kind:'p',i,name:d.n,spr:d.spr,pal:d.pal,hp:petHp(t),max:petHp(t)}}));
  const mk=(m,role)=>{const hp=Math.round((14+L*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+L*.9)*sk+(m.boss?2:0)),boss:m.boss}};
- const foes=[mk(lead,lead.boss?1.8:1)];for(let i=1;i<allies.length;i++)foes.push(mk(MON[R(0,3)],.8));
- B={x,y,allies,foes,turn:0,round:1,lead};scrName='battle';renderBattle();
+ const foes=[mk(lead,lead.boss?1.8:1)];for(let i=1;i<allies.length;i++)foes.push(mk(AM[R(0,3)],.8));
+ B={x,y,allies,foes,turn:0,round:1,lead,area:Wd.area};scrName='battle';renderBattle();
  log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
 const alive=a=>a.filter(f=>f.hp>0);
 function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span>${f.kind==='h'?`<span class="gear">${P().items.sword?itemImgE(P(),'sword',P().items.sword):''}${P().items.armor?itemImgE(P(),'armor',P().items.armor):''}</span>`:''}<div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
  const crys=[[14,22],[33,14],[61,20],[80,12],[48,30]].map(([l,t],i)=>`<i class="cr" style="left:${l}%;top:${t+30}px;animation-delay:${i*.5}s"></i>`).join('');
- scr.innerHTML=`<div class="arena" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
+ scr.innerHTML=`<div class="arena a-${(B.area||AREAS[0]).id}" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
  <div class="team2">${B.allies.map((f,i)=>card(f,i,'a')).join('')}</div><div class="team2 foes">${B.foes.map((f,i)=>card(f,i,'f')).join('')}</div><div class="fxl" id="fxl"></div></div>
  <div class="turn" id="turn"></div><div class="log" id="log" aria-live="polite"></div><div class="moves" id="moves"></div>`}
 function log(t){const l=$('#log');if(l)l.textContent=t}
@@ -748,13 +828,13 @@ async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> 
   const sp=enchLv(p,'armor','spiky');if(sp&&hitList.some(x=>x.kind==='h')){f.hp-=2*sp;fx(fe,'ring','-'+2*sp);upd();msg+=` Spiky armor pokes back for ${2*sp}!`}
   log(msg);await sleep(1100);if(!alive(B.foes).length)break}
  if(!alive(B.foes).length){await win();return}}
-async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(4,8)+p.stage*4+B.foes.length*2+(lead.boss?15:0),egg=lead.boss||Math.random()<.3+eggBonus(p),rare=egg&&(lead.boss||(p.stage>=3&&Math.random()<.2));
+async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(4,8)+p.stage*4+B.foes.length*2+(lead.boss?15:0)+2*AREAS.indexOf(B.area||AREAS[0]),egg=lead.boss||Math.random()<.3+eggBonus(p),rare=egg&&(lead.boss||(p.stage>=3&&Math.random()<.2));
  const L=$('#fxl');if(L){const bn=document.createElement('div');bn.className='banner';bn.textContent='VICTORY!';L.appendChild(bn);const a=$('#arena');for(let k=0;k<5;k++)setTimeout(()=>{const e=document.createElement('i');e.style.cssText=`position:absolute;left:${10+Math.random()*80}%;top:${20+Math.random()*50}%;width:1px;height:1px`;a.appendChild(e);fx(e,'confetti');setTimeout(()=>e.remove(),900)},k*180)}
  $('#moves').innerHTML='';$('#turn').innerHTML='<b>You won!</b>';
  p.gems+=n;if(rare)p.rareEggs++;else if(egg)p.eggs++;Wd.g[B.y][B.x]='.';B=null;Wd.busy=false;saveAdv();hud();await sleep(1500);
  const left=countMon();
  notice(`${img(lead.spr,lead.pal,'big')}<h2>You beat ${esc(lead.boss?lead.n:'the monster gang')}!</h2><p>Your team wins <b>${n} gems</b>${rare?' and a shiny <b>RARE egg</b>':egg?' and a <b>creature egg</b>':''}!</p>`,[[left?'Keep exploring':'Finish stage',()=>{
-  if(left){renderWorld();return}p.stage++;p.adv.battle=null;save();Wd=null;notice(`${img('dummy',{S:'#9b6bd6',T:'#ffd23f'},'big')}<h2>Cave cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>`,[['Back to camp',()=>show('camp')]])}]])}
+  if(left){renderWorld();return}const ar=Wd.area,was=areasOpen(p);p.stage++;p.adv.battle=null;save();Wd=null;const nu=areasOpen(p)>was?AREAS[was]:null;notice(`${img(ar.mon[4].spr,ar.mon[4].pal,'big')}<h2>${esc(ar.n)} cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>${nu?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(nu.n)}!</p>`:''}`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
 window.claude?.hot?.snapshot?.(()=>({cur}));
