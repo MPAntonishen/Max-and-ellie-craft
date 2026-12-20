@@ -213,6 +213,10 @@ textarea{width:100%;min-height:80px;font-size:13px;word-break:break-all}
 .pj.spore{width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c8f07a 0 4px,transparent 5px),radial-gradient(circle at 70% 40%,#a8e05a 0 5px,transparent 6px),radial-gradient(circle at 45% 75%,#d8ff9a 0 4px,transparent 5px),radial-gradient(circle at 80% 80%,#9ad04a 0 3px,transparent 4px)}
 .pj.bubble{background:#fff;color:#2a1a12;font:13px "Press Start 2P";padding:8px 10px;border-radius:12px;white-space:nowrap;box-shadow:3px 3px 0 #000}
 .pj.boom{width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #7ff3e8;box-shadow:0 0 20px #7ff3e8}
+.pj.swordpj{width:52px;height:52px;margin:-26px;z-index:4}
+.mv .mvi{width:28px;height:auto;vertical-align:-6px;margin-right:8px}
+.mv.sw{background:#4a3a2a;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4),0 0 0 3px #ffcf3f}
+.ft .gear{display:flex;gap:4px;align-items:center}.ft .gear img{width:20px!important;height:auto}
 .pj.heart{width:20px;height:20px;margin:-10px;background:#ff6fae;clip-path:path('M10 18 L2 9 A4.5 4.5 0 0 1 10 4 A4.5 4.5 0 0 1 18 9 Z')}
 .ft.pickable{cursor:pointer;box-shadow:0 0 0 4px var(--pink),0 0 22px rgba(255,111,174,.6);animation:pk 1s ease-in-out infinite}
 .ft.pickable:hover{background:rgba(255,111,174,.3);transform:scale(1.04)}
@@ -292,7 +296,7 @@ const url=(n,p)=>{const c=spr(n,p);return c._u||(c._u=c.toDataURL())};
 const img=(n,p,cls='')=>`<img class="px ${cls}" src="${url(n,p)}" alt="">`;
 
 const HEROES={ellie:{n:'Ellie',sub:'Age 6, blond hair, blue eyes',special:'Sparkle Swing',fx:'sparkle'},max:{n:'Max',sub:'Age 8, sandy blond, blue eyes',special:'Diamond Strike',fx:'diamond'},dragon:{n:'Dragon',sub:'Breathes fire',special:'Fire Breath',fx:'fire'},unicorn:{n:'Unicorn',sub:'Magic horn',special:'Rainbow Blast',fx:'rainbow'},kitty:{n:'Kitty',sub:'Super quick',special:'Super Pounce',fx:'slash'}};
-const MOVES={bonk:{n:'Bonk',pw:6,pj:'bonk'},spin:{n:'Spin Attack',pw:9,pj:'spin',area:1},cheer:{n:'Team Cheer',heal:14,pj:'heal'},pound:{n:'Ground Pound',pw:12,pj:'quake',area:1,shake:1},special:{n:'',pw:16,shake:1}};
+const MOVES={sword:{n:'Sword Strike',pw:0,pj:'sword'},bonk:{n:'Bonk',pw:6,pj:'bonk'},spin:{n:'Spin Attack',pw:9,pj:'spin',area:1},cheer:{n:'Team Cheer',heal:14,pj:'heal'},pound:{n:'Ground Pound',pw:12,pj:'quake',area:1,shake:1},special:{n:'',pw:16,shake:1}};
 const HERO_PJ={sparkle:'star',diamond:'diamond',fire:'bigfire',rainbow:'rainbow',slash:'claw'};
 const LEARN=['spin','cheer','pound','special'];
 const MON=[
@@ -309,10 +313,10 @@ const PETS=[
  {id:'batb',n:'Bat Buddy',spr:'bat',pal:{V:'#2fb3a6',Z:'#fff'},pw:2,fx:'ring',mv:[['Echo Screech',5,0,'wave'],['Wing Gust',8,0,'wind'],['Sonic Boom',12,1,'boom']]}];
 const petDef=id=>PETS.find(p=>p.id===id);
 const TIERC=['#b07a43','#9a96a0','#dfe3ea','#4fe3e0'];
-const ITEMS={sword:{n:'Sword',does:'Stronger attacks in battle'},armor:{n:'Armor',does:'Monsters hurt less, more health'},pick:{n:'Pickaxe',does:'More gems from every boulder'}};
+const ITEMS={sword:{n:'Sword',does:'Unlocks Sword Strike, your strongest basic move. Better swords hit harder'},armor:{n:'Armor',does:'More health, and monster hits on your hero are weaker'},pick:{n:'Pickaxe',does:'More gems from every boulder'}};
 const TIERS=['Wood','Stone','Iron','Crystal'],COST=[4,10,20,35];
 const ENCH={
- sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`+${2*l} damage on every hero hit`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`+${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Also hits the other monsters for ${2*l}`},{id:'ko',n:'Knockout',g:'glowG',max:1,cost:[250],d:()=>'10% chance to knock out a monster in ONE hit (single-target attacks)'}],
+ sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`Sword Strike does +${2*l} fire damage`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`Sword Strike gets +${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Sword Strike also hits the other monsters for ${2*l}`},{id:'ko',n:'Knockout',g:'glowG',max:1,cost:[250],d:()=>'Sword Strike has a 10% chance to knock out a monster in ONE hit'}],
  armor:[{id:'shield',n:'Shield',g:'glowB',d:l=>`Monsters hit your hero ${l} less`},{id:'heal',n:'Healing',g:'glowP',d:l=>`Your hero heals ${2*l} every round`},{id:'spiky',n:'Spiky',g:'glowF',d:l=>`Monsters that hit your hero take ${2*l}`}],
  pick:[{id:'dig',n:'Lucky Digging',g:'glowB',d:l=>`+${l} gem${l>1?'s':''} from every boulder`},{id:'treasure',n:'Treasure Sense',g:'glowF',d:l=>`+${2*l} gems from every chest`},{id:'eggs',n:'Egg Finder',g:'glowP',d:l=>`+${10*l}% chance to find eggs`}]};
 const ECOST=[8,16,28],ROMAN=['','I','II','III'];
@@ -392,9 +396,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};sav
 let cur=null;const P=()=>DB.profiles[cur];
 const need=l=>40+l*20,petNeed=l=>30+l*15;
 const maxHp=p=>30+p.level*5+p.items.armor*10+p.hpBonus,petHp=t=>18+t.lv*5;
-const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25+p.items.sword*.25))+2*enchLv(p,'sword','fire');
+const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25));
+const swordPw=p=>6+4*p.items.sword,swordDmg=p=>dmgOf(p,swordPw(p))+2*enchLv(p,'sword','fire');
 const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.08));
-const moveName=id=>id==='special'?HEROES[P().hero].special:MOVES[id].n;
+const moveName=id=>id==='special'?HEROES[P().hero].special:id==='sword'?`${TIERS[P().items.sword-1]||''} Sword Strike`.trim():MOVES[id].n;
 const heroImg=(p,cls)=>p.hero?img(p.hero,null,cls):`<span class="ini">${esc(p.name[0]||'?')}</span>`;
 const eggBonus=p=>.1*enchLv(p,'pick','eggs');
 
@@ -451,7 +456,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.1</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.2</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Math settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div></section>`;
@@ -464,7 +469,7 @@ const SCREENS={
   $('#lf').onchange=e=>loadFile(e.target.files[0]);$('#addp').onsubmit=e=>{e.preventDefault();const n=$('#np').value.trim();if(!n)return;let id=n.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.profiles[id]=newProfile(n,$('#npg').value);DB.order.push(id);save();show('title')}},
  hero(){const p=P();scr.innerHTML=`<h2>${esc(p.name)}, choose your hero!</h2><p class="dim2">You can change heroes any time at camp.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hc${p.hero===k?' on':''}" data-h="${k}">${img(k)}<b>${h.n}</b><span>${h.sub}</span><span>Special: ${h.special}</span></button>`).join('')}</div>`;
   scr.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{p.hero=b.dataset.h;save();show('camp')})},
- camp(){const p=P();const tm=p.team.filter(t=>t.on);scr.innerHTML=`<div class="panel campbar">${heroImg(p,'')}<div style="flex:1;min-width:200px"><h2 style="margin:0 0 6px">${esc(p.name)} the ${HEROES[p.hero].n}</h2><div class="dim2">Level ${p.level} · Power ${p.power} · Health ${maxHp(p)} · Moves: ${p.moves.map(moveName).map(esc).join(', ')}</div><div class="bar" style="margin-top:8px" title="Experience"><i style="width:${Math.round(p.xp/need(p.level)*100)}%"></i></div><div class="dim2" style="font-size:14px">${need(p.level)-p.xp} XP to the next level. Every right answer gives XP!</div></div>${tm.length?`<div class="row" title="Battle team">${tm.map(t=>{const d=petDef(t.id);return `<div style="text-align:center">${img(d.spr,d.pal)}<div class="dim2" style="font-size:13px">Lv ${t.lv}</div></div>`}).join('')}</div>`:''}</div>
+ camp(){const p=P();const tm=p.team.filter(t=>t.on);scr.innerHTML=`<div class="panel campbar">${heroImg(p,'')}<div style="flex:1;min-width:200px"><h2 style="margin:0 0 6px">${esc(p.name)} the ${HEROES[p.hero].n}</h2><div class="dim2">Level ${p.level} · Power ${p.power} · Health ${maxHp(p)} · Moves: ${(p.items.sword?['sword']:[]).concat(p.moves).map(moveName).map(esc).join(', ')}</div><div class="bar" style="margin-top:8px" title="Experience"><i style="width:${Math.round(p.xp/need(p.level)*100)}%"></i></div><div class="dim2" style="font-size:14px">${need(p.level)-p.xp} XP to the next level. Every right answer gives XP!</div></div>${tm.length?`<div class="row" title="Battle team">${tm.map(t=>{const d=petDef(t.id);return `<div style="text-align:center">${img(d.spr,d.pal)}<div class="dim2" style="font-size:13px">Lv ${t.lv}</div></div>`}).join('')}</div>`:''}</div>
   <div class="tiles">
    <button class="tile" id="t1">${img('hog')}<b>Rescue Crystal</b><span>${p.adv.rescue?'<em>Adventure in progress!</em> ':''}Crystal the hedgehog is lost in the caves! Mine boulders, tiptoe past bats and fix bridges.${p.rescues?` Rescued ${p.rescues}×`:''}</span></button>
    <button class="tile" id="t2">${img('dummy')}<b>Battle Quest</b><span>${p.adv.battle?'<em>Adventure in progress!</em> ':''}Battle teams of silly monsters with your pets. Stage ${p.stage}.</span></button>
@@ -628,7 +633,7 @@ function startBattle(n,x,y){const p=P(),lead=MON[n-1],L=p.level,sk=1+.15*(p.stag
  B={x,y,allies,foes,turn:0,round:1,lead};scrName='battle';renderBattle();
  log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
 const alive=a=>a.filter(f=>f.hp>0);
-function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span><div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
+function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span>${f.kind==='h'?`<span class="gear">${P().items.sword?itemImgE(P(),'sword',P().items.sword):''}${P().items.armor?itemImgE(P(),'armor',P().items.armor):''}</span>`:''}<div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
  const crys=[[14,22],[33,14],[61,20],[80,12],[48,30]].map(([l,t],i)=>`<i class="cr" style="left:${l}%;top:${t+30}px;animation-delay:${i*.5}s"></i>`).join('');
  scr.innerHTML=`<div class="arena" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
  <div class="team2">${B.allies.map((f,i)=>card(f,i,'a')).join('')}</div><div class="team2 foes">${B.foes.map((f,i)=>card(f,i,'f')).join('')}</div><div class="fxl" id="fxl"></div></div>
@@ -650,7 +655,7 @@ function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classL
  if(a.hp<=0){$('#turn').innerHTML=`<b>${esc(a.name)}</b> is knocked out! Solve a problem to help them up.`;html=`<button class="mv rv" id="rev">Revive ${esc(a.name)}!<small>Solve to bring them back with health</small></button>`}
  else{$('#turn').innerHTML=`It's <b>${esc(a.name)}</b>'s turn! Pick a move.`;
   const AT=' <span class="tag">HITS ALL</span>';
-  if(a.kind==='h')html=p.moves.map(id=>{const mv=MOVES[id];return `<button class="mv" data-m="${id}">${esc(moveName(id))}${mv.area?AT:''}<small>${mv.heal?`Heals the whole team ${mv.heal}`:mv.area?`Power ${Math.round(dmgOf(p,mv.pw)*.65)} to every monster`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
+  if(a.kind==='h')html=(p.items.sword?['sword']:[]).concat(p.moves).map(id=>{const mv=MOVES[id];if(id==='sword'){const el=enchList(p,'sword');return `<button class="mv sw" data-m="sword">${itemImgE(p,'sword',p.items.sword,'mvi')}${esc(moveName('sword'))}<small>Power ${swordDmg(p)}${el.length?' · '+el.map(x=>enm(x,enchLv(p,'sword',x.id))).join(', '):''}</small></button>`}return `<button class="mv" data-m="${id}">${esc(moveName(id))}${mv.area?AT:''}<small>${mv.heal?`Heals the whole team ${mv.heal}`:mv.area?`Power ${Math.round(dmgOf(p,mv.pw)*.65)} to every monster`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
   else{const t=p.team[a.i],d=petDef(t.id);html=d.mv.slice(0,t.moves).map((m,k)=>`<button class="mv" data-pm="${k}">${esc(m[0])}${m[2]?AT:''}<small>${m[2]?`Power ${Math.round(petDmg(t,m[1])*.65)} to every monster`:`Power ${petDmg(t,m[1])}`}</small></button>`).join('')}}
  $('#moves').innerHTML=html+`<button class="mv" id="run">Run away<small>Back to the cave</small></button>`;
  $('#moves').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>heroMove(b.dataset.m));
@@ -688,6 +693,9 @@ async function attackFx(kind,fromEl,toEls){const L=$('#fxl');if(!L||!fromEl||!to
   case 'blob':return travel('blob',420,'rotate(360deg)');
   case 'rock':return travel('blob grey',420,'rotate(540deg)');
   case 'blah':return travel('bubble',480,'',pick(['BLAH!','blah blah!','BLAH BLAH!']));
+  case 'sword':{const p=P(),fire=enchLv(p,'sword','fire');return Promise.all(T.map(([x,y],i)=>sleep(i*90).then(()=>{const e=document.createElement('img');e.className='pj swordpj px';e.src=url('sword',{W:TIERC[Math.max(0,p.items.sword-1)]});e.setAttribute('style',glowStyle(p,'sword'));e.alt='';L.appendChild(e);
+   if(fire)[1,2,3].forEach(k=>setTimeout(()=>{const fb=mkpj('fireball',x0,y0);fly(fb,x0+(x-x0)*k/4,y0-40,x,y,260)},k*90));
+   return pop(e,480,[{transform:`translate(${x0}px,${y0-30}px) rotate(-70deg) scale(1)`},{transform:`translate(${(x0+x)/2}px,${Math.min(y0,y)-60}px) rotate(40deg) scale(1.4)`,offset:.55},{transform:`translate(${x}px,${y-10}px) rotate(170deg) scale(1.1)`}])})))}
   case 'heal':return Promise.all(toEls.map(el=>{const [x,y]=center(el);return Promise.all([0,1,2].map(k=>{const ox=x+R(-20,20);return sleep(k*90).then(()=>pop(mkpj('heart',ox,y),600,[{transform:`translate(${ox}px,${y}px)`,opacity:1},{transform:`translate(${ox}px,${y-60}px)`,opacity:0}]))}))}));
  }}
 /* --- choosing a target --- */
@@ -697,16 +705,18 @@ function chooseTargets(area,who){const foes=alive(B.foes);if(area)return Promise
   els.forEach((e,i)=>{e.classList.add('pickable');e.setAttribute('role','button');e.tabIndex=0;e.onclick=()=>done([foes[i]]);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();done([foes[i]])}}});els[0]&&els[0].focus();
   $('#tcx').onclick=()=>{done(null);showTurn()}})}
 async function strike(attIdx,targets,dmg,kind,big,sup){const ae=$('#a'+attIdx);anim(ae,'lunge');const els=targets.map(t=>$('#f'+B.foes.indexOf(t)));await attackFx(kind,ae,els);
- targets.forEach((t,i)=>{t.hp-=dmg;anim(els[i],'hit');fx(els[i],IMPACT[kind]||'sparkle',(typeof sup==='string'?sup+' ':sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'')});if(big||sup||targets.length>1)shake();upd()}
+ const imp=kind==='sword'?(enchLv(P(),'sword','fire')?'fire':'slash'):IMPACT[kind]||'sparkle';
+ targets.forEach((t,i)=>{t.hp-=dmg;anim(els[i],'hit');if(sup==='KNOCKOUT!'){fx(els[i],'ring');fx(els[i],'confetti')}fx(els[i],imp,(typeof sup==='string'?sup+' ':sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'')});if(big||sup||targets.length>1)shake();upd()}
 async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='special'?HERO_PJ[HEROES[p.hero].fx]||'star':mv.pj;
  let targets=[];if(!mv.heal){targets=await chooseTargets(mv.area,nm);if(!targets)return}
  lockMoves();const first=await askP(`${nm}! Solve it to power up your move.`,{});
  if(mv.heal){const h=first?mv.heal:Math.ceil(mv.heal/2);const al=alive(B.allies);await attackFx('heal',$('#a0'),al.map(f=>$('#a'+B.allies.indexOf(f))));al.forEach(f=>{f.hp=Math.min(f.max,f.hp+h);fx($('#a'+B.allies.indexOf(f)),'heal','+'+h,'heal')});upd();log(`Your team cheers! Everyone heals ${h}.`);await sleep(1000);return next()}
- let d=dmgOf(p,mv.pw);if(mv.area)d=Math.round(d*.65);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+.1*enchLv(p,'sword','lucky');if(sup)d=Math.round(d*1.5);
- const ko=!mv.area&&enchLv(p,'sword','ko')&&Math.random()<.1;if(ko)d=Math.max(d,targets[0].hp);
- const kind=enchLv(p,'sword','fire')&&pj==='bonk'?'fireball':pj;await strike(0,targets,d,kind,mv.shake||ko,ko?'KNOCKOUT!':sup);
+ const isS=id==='sword';let d=isS?swordDmg(p):dmgOf(p,mv.pw);if(mv.area)d=Math.round(d*.65);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+(isS?.1*enchLv(p,'sword','lucky'):0);if(sup)d=Math.round(d*1.5);
+ const ko=isS&&enchLv(p,'sword','ko')&&Math.random()<.1;if(ko)d=Math.max(d,targets[0].hp);
+ await strike(0,targets,d,pj,mv.shake||ko,ko?'KNOCKOUT!':sup);
  let msg=mv.area?`${nm} hits ALL the monsters for ${d} each!`:ko?`KNOCKOUT! ${nm} knocks out ${targets[0].name} in one hit!`:`${nm} hits ${targets[0].name} for ${d}!`;msg+=`${sup&&!ko?' SUPER HIT!':''}${first||ko?'':' (Half power, but you figured it out!)'}`;
- const w=enchLv(p,'sword','wide');if(w&&!mv.area){alive(B.foes).filter(f=>!targets.includes(f)).forEach(f=>{f.hp-=2*w;fx($('#f'+B.foes.indexOf(f)),'ring','-'+2*w)});upd();msg+=` Wide Swing hits the others for ${2*w}!`}
+ const w=isS&&enchLv(p,'sword','wide');if(w){alive(B.foes).filter(f=>!targets.includes(f)).forEach(f=>{f.hp-=2*w;fx($('#f'+B.foes.indexOf(f)),'ring','-'+2*w)});upd();msg+=` Wide Swing hits the others for ${2*w}!`}
+ if(isS&&enchLv(p,'sword','fire'))msg+=' Fire sword burns!';
  log(msg);await sleep(1000);next()}
 async function petMove(k){const a=B.allies[B.turn],ai=B.turn,t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
  const targets=await chooseTargets(m[2],`${d.n}'s ${m[0]}`);if(!targets)return;lockMoves();
@@ -714,7 +724,7 @@ async function petMove(k){const a=B.allies[B.turn],ai=B.turn,t=P().team[a.i],d=p
  let dm=petDmg(t,m[1]);if(m[2])dm=Math.round(dm*.65);if(!first)dm=Math.ceil(dm/2);const sup=first&&Math.random()<.12;if(sup)dm=Math.round(dm*1.5);
  await strike(ai,targets,dm,m[3]||d.fx,k===2,sup);log(m[2]?`${d.n}'s ${m[0]} hits ALL the monsters for ${dm} each!${sup?' SUPER HIT!':''}`:`${d.n}'s ${m[0]} hits ${targets[0].name} for ${dm}!${sup?' SUPER HIT!':''}`);await sleep(1000);next()}
 async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn++;if(B.turn<B.allies.length)return showTurn();await foesTurn();if(!B)return;B.turn=0;B.round++;
- const p=P(),hl=enchLv(p,'armor','heal'),h=B.allies[0];if(hl&&h.hp>0&&h.hp<h.max){h.hp=Math.min(h.max,h.hp+2*hl);upd();fx($('#a0'),'heal','+'+2*hl,'heal')}
+ const p=P(),hl=enchLv(p,'armor','heal'),h=B.allies[0];if(hl&&h.hp>0&&h.hp<h.max){h.hp=Math.min(h.max,h.hp+2*hl);upd();fx($('#a0'),'heal','+'+2*hl,'heal');log(`Healing armor gives ${h.name} +${2*hl} health.`)}
  showTurn()}
 async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> are attacking!';lockMoves();scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));
  for(const f of alive(B.foes)){const targets=alive(B.allies);if(!targets.length)break;const tg=pick(targets),ti=B.allies.indexOf(tg),fe=$('#f'+B.foes.indexOf(f)),te=$('#a'+ti);
@@ -722,7 +732,7 @@ async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> 
   const dmgTo=x=>x.kind==='h'?Math.max(1,Math.round(f.atk*(area?.6:1))-p.items.armor-enchLv(p,'armor','shield')):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
   anim(fe,'lunge');await attackFx(f.m.pj||'blob',fe,hitList.map(x=>$('#a'+B.allies.indexOf(x))));
   let msg=area?`${f.name}: "${f.m.areaSay}"`:`${f.name}: "${f.m.say}"`,ko=[];
-  hitList.forEach(x=>{const d=dmgTo(x),xe=$('#a'+B.allies.indexOf(x));x.hp=Math.max(0,x.hp-d);anim(xe,'hit');fx(xe,IMPACT[f.m.pj]||'sparkle','-'+d);if(!area)msg+=` ${x.name} takes ${d}.`;if(x.hp<=0)ko.push(x.name)});if(area){shake();msg+=' Everyone takes damage!'}upd();
+  hitList.forEach(x=>{const d=dmgTo(x),xe=$('#a'+B.allies.indexOf(x));x.hp=Math.max(0,x.hp-d);anim(xe,'hit');fx(xe,IMPACT[f.m.pj]||'sparkle','-'+d);if(x.kind==='h'){const raw=Math.round(f.atk*(area?.6:1)),bl=raw-d;if(bl>0){setTimeout(()=>fx(xe,'diamond','Blocked '+bl,'heal'),350);msg+=` ${p.name}'s armor blocked ${bl}!`}}if(!area)msg+=` ${x.name} takes ${d}.`;if(x.hp<=0)ko.push(x.name)});if(area){shake();msg+=' Everyone takes damage!'}upd();
   if(ko.length)msg+=` ${ko.join(' and ')} ${ko.length>1?'are':'is'} knocked out!`;
   const sp=enchLv(p,'armor','spiky');if(sp&&hitList.some(x=>x.kind==='h')){f.hp-=2*sp;fx(fe,'ring','-'+2*sp);upd();msg+=` Spiky armor pokes back for ${2*sp}!`}
   log(msg);await sleep(1100);if(!alive(B.foes).length)break}
