@@ -311,15 +311,23 @@ const PETS=[
  {id:'skitty',n:'Shadow Kitty',spr:'kitty',pal:{O:'#6b6e80',D:'#3a3b48',T:'#6b6e80'},pw:2,fx:'slash',mv:[['Sneaky Swipe',5,0,'claw'],['Shadow Pounce',8,0,'shadow'],['Nine Lives Strike',12,1,'clawall']]},
  {id:'spike',n:'Spike Jr.',spr:'hog',pal:{b:'#2f5f9f',B:'#4a85c9'},pw:2,fx:'ring',mv:[['Spike Roll',5,0,'spikeball'],['Needle Rain',8,1,'needles'],['Super Spiky Ball',12,0,'bigspike']]},
  {id:'batb',n:'Bat Buddy',spr:'bat',pal:{V:'#2fb3a6',Z:'#fff'},pw:2,fx:'ring',mv:[['Echo Screech',5,0,'wave'],['Wing Gust',8,0,'wind'],['Sonic Boom',12,1,'boom']]}];
-const petDef=id=>PETS.find(p=>p.id===id);
-const TIERC=['#b07a43','#9a96a0','#dfe3ea','#4fe3e0'];
+const RARE_PETS=[
+ {id:'frost',n:'Frost Dragon',rare:1,spr:'dragon',pal:{G:'#7fd4ff',Y:'#ffffff',w:'#c9efff',K:'#2a6f9f'},pw:4,fx:'ring',mv:[['Snowball Puff',7,0,'wave'],['Blizzard Breath',11,1,'needles'],['Ice Age Roar',15,1,'boom']]},
+ {id:'gunicorn',n:'Golden Unicorn',rare:1,spr:'unicorn',pal:{P:'#ffcf3f',N:'#ffe9a8'},pw:4,fx:'rainbow',mv:[['Golden Kick',7,0,'star'],['Shining Horn',11,0,'rainbow'],['Golden Star Storm',15,1,'starfall']]},
+ {id:'jbuddy',n:'Jelly Buddy',rare:1,spr:'jelly',pal:{J:'#5ad15a',j:'#b8f0b8',M:'#1f6b1f'},pw:4,fx:'ring',mv:[['Wobble Bop',7,0,'blob'],['Jelly Splash',11,1,'blob'],['Mega Jiggle Quake',15,1,'quake']]},
+ {id:'cbat',n:'Crystal Bat',rare:1,spr:'bat',pal:{V:'#4fe3e0',Z:'#e8ffff'},pw:4,fx:'ring',mv:[['Crystal Chirp',7,0,'diamond'],['Gem Wing',11,0,'wind'],['Diamond Sonic Boom',15,1,'boom']]},
+ {id:'mpal',n:'Mushroom Pal',rare:1,spr:'mush',pal:{R:'#9b6bd6',M:'#4a2a7a'},pw:4,fx:'ring',mv:[['Spore Toss',7,0,'spore'],['Puffball Cloud',11,1,'spore'],['Giant Mushroom Stomp',15,1,'quake']]}];
+const ALLPETS=PETS.concat(RARE_PETS);
+const petDef=id=>ALLPETS.find(p=>p.id===id);
+const GOLDEGG={E:'#ffd23f',s:'#ff6fd8'};
+const TIERC=['#b07a43','#9a96a0','#dfe3ea','#4fe3e0','#c9d6ff','#9b4dff','#ff6fd8','#ffcf3f'];
 const ITEMS={sword:{n:'Sword',does:'Unlocks Sword Strike, your strongest basic move. Better swords hit harder'},armor:{n:'Armor',does:'More health, and monster hits on your hero are weaker'},pick:{n:'Pickaxe',does:'More gems from every boulder'}};
-const TIERS=['Wood','Stone','Iron','Crystal'],COST=[4,10,20,35];
+const TIERS=['Wood','Stone','Iron','Crystal','Starmetal','Dragonglass','Rainbow','Legendary'],COST=[4,10,20,35,60,110,180,275];
 const ENCH={
  sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`Sword Strike does +${2*l} fire damage`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`Sword Strike gets +${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Sword Strike also hits the other monsters for ${2*l}`},{id:'ko',n:'Knockout',g:'glowG',max:1,cost:[250],d:()=>'Sword Strike has a 10% chance to knock out a monster in ONE hit'}],
  armor:[{id:'shield',n:'Shield',g:'glowB',d:l=>`Monsters hit your hero ${l} less`},{id:'heal',n:'Healing',g:'glowP',d:l=>`Your hero heals ${2*l} every round`},{id:'spiky',n:'Spiky',g:'glowF',d:l=>`Monsters that hit your hero take ${2*l}`}],
  pick:[{id:'dig',n:'Lucky Digging',g:'glowB',d:l=>`+${l} gem${l>1?'s':''} from every boulder`},{id:'treasure',n:'Treasure Sense',g:'glowF',d:l=>`+${2*l} gems from every chest`},{id:'eggs',n:'Egg Finder',g:'glowP',d:l=>`+${10*l}% chance to find eggs`}]};
-const ECOST=[8,16,28],ROMAN=['','I','II','III'];
+const ECOST=[8,16,28,50,90],ROMAN=['','I','II','III','IV','V'];
 const enchLv=(p,item,id)=>(p.ench[item]&&p.ench[item][id])||0;
 const GLOWC={glowF:'#ff7a2a',glowB:'#4fe3e0',glowP:'#d07bff',glowG:'#ffcf3f'};
 const ecost=(x,nx)=>x.cost?x.cost[nx-1]:ECOST[nx-1],enm=(x,l)=>x.max===1?x.n:x.n+' '+ROMAN[l];
@@ -382,7 +390,7 @@ const PRESETS={
 const applyPreset=(st,k)=>{const p=PRESETS[k];st.cats=Object.fromEntries(Object.keys(CATS).map(c=>[c,p.cats.includes(c)]));st.max=p.max;st.times=p.times;st.style=p.style;st.pics=p.pics};
 function newProfile(name,pre){const st={};applyPreset(st,pre);return fixProfile({name,settings:st})}
 function fixPet(t){const d=petDef(t.id)||PETS[0];t.id=d.id;if(t.lv==null){t.lv=1;t.xp=0;t.moves=1;t.power=Math.max(0,(t.pw||d.pw)-d.pw)}t.xp=t.xp||0;t.moves=Math.min(3,Math.max(1,t.moves||1));t.power=t.power||0;t.on=!!t.on;return t}
-function fixProfile(p){const D={hero:null,gems:0,eggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{}};
+function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{}};
  for(const k in D)if(p[k]==null)p[k]=JSON.parse(JSON.stringify(D[k]));
  p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(t.on&&on<2)on++;else t.on=false});
  if(!p.settings)applyPreset(p.settings={},'g1');Object.keys(CATS).forEach(k=>{if(p.settings.cats[k]==null)p.settings.cats[k]=false});p.ver=3;return p}
@@ -394,7 +402,7 @@ if(!DB||!DB.order||!DB.order.length)DB={profiles:{ellie:newProfile('Ellie','g1')
 DB.order=DB.order.filter(id=>DB.profiles[id]);Object.values(DB.profiles).forEach(fixProfile);DB.ver=2;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};save();
 let cur=null;const P=()=>DB.profiles[cur];
-const need=l=>40+l*20,petNeed=l=>30+l*15;
+const need=l=>40+l*20+(l>10?(l-10)*15:0),petNeed=l=>30+l*15;
 const maxHp=p=>30+p.level*5+p.items.armor*10+p.hpBonus,petHp=t=>18+t.lv*5;
 const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25));
 const swordPw=p=>6+4*p.items.sword,swordDmg=p=>dmgOf(p,swordPw(p))+2*enchLv(p,'sword','fire');
@@ -413,7 +421,8 @@ function addXP(n){const p=P();p.xp+=n;while(p.xp>=need(p.level)){p.xp-=need(p.le
 function addPetXP(i,n){const t=P().team[i];if(!t)return;t.xp+=n;while(t.xp>=petNeed(t.lv)){t.xp-=petNeed(t.lv);t.lv++;LQ.push({k:'p',i,lv:t.lv})}save()}
 function afterLv(then){const e=LQ.shift();if(!e)return then();const p=P();
  if(e.k==='h'){const nx=LEARN.find(m=>!p.moves.includes(m));
-  modal(`${heroImg(p,'big')}<h2>Level ${e.lv}!</h2><p>You're getting stronger from all that math. Pick your reward:</p><div class="mrow">${nx?`<button class="btn go" id="l1">New move: ${esc(moveName(nx))}</button>`:`<button class="btn go" id="l1">Tougher: +10 health</button>`}<button class="btn cy" id="l2">Power up: stronger attacks</button></div>`);
+  const bonus=e.lv%5===0;if(bonus&&!e.paid){e.paid=1;p.gems+=20;save();hud()}
+  modal(`${heroImg(p,'big')}<h2>Level ${e.lv}!</h2>${bonus?`<p style="color:var(--gold);font-weight:900">Level ${e.lv} bonus: +20 gems!</p>`:''}<p>You're getting stronger from all that math. Pick your reward:</p><div class="mrow">${nx?`<button class="btn go" id="l1">New move: ${esc(moveName(nx))}</button>`:`<button class="btn go" id="l1">Tougher: +10 health</button>`}<button class="btn cy" id="l2">Power up: stronger attacks</button></div>`);
   $('#l1').onclick=()=>{nx?p.moves.push(nx):p.hpBonus+=10;save();closeModal();afterLv(then)};
   $('#l2').onclick=()=>{p.power++;save();closeModal();afterLv(then)}}
  else{const t=p.team[e.i],d=petDef(t.id),nm=t.moves<3?d.mv[t.moves][0]:null;
@@ -456,7 +465,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.2</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.3</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Math settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div></section>`;
@@ -474,7 +483,7 @@ const SCREENS={
    <button class="tile" id="t1">${img('hog')}<b>Rescue Crystal</b><span>${p.adv.rescue?'<em>Adventure in progress!</em> ':''}Crystal the hedgehog is lost in the caves! Mine boulders, tiptoe past bats and fix bridges.${p.rescues?` Rescued ${p.rescues}×`:''}</span></button>
    <button class="tile" id="t2">${img('dummy')}<b>Battle Quest</b><span>${p.adv.battle?'<em>Adventure in progress!</em> ':''}Battle teams of silly monsters with your pets. Stage ${p.stage}.</span></button>
    <button class="tile" id="t3">${img('sword',{W:TIERC[2]})}<b>Workshop</b><span>Craft and enchant swords, armor and pickaxes.</span></button>
-   <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}.</span></button>
+   <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}${p.rareEggs?` and ${p.rareEggs} rare egg${p.rareEggs===1?'':'s'}`:''}.</span></button>
   </div><div class="row"><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Math settings</button><button class="btn" id="gs">${GEAR}Settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
   $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');
   $('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#gs').onclick=()=>show('gear','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
@@ -504,22 +513,24 @@ const SCREENS={
   $('#bdel').onclick=()=>notice(`${heroImg(p,'big')}<h2>Remove ${esc(p.name)}?</h2><p>This deletes ${esc(p.name)}'s level ${p.level}, ${p.gems} gems and pets from this computer. It can't be undone unless you have a backup code or save file.</p>`,[[`Yes, remove ${p.name}`,()=>{delete DB.profiles[cur];DB.order=DB.order.filter(i=>i!==cur);if(!DB.order.length){DB.profiles.player=newProfile('Player','g1');DB.order=['player']}cur=null;save();show('title')},'ghost'],['Keep them',()=>show('gear',back)]]);
   $('#done').onclick=()=>show(back==='camp'&&P()&&P().hero?'camp':'title')},
  shop(){const p=P();scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Workshop</h2><button class="btn" id="bk">Back to camp</button></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
-  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<4?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
-  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||3)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
+  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<TIERS.length?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems${t>=4?'<small>Forge it: 3 problems in a row</small>':''}</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
+  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||5)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
   $('#bk').onclick=()=>show('camp');
-  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];ask(`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return;p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])})});
+  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];const N=t>=4?3:1;let i=0;const step=()=>ask(N>1?`Forge the ${TIERS[t]} ${ITEMS[k].n}! Problem ${i+1} of 3`:`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return show('shop');if(++i<N)return step();p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])});step()});
   scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
  nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Egg Nest</h2><button class="btn" id="bk">Back to camp</button></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
-  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${p.team.length?p.team.map((t,i)=>{const d=petDef(t.id);return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
+  <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',GOLDEGG,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.rareEggs}</b> rare egg${p.rareEggs===1?'':'s'}. Rare eggs come from bosses and from battles in Stage 3 and up. Five special pets hide inside! (${p.team.filter(t=>petDef(t.id).rare).length} of ${RARE_PETS.length} found)</p><button class="btn go" id="warmr" ${p.rareEggs?'':'disabled'}>Warm a rare egg</button></div></div>
+  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${p.team.length?p.team.map((t,i)=>{const d=petDef(t.id);return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
   $('#bk').onclick=()=>show('camp');
   scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const f=p.team.find(x=>x.on);f.on=false}t.on=!t.on;save();show('nest')});
-  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()}},
+  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
+  $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
 };
-function hatch(){const p=P();p.eggs--;const left=PETS.filter(d=>!p.team.some(t=>t.id===d.id));let d,msg;
+function hatch(rare){const p=P();if(rare)p.rareEggs--;else p.eggs--;const pool=rare?RARE_PETS:PETS,left=pool.filter(d=>!p.team.some(t=>t.id===d.id));let d,msg;
  if(left.length){d=pick(left);p.team.push(fixPet({id:d.id,on:p.team.filter(t=>t.on).length<2}));msg=`Meet <b>${d.n}</b>! Their first move is ${d.mv[0][0]}.`}
- else{const t=pick(p.team);t.power++;d=petDef(t.id);msg=`It was a power snack! <b>${d.n}</b> got stronger (Power ${t.power}).`}
- save();notice(`${img(d.spr,d.pal,'big')}<h2>It hatched!</h2><p>${msg}</p>`,[['Yay!',()=>show('nest')]])}
+ else{const mine=p.team.filter(t=>pool.some(d=>d.id===t.id)),t=pick(mine.length?mine:p.team);t.power++;d=petDef(t.id);msg=`It was a power snack! <b>${d.n}</b> got stronger (Power ${t.power}).`}
+ save();notice(`${img(d.spr,d.pal,'big')}<h2>${rare&&left.length?'A RARE pet hatched!':'It hatched!'}</h2><p>${msg}</p>`,[['Yay!',()=>show('nest')]])}
 
 /* ---------- cave world ---------- */
 const T=16,VW=15,VH=10;
@@ -737,12 +748,12 @@ async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> 
   const sp=enchLv(p,'armor','spiky');if(sp&&hitList.some(x=>x.kind==='h')){f.hp-=2*sp;fx(fe,'ring','-'+2*sp);upd();msg+=` Spiky armor pokes back for ${2*sp}!`}
   log(msg);await sleep(1100);if(!alive(B.foes).length)break}
  if(!alive(B.foes).length){await win();return}}
-async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(3,6)+p.stage*2+B.foes.length+(lead.boss?10:0),egg=lead.boss||Math.random()<.3+eggBonus(p);
+async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(4,8)+p.stage*4+B.foes.length*2+(lead.boss?15:0),egg=lead.boss||Math.random()<.3+eggBonus(p),rare=egg&&(lead.boss||(p.stage>=3&&Math.random()<.2));
  const L=$('#fxl');if(L){const bn=document.createElement('div');bn.className='banner';bn.textContent='VICTORY!';L.appendChild(bn);const a=$('#arena');for(let k=0;k<5;k++)setTimeout(()=>{const e=document.createElement('i');e.style.cssText=`position:absolute;left:${10+Math.random()*80}%;top:${20+Math.random()*50}%;width:1px;height:1px`;a.appendChild(e);fx(e,'confetti');setTimeout(()=>e.remove(),900)},k*180)}
  $('#moves').innerHTML='';$('#turn').innerHTML='<b>You won!</b>';
- p.gems+=n;if(egg)p.eggs++;Wd.g[B.y][B.x]='.';B=null;Wd.busy=false;saveAdv();hud();await sleep(1500);
+ p.gems+=n;if(rare)p.rareEggs++;else if(egg)p.eggs++;Wd.g[B.y][B.x]='.';B=null;Wd.busy=false;saveAdv();hud();await sleep(1500);
  const left=countMon();
- notice(`${img(lead.spr,lead.pal,'big')}<h2>You beat ${esc(lead.boss?lead.n:'the monster gang')}!</h2><p>Your team wins <b>${n} gems</b>${egg?' and a <b>creature egg</b>':''}!</p>`,[[left?'Keep exploring':'Finish stage',()=>{
+ notice(`${img(lead.spr,lead.pal,'big')}<h2>You beat ${esc(lead.boss?lead.n:'the monster gang')}!</h2><p>Your team wins <b>${n} gems</b>${rare?' and a shiny <b>RARE egg</b>':egg?' and a <b>creature egg</b>':''}!</p>`,[[left?'Keep exploring':'Finish stage',()=>{
   if(left){renderWorld();return}p.stage++;p.adv.battle=null;save();Wd=null;notice(`${img('dummy',{S:'#9b6bd6',T:'#ffd23f'},'big')}<h2>Cave cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
