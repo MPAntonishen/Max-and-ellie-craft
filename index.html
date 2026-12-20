@@ -192,6 +192,32 @@ textarea{width:100%;min-height:80px;font-size:13px;word-break:break-all}
 .ench .btn{font-size:15px;padding:8px 10px;text-align:left}
 .ench .btn small{display:block;font-weight:700;opacity:.8}
 .glowF{filter:drop-shadow(0 0 6px #ff7a2a)}.glowB{filter:drop-shadow(0 0 6px #4fe3e0)}.glowP{filter:drop-shadow(0 0 6px #d07bff)}
+/* attack graphics */
+.pj{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.pj.fireball,.pj.bigfire{width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle,#fff6b0 15%,#ffb02a 45%,#ff4a1a 72%,transparent 76%);box-shadow:0 0 18px 6px rgba(255,120,40,.7)}
+.pj.bigfire{width:48px;height:48px;margin:-24px}
+.pj.star{width:30px;height:30px;margin:-15px;background:#ffe27a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.pj.diamond{width:22px;height:22px;margin:-11px;background:linear-gradient(135deg,#fff,#4fe3e0 60%,#1f9fa0);box-shadow:0 0 14px 4px rgba(79,227,224,.7)}
+.pj.spikeball,.pj.bigspike{width:26px;height:26px;margin:-13px;border-radius:50%;background:#4a85c9;border:5px dotted #e8f2ff}
+.pj.bigspike{width:46px;height:46px;margin:-23px;border-width:8px}
+.pj.wave{width:34px;height:34px;margin:-17px;border:5px solid #7ff3e8;border-radius:50%;border-left-color:transparent;border-right-color:transparent}
+.pj.wind{width:54px;height:20px;margin:-10px -27px;border-radius:50%;border-top:5px solid #eef8ff;border-bottom:3px solid rgba(238,248,255,.5)}
+.pj.shadow{width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(#1a1024 30%,#4a4b5e 60%,transparent 70%)}
+.pj.beam{height:16px;margin-top:-8px;transform-origin:0 50%;border-radius:8px;background:linear-gradient(#ff5a4f,#ffb02a,#ffe27a,#7be07b,#4fe3e0,#7a8cff,#d07bff);box-shadow:0 0 16px rgba(255,255,255,.6)}
+.pj.needle{width:5px;height:26px;margin:-13px -2px;background:linear-gradient(#e8f2ff,#4a85c9);border-radius:2px}
+.pj.rockbit{width:12px;height:12px;margin:-6px;background:#8a7f6e;box-shadow:inset -3px -3px 0 #5e5547}
+.pj.word{font:16px "Press Start 2P";color:#fff;text-shadow:3px 3px 0 #000;white-space:nowrap;transform-origin:center}
+.pj.word.big{font-size:24px;color:var(--gold)}
+.pj.blob{width:26px;height:22px;margin:-11px -13px;border-radius:50% 50% 45% 45%;background:#ff6fae;box-shadow:inset -4px -4px 0 #c43f80}
+.pj.blob.grey{background:#8a8f99;box-shadow:inset -4px -4px 0 #5a5f69;border-radius:4px}
+.pj.spore{width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c8f07a 0 4px,transparent 5px),radial-gradient(circle at 70% 40%,#a8e05a 0 5px,transparent 6px),radial-gradient(circle at 45% 75%,#d8ff9a 0 4px,transparent 5px),radial-gradient(circle at 80% 80%,#9ad04a 0 3px,transparent 4px)}
+.pj.bubble{background:#fff;color:#2a1a12;font:13px "Press Start 2P";padding:8px 10px;border-radius:12px;white-space:nowrap;box-shadow:3px 3px 0 #000}
+.pj.boom{width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #7ff3e8;box-shadow:0 0 20px #7ff3e8}
+.pj.heart{width:20px;height:20px;margin:-10px;background:#ff6fae;clip-path:path('M10 18 L2 9 A4.5 4.5 0 0 1 10 4 A4.5 4.5 0 0 1 18 9 Z')}
+.ft.pickable{cursor:pointer;box-shadow:0 0 0 4px var(--pink),0 0 22px rgba(255,111,174,.6);animation:pk 1s ease-in-out infinite}
+.ft.pickable:hover{background:rgba(255,111,174,.3);transform:scale(1.04)}
+@keyframes pk{50%{box-shadow:0 0 0 4px var(--pink),0 0 34px rgba(255,111,174,.9)}}
+.mv .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:var(--pink);color:#2a0a18;font-size:12px;font-weight:900;vertical-align:middle}
 /* v3: big, clear, one-click controls */
 button,label.btn,.card[data-t]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button img,button span,button b,button small,button div,button i{pointer-events:none}
@@ -266,31 +292,33 @@ const url=(n,p)=>{const c=spr(n,p);return c._u||(c._u=c.toDataURL())};
 const img=(n,p,cls='')=>`<img class="px ${cls}" src="${url(n,p)}" alt="">`;
 
 const HEROES={ellie:{n:'Ellie',sub:'Age 6, blond hair, blue eyes',special:'Sparkle Swing',fx:'sparkle'},max:{n:'Max',sub:'Age 8, sandy blond, blue eyes',special:'Diamond Strike',fx:'diamond'},dragon:{n:'Dragon',sub:'Breathes fire',special:'Fire Breath',fx:'fire'},unicorn:{n:'Unicorn',sub:'Magic horn',special:'Rainbow Blast',fx:'rainbow'},kitty:{n:'Kitty',sub:'Super quick',special:'Super Pounce',fx:'slash'}};
-const MOVES={bonk:{n:'Bonk',pw:6,fx:'slash'},spin:{n:'Spin Attack',pw:9,fx:'ring'},cheer:{n:'Team Cheer',heal:14,fx:'heal'},pound:{n:'Ground Pound',pw:12,fx:'ring',shake:1},special:{n:'',pw:16,shake:1}};
+const MOVES={bonk:{n:'Bonk',pw:6,pj:'bonk'},spin:{n:'Spin Attack',pw:9,pj:'spin',area:1},cheer:{n:'Team Cheer',heal:14,pj:'heal'},pound:{n:'Ground Pound',pw:12,pj:'quake',area:1,shake:1},special:{n:'',pw:16,shake:1}};
+const HERO_PJ={sparkle:'star',diamond:'diamond',fire:'bigfire',rainbow:'rainbow',slash:'claw'};
 const LEARN=['spin','cheer','pound','special'];
 const MON=[
- {n:'Grumpy Mushroom',spr:'mush',say:'Spore sneeze!'},
- {n:'Silly the Jilly the Jelly the Ellie',spr:'jelly',say:'Jiggle jiggle SPLAT!',by:'Ellie'},
- {n:'Wobble Rock',spr:'jelly',pal:{J:'#8a8f99',j:'#c2c6cc',M:'#3a3a44'},say:'Rock burp!'},
- {n:'Blahblahblahblah the Dummy',spr:'dummy',say:'Blah blah blah blah blah!',by:'Max'},
- {n:'King Blahzilla',spr:'dummy',pal:{S:'#9b6bd6',T:'#ffd23f',L:'#5a3a8a'},say:'BLAAAAAAH!',boss:true}];
+ {n:'Grumpy Mushroom',spr:'mush',say:'Spore sneeze!',pj:'spore'},
+ {n:'Silly the Jilly the Jelly the Ellie',spr:'jelly',say:'Jiggle jiggle SPLAT!',by:'Ellie',pj:'blob'},
+ {n:'Wobble Rock',spr:'jelly',pal:{J:'#8a8f99',j:'#c2c6cc',M:'#3a3a44'},say:'Rock burp!',pj:'rock'},
+ {n:'Blahblahblahblah the Dummy',spr:'dummy',say:'Blah blah blah blah blah!',by:'Max',pj:'blah',area:.3,areaSay:'BLAH BLAH BLAH at everybody!'},
+ {n:'King Blahzilla',spr:'dummy',pal:{S:'#9b6bd6',T:'#ffd23f',L:'#5a3a8a'},say:'BLAAAAAAH!',boss:true,pj:'blah',area:.5,areaSay:'MEGA BLAAAAH! The whole team covers their ears!'}];
 const PETS=[
- {id:'bdragon',n:'Baby Dragon',spr:'dragon',pal:{G:'#e2553f',Y:'#ffd23f',w:'#f79b6b',K:'#8a2a1a'},pw:3,fx:'fire',mv:[['Ember Puff',5],['Flame Spin',8],['Dragon Roar',12]]},
- {id:'pony',n:'Rainbow Pony',spr:'unicorn',pal:{P:'#4aa8ff'},pw:3,fx:'rainbow',mv:[['Sparkle Kick',5],['Rainbow Dash',8],['Star Shower',12]]},
- {id:'skitty',n:'Shadow Kitty',spr:'kitty',pal:{O:'#6b6e80',D:'#3a3b48',T:'#6b6e80'},pw:2,fx:'slash',mv:[['Sneaky Swipe',5],['Shadow Pounce',8],['Nine Lives Strike',12]]},
- {id:'spike',n:'Spike Jr.',spr:'hog',pal:{b:'#2f5f9f',B:'#4a85c9'},pw:2,fx:'ring',mv:[['Spike Roll',5],['Needle Rain',8],['Super Spiky Ball',12]]},
- {id:'batb',n:'Bat Buddy',spr:'bat',pal:{V:'#2fb3a6',Z:'#fff'},pw:2,fx:'ring',mv:[['Echo Screech',5],['Wing Gust',8],['Sonic Boom',12]]}];
+ {id:'bdragon',n:'Baby Dragon',spr:'dragon',pal:{G:'#e2553f',Y:'#ffd23f',w:'#f79b6b',K:'#8a2a1a'},pw:3,fx:'fire',mv:[['Ember Puff',5,0,'fireball'],['Flame Spin',8,1,'flames'],['Dragon Roar',12,0,'bigfire']]},
+ {id:'pony',n:'Rainbow Pony',spr:'unicorn',pal:{P:'#4aa8ff'},pw:3,fx:'rainbow',mv:[['Sparkle Kick',5,0,'star'],['Rainbow Dash',8,0,'rainbow'],['Star Shower',12,1,'starfall']]},
+ {id:'skitty',n:'Shadow Kitty',spr:'kitty',pal:{O:'#6b6e80',D:'#3a3b48',T:'#6b6e80'},pw:2,fx:'slash',mv:[['Sneaky Swipe',5,0,'claw'],['Shadow Pounce',8,0,'shadow'],['Nine Lives Strike',12,1,'clawall']]},
+ {id:'spike',n:'Spike Jr.',spr:'hog',pal:{b:'#2f5f9f',B:'#4a85c9'},pw:2,fx:'ring',mv:[['Spike Roll',5,0,'spikeball'],['Needle Rain',8,1,'needles'],['Super Spiky Ball',12,0,'bigspike']]},
+ {id:'batb',n:'Bat Buddy',spr:'bat',pal:{V:'#2fb3a6',Z:'#fff'},pw:2,fx:'ring',mv:[['Echo Screech',5,0,'wave'],['Wing Gust',8,0,'wind'],['Sonic Boom',12,1,'boom']]}];
 const petDef=id=>PETS.find(p=>p.id===id);
 const TIERC=['#b07a43','#9a96a0','#dfe3ea','#4fe3e0'];
 const ITEMS={sword:{n:'Sword',does:'Stronger attacks in battle'},armor:{n:'Armor',does:'Monsters hurt less, more health'},pick:{n:'Pickaxe',does:'More gems from every boulder'}};
 const TIERS=['Wood','Stone','Iron','Crystal'],COST=[4,10,20,35];
 const ENCH={
- sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`+${2*l} damage on every hero hit`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`+${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Also hits the other monsters for ${2*l}`}],
+ sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`+${2*l} damage on every hero hit`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`+${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Also hits the other monsters for ${2*l}`},{id:'ko',n:'Knockout',g:'glowG',max:1,cost:[250],d:()=>'10% chance to knock out a monster in ONE hit (single-target attacks)'}],
  armor:[{id:'shield',n:'Shield',g:'glowB',d:l=>`Monsters hit your hero ${l} less`},{id:'heal',n:'Healing',g:'glowP',d:l=>`Your hero heals ${2*l} every round`},{id:'spiky',n:'Spiky',g:'glowF',d:l=>`Monsters that hit your hero take ${2*l}`}],
  pick:[{id:'dig',n:'Lucky Digging',g:'glowB',d:l=>`+${l} gem${l>1?'s':''} from every boulder`},{id:'treasure',n:'Treasure Sense',g:'glowF',d:l=>`+${2*l} gems from every chest`},{id:'eggs',n:'Egg Finder',g:'glowP',d:l=>`+${10*l}% chance to find eggs`}]};
 const ECOST=[8,16,28],ROMAN=['','I','II','III'];
 const enchLv=(p,item,id)=>(p.ench[item]&&p.ench[item][id])||0;
-const GLOWC={glowF:'#ff7a2a',glowB:'#4fe3e0',glowP:'#d07bff'};
+const GLOWC={glowF:'#ff7a2a',glowB:'#4fe3e0',glowP:'#d07bff',glowG:'#ffcf3f'};
+const ecost=(x,nx)=>x.cost?x.cost[nx-1]:ECOST[nx-1],enm=(x,l)=>x.max===1?x.n:x.n+' '+ROMAN[l];
 const enchList=(p,k)=>ENCH[k].filter(x=>enchLv(p,k,x.id));
 const glowStyle=(p,k)=>{const l=enchList(p,k);return l.length?`filter:${l.map(x=>`drop-shadow(0 0 5px ${GLOWC[x.g]})`).join(' ')}`:''};
 const itemImgE=(p,k,t,cls='')=>itemImg(k,t,cls).replace('<img ',`<img style="${glowStyle(p,k)}" `);
@@ -421,17 +449,18 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  let id=Object.keys(DB.profiles).find(k=>DB.profiles[k].name.toLowerCase()===np.name.toLowerCase());
  const go=()=>{if(!id){id=np.name.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.order.push(id)}DB.profiles[id]=np;save();notice(`${heroImg(np,'big')}<h2>Welcome back, ${esc(np.name)}!</h2><p>Level ${np.level} with ${np.gems} gems is loaded.</p>`,[['Play',()=>{cur=id;show(np.hero?'camp':'hero')}]])};
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
+const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.1</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
-  <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><button class="btn ghost" data-set="${esc(id)}">Math settings</button></div>`}).join('')}</div>
+  <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Math settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div></section>`;
   scr.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{cur=b.dataset.id;const p=P(),go=()=>show(p.hero?'camp':'hero');if(!['ellie','max'].includes(cur)||(p.gift1&&p.gift2))return go();
   let msg='';const from=p.level;
   if(!p.gift1){p.gift1=true;p.level=Math.max(p.level,7);for(let l=from+1;l<=p.level;l++)LQ.push({k:'h',lv:l});p.gems+=72;p.eggs+=6;msg+='<b>Level 7</b>, <b>72 gems</b> and <b>6 creature eggs</b>! '}
   p.gift2=true;p.hero=cur==='max'?'dragon':'kitty';p.items={sword:4,armor:4,pick:4};msg+=`You start as the <b>${HEROES[p.hero].n}</b> with a <b>Crystal Sword</b>, <b>Crystal Armor</b> and <b>Crystal Pickaxe</b>!`;save();
   notice(`<div>${img(p.hero,null,'big')}</div><div>${itemImg('sword',4)}${itemImg('armor',4)}${itemImg('pick',4)}</div><h2>A fresh-start gift for ${esc(p.name)}!</h2><p>${msg}</p>${LQ.length?`<p class="dim2">Now pick your ${LQ.length} level-up rewards. Hatch your eggs at the Egg Nest!</p>`:''}`,[['Yay!',()=>afterLv(go)]])});
-  scr.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{cur=b.dataset.set;show('settings','title')});
+  scr.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{cur=b.dataset.set;show('settings','title')});scr.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{cur=b.dataset.gear;show('gear','title')});
   $('#lf').onchange=e=>loadFile(e.target.files[0]);$('#addp').onsubmit=e=>{e.preventDefault();const n=$('#np').value.trim();if(!n)return;let id=n.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.profiles[id]=newProfile(n,$('#npg').value);DB.order.push(id);save();show('title')}},
  hero(){const p=P();scr.innerHTML=`<h2>${esc(p.name)}, choose your hero!</h2><p class="dim2">You can change heroes any time at camp.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hc${p.hero===k?' on':''}" data-h="${k}">${img(k)}<b>${h.n}</b><span>${h.sub}</span><span>Special: ${h.special}</span></button>`).join('')}</div>`;
   scr.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{p.hero=b.dataset.h;save();show('camp')})},
@@ -441,9 +470,9 @@ const SCREENS={
    <button class="tile" id="t2">${img('dummy')}<b>Battle Quest</b><span>${p.adv.battle?'<em>Adventure in progress!</em> ':''}Battle teams of silly monsters with your pets. Stage ${p.stage}.</span></button>
    <button class="tile" id="t3">${img('sword',{W:TIERC[2]})}<b>Workshop</b><span>Craft and enchant swords, armor and pickaxes.</span></button>
    <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}.</span></button>
-  </div><div class="row"><button class="btn go" id="sv">Save game to file</button><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Math settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
+  </div><div class="row"><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Math settings</button><button class="btn" id="gs">${GEAR}Settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
   $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');
-  $('#sv').onclick=saveFile;$('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
+  $('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#gs').onclick=()=>show('gear','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
  settings(back){const p=P(),s=p.settings;const st=Object.keys(CATS).filter(k=>p.stats[k]);
   scr.innerHTML=`<div class="panel"><h2>Math settings for ${esc(p.name)}</h2><p class="dim2">Pick what to practice. Changes save right away.</p>
   <h3>Quick start</h3><div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button class="btn" data-pre="${k}">${v.n}</button>`).join('')}</div>
@@ -451,24 +480,30 @@ const SCREENS={
   <h3>How big?</h3><div class="srow"><label>Numbers up to <select id="smax">${[10,20,100,1000].map(n=>`<option ${s.max===n?'selected':''}>${n}</option>`).join('')}</select></label><label>Times tables up to <select id="stimes">${[5,10,12].map(n=>`<option ${s.times===n?'selected':''}>${n}</option>`).join('')}</select></label></div>
   <h3>Answers</h3><div class="srow"><label><input type="radio" name="sty" id="sch" ${s.style==='choice'?'checked':''}> Tap a choice</label><label><input type="radio" name="sty" id="sty" ${s.style==='type'?'checked':''}> Type the answer</label><label><input type="checkbox" id="spics" ${s.pics?'checked':''}> Picture helpers (gems, dots, blocks)</label></div>
   <h3>How ${esc(p.name)} is doing</h3>${st.length?st.map(k=>{const [r,t]=p.stats[k];return `<div class="stat"><span>${CATS[k].n}</span><div class="bar"><i style="width:${Math.round(r/t*100)}%"></i></div><span>${r} of ${t} first try</span></div>`}).join(''):'<p class="dim2">No problems solved yet. Go play!</p>'}
-  <h3>Backup code</h3><p class="dim2">Copy this code to keep ${esc(p.name)}'s progress safe, or paste a code to restore it on any computer.</p>
-  <div class="row"><button class="btn" id="bcopy">Copy backup code</button><button class="btn ghost" id="bshow">Restore from a code</button></div><div id="bbox"></div>
-  <h3>Remove player</h3><p class="dim2">Take ${esc(p.name)} off this computer. Their progress here is deleted, so copy a backup code first if you want to keep it.</p><div class="row"><button class="btn ghost" id="bdel" style="color:var(--pink)">Remove ${esc(p.name)} from this computer</button></div>
   <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
   const sync=()=>{Object.keys(CATS).forEach(k=>s.cats[k]=$('#c_'+k).checked);if(!Object.values(s.cats).some(Boolean)){s.cats.add=true;$('#c_add').checked=true}s.max=+$('#smax').value;s.times=+$('#stimes').value;s.style=$('#sty').checked?'type':'choice';s.pics=$('#spics').checked;save()};
   scr.querySelectorAll('.cats input,.srow input,.srow select').forEach(e=>e.onchange=sync);
   scr.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{applyPreset(s,b.dataset.pre);save();show('settings',back)});
+  $('#done').onclick=()=>show(back==='camp'&&p.hero?'camp':'title')},
+ gear(back){const p=P();
+  scr.innerHTML=`<div class="panel"><h2>${GEAR}Settings for ${esc(p.name)}</h2><p class="dim2">Progress saves by itself on this computer. These are extra tools for keeping it safe.</p>
+  <h3>Save file</h3><p class="dim2">Download a copy of ${esc(p.name)}'s progress, or load one back in.</p><div class="row"><button class="btn" id="gsv">Save game to file</button><label class="btn ghost" for="glf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="glf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>
+  <h3>Backup code</h3><p class="dim2">Copy this code to keep ${esc(p.name)}'s progress safe, or paste a code to restore it on any computer.</p>
+  <div class="row"><button class="btn" id="bcopy">Copy backup code</button><button class="btn ghost" id="bshow">Restore from a code</button></div><div id="bbox"></div>
+  <h3>Remove player</h3><p class="dim2">Take ${esc(p.name)} off this computer. Their progress here is deleted, so copy a backup code first if you want to keep it.</p><div class="row"><button class="btn ghost" id="bdel" style="color:var(--pink)">Remove ${esc(p.name)} from this computer</button></div>
+  <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
+  $('#gsv').onclick=saveFile;$('#glf').onchange=e=>loadFile(e.target.files[0]);
   $('#bcopy').onclick=async()=>{const code='MEC2:'+enc(p);$('#bbox').innerHTML='<textarea id="bcode" readonly aria-label="Backup code"></textarea><p class="dim2" id="bmsg">Select all and copy this code.</p>';$('#bcode').value=code;$('#bcode').select();try{await navigator.clipboard.writeText(code);$('#bmsg').textContent='Copied! Paste it somewhere safe, like a note.'}catch(e){}};
   $('#bshow').onclick=()=>{$('#bbox').innerHTML='<textarea id="bin" aria-label="Paste backup code" placeholder="Paste a backup code here"></textarea><div class="row" style="margin-top:8px"><button class="btn go" id="brest">Restore ${esc(p.name)}</button></div><p class="dim2" id="bmsg"></p>';
-   $('#brest').onclick=()=>{try{const v=$('#bin').value.replace(/^MEC2:/,'');const np=fixProfile(dec(v));const from=np.name;const doIt=()=>{np.name=p.name;DB.profiles[cur]=np;save();notice(`${heroImg(np,'big')}<h2>Restored!</h2><p>${esc(np.name)} is back at level ${np.level} with ${np.gems} gems.</p>`,[['Great',()=>show('settings',back)]])};if(from&&from.toLowerCase()!==p.name.toLowerCase())notice(`<h2>Wait! This is ${esc(from)}'s save</h2><p>You're putting ${esc(from)}'s progress into <b>${esc(p.name)}</b>. Is that right?</p>`,[[`Yes, put it in ${p.name}`,doIt],['No, cancel',()=>show('settings',back),'ghost']]);else doIt()}catch(e){$('#bmsg').textContent="That code didn't work. Check that you pasted all of it."}}};
-  $('#bdel').onclick=()=>notice(`${heroImg(p,'big')}<h2>Remove ${esc(p.name)}?</h2><p>This deletes ${esc(p.name)}'s level ${p.level}, ${p.gems} gems and pets from this computer. It can't be undone unless you have a backup code or save file.</p>`,[[`Yes, remove ${p.name}`,()=>{delete DB.profiles[cur];DB.order=DB.order.filter(i=>i!==cur);if(!DB.order.length){DB.profiles.player=newProfile('Player','g1');DB.order=['player']}cur=null;save();show('title')},'ghost'],['Keep them',()=>show('settings',back)]]);
-  $('#done').onclick=()=>show(back==='camp'&&p.hero?'camp':'title')},
+   $('#brest').onclick=()=>{try{const v=$('#bin').value.replace(/^MEC2:/,'');const np=fixProfile(dec(v));const from=np.name;const doIt=()=>{np.name=p.name;DB.profiles[cur]=np;save();notice(`${heroImg(np,'big')}<h2>Restored!</h2><p>${esc(np.name)} is back at level ${np.level} with ${np.gems} gems.</p>`,[['Great',()=>show('gear',back)]])};if(from&&from.toLowerCase()!==p.name.toLowerCase())notice(`<h2>Wait! This is ${esc(from)}'s save</h2><p>You're putting ${esc(from)}'s progress into <b>${esc(p.name)}</b>. Is that right?</p>`,[[`Yes, put it in ${p.name}`,doIt],['No, cancel',()=>show('gear',back),'ghost']]);else doIt()}catch(e){$('#bmsg').textContent="That code didn't work. Check that you pasted all of it."}}};
+  $('#bdel').onclick=()=>notice(`${heroImg(p,'big')}<h2>Remove ${esc(p.name)}?</h2><p>This deletes ${esc(p.name)}'s level ${p.level}, ${p.gems} gems and pets from this computer. It can't be undone unless you have a backup code or save file.</p>`,[[`Yes, remove ${p.name}`,()=>{delete DB.profiles[cur];DB.order=DB.order.filter(i=>i!==cur);if(!DB.order.length){DB.profiles.player=newProfile('Player','g1');DB.order=['player']}cur=null;save();show('title')},'ghost'],['Keep them',()=>show('gear',back)]]);
+  $('#done').onclick=()=>show(back==='camp'&&P()&&P().hero?'camp':'title')},
  shop(){const p=P();scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Workshop</h2><button class="btn" id="bk">Back to camp</button></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
-  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>x.n+' '+ROMAN[enchLv(p,k,x.id)]).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<4?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
-  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=3?`<span class="dim2">${x.n} III is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ECOST[nx-1]?'disabled':''}>${lv?'Upgrade':'Add'} ${x.n} ${ROMAN[nx]} · ${ECOST[nx-1]} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
+  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<4?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
+  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||3)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
   $('#bk').onclick=()=>show('camp');
   scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];ask(`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return;p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])})});
-  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${x.n} ${ROMAN[nx]}.`,{cancel:1,spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ECOST[nx-1];p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${x.n} ${ROMAN[nx]}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
+  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
  nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Egg Nest</h2><button class="btn" id="bk">Back to camp</button></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
   <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${p.team.length?p.team.map((t,i)=>{const d=petDef(t.id);return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
@@ -611,12 +646,12 @@ function fx(el,type,num,cls=''){const L=$('#fxl');if(!L||!el)return;const [x,y]=
 function anim(el,cls){if(!el)return;const im=el.querySelector('img');im.classList.remove('hit','lunge');void im.offsetWidth;im.classList.add(cls)}
 function shake(){const a=$('#arena');if(!a)return;a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
 function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));const a=B.allies[B.turn],el=$('#a'+B.turn);el&&el.classList.add('act');
- const tg=alive(B.foes)[0];if(tg)$('#f'+B.foes.indexOf(tg))?.classList.add('tgt');
  const p=P();let html='';
  if(a.hp<=0){$('#turn').innerHTML=`<b>${esc(a.name)}</b> is knocked out! Solve a problem to help them up.`;html=`<button class="mv rv" id="rev">Revive ${esc(a.name)}!<small>Solve to bring them back with health</small></button>`}
  else{$('#turn').innerHTML=`It's <b>${esc(a.name)}</b>'s turn! Pick a move.`;
-  if(a.kind==='h')html=p.moves.map(id=>{const mv=MOVES[id];return `<button class="mv" data-m="${id}">${esc(moveName(id))}<small>${mv.heal?`Heals the whole team ${mv.heal}`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
-  else{const t=p.team[a.i],d=petDef(t.id);html=d.mv.slice(0,t.moves).map((m,k)=>`<button class="mv" data-pm="${k}">${esc(m[0])}<small>Power ${petDmg(t,m[1])}</small></button>`).join('')}}
+  const AT=' <span class="tag">HITS ALL</span>';
+  if(a.kind==='h')html=p.moves.map(id=>{const mv=MOVES[id];return `<button class="mv" data-m="${id}">${esc(moveName(id))}${mv.area?AT:''}<small>${mv.heal?`Heals the whole team ${mv.heal}`:mv.area?`Power ${Math.round(dmgOf(p,mv.pw)*.65)} to every monster`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
+  else{const t=p.team[a.i],d=petDef(t.id);html=d.mv.slice(0,t.moves).map((m,k)=>`<button class="mv" data-pm="${k}">${esc(m[0])}${m[2]?AT:''}<small>${m[2]?`Power ${Math.round(petDmg(t,m[1])*.65)} to every monster`:`Power ${petDmg(t,m[1])}`}</small></button>`).join('')}}
  $('#moves').innerHTML=html+`<button class="mv" id="run">Run away<small>Back to the cave</small></button>`;
  $('#moves').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>heroMove(b.dataset.m));
  $('#moves').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>petMove(+b.dataset.pm));
@@ -624,28 +659,72 @@ function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classL
  $('#run').onclick=()=>{B=null;Wd.busy=false;renderWorld()}}
 const lockMoves=()=>$('#moves').querySelectorAll('button').forEach(b=>b.disabled=true);
 async function revive(){lockMoves();const a=B.allies[B.turn];const first=await askP(`Help ${a.name} get back up!`,{spr:a.spr,pal:a.pal});a.hp=Math.round(a.max*(first?.6:.35));upd();fx($('#a'+B.turn),'heal','+'+a.hp,'heal');log(`${a.name} is back up! Great math!`);await sleep(900);next()}
-async function hit(attEl,dmg,fxType,big,sup){anim(attEl,'lunge');await sleep(200);const tg=alive(B.foes)[0],ti=B.foes.indexOf(tg),el=$('#f'+ti);tg.hp-=dmg;anim(el,'hit');fx(el,fxType,(sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'');if(big||sup)shake();upd();return tg}
-async function heroMove(id){lockMoves();const p=P(),mv=MOVES[id],nm=moveName(id),fxT=id==='special'?HEROES[p.hero].fx:mv.fx;
- const first=await askP(`${nm}! Solve it to power up your move.`,{});
- if(mv.heal){const h=first?mv.heal:Math.ceil(mv.heal/2);alive(B.allies).forEach(f=>{f.hp=Math.min(f.max,f.hp+h);fx($('#a'+B.allies.indexOf(f)),'heal','+'+h,'heal')});upd();log(`Your team cheers! Everyone heals ${h}.`);await sleep(1000);return next()}
- let d=dmgOf(p,mv.pw);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+.1*enchLv(p,'sword','lucky');if(sup)d=Math.round(d*1.5);
- const fire=enchLv(p,'sword','fire');const tg=await hit($('#a0'),d,fire&&fxT==='slash'?'fire':fxT,mv.shake,sup);
- let msg=`${nm} hits ${tg.name} for ${d}!${sup?' SUPER HIT!':''}${first?'':' (Half power, but you figured it out!)'}`;
- const w=enchLv(p,'sword','wide');if(w){alive(B.foes).filter(f=>f!==tg).forEach(f=>{f.hp-=2*w;fx($('#f'+B.foes.indexOf(f)),'ring','-'+2*w)});upd();msg+=` Wide Swing hits the others for ${2*w}!`}
+/* --- attack graphics --- */
+const IMPACT={fireball:'fire',bigfire:'fire',flames:'fire',star:'sparkle',starfall:'sparkle',diamond:'diamond',rainbow:'rainbow',claw:'slash',clawall:'slash',shadow:'ring',spikeball:'ring',bigspike:'ring',needles:'diamond',wave:'ring',wind:'sparkle',boom:'ring',bonk:'sparkle',spin:'ring',quake:'rock',spore:'sparkle',blob:'slime',rock:'rock',blah:'sparkle'};
+function mkpj(cls,x,y,html){const L=$('#fxl'),e=document.createElement('i');e.className='pj '+cls;e.style.transform=`translate(${x}px,${y}px)`;if(html)e.textContent=html;L.appendChild(e);return e}
+function fly(e,x0,y0,x1,y1,ms,extra=''){if(!e.animate){e.remove();return sleep(0)}return new Promise(r=>{const a=e.animate([{transform:`translate(${x0}px,${y0}px) ${extra?'rotate(0deg)':''}`},{transform:`translate(${x1}px,${y1}px) ${extra}`}],{duration:ms,easing:'ease-in'});a.onfinish=()=>{e.remove();r()};setTimeout(()=>{e.remove();r()},ms+150)})}
+function pop(e,ms,frames){if(!e.animate){e.remove();return sleep(0)}return new Promise(r=>{const a=e.animate(frames,{duration:ms,easing:'ease-out'});a.onfinish=()=>{e.remove();r()};setTimeout(()=>{e.remove();r()},ms+150)})}
+async function attackFx(kind,fromEl,toEls){const L=$('#fxl');if(!L||!fromEl||!toEls.length)return;const [x0,y0]=center(fromEl),T=toEls.map(center);
+ const travel=(cls,ms=420,extra='',word)=>Promise.all(T.map(([x,y],i)=>sleep(i*90).then(()=>fly(mkpj(cls,x0,y0,word),x0,y0,x,y,ms,extra))));
+ const fall=(cls,n)=>Promise.all(T.flatMap(([x,y])=>Array.from({length:n},(_,k)=>sleep(k*70).then(()=>{const ox=x+R(-26,26);return fly(mkpj(cls,ox,-30),ox,-30,ox,y,380)}))));
+ const at=(cls,ms,frames)=>Promise.all(T.map(([x,y],i)=>sleep(i*90).then(()=>{const e=mkpj(cls,x,y);return pop(e,ms,frames(x,y))})));
+ switch(kind){
+  case 'fireball':case 'bigfire':case 'flames':return travel(kind==='flames'?'fireball':kind,kind==='bigfire'?520:400);
+  case 'star':return travel('star',420,'rotate(540deg)');
+  case 'diamond':return travel('diamond',360,'rotate(720deg)');
+  case 'spikeball':case 'bigspike':return travel(kind,460,'rotate(900deg)');
+  case 'wave':return Promise.all([0,120,240].map(d=>sleep(d).then(()=>travel('wave',380))));
+  case 'wind':return Promise.all([0,110].map(d=>sleep(d).then(()=>travel('wind',380))));
+  case 'shadow':return travel('shadow',380);
+  case 'rainbow':return Promise.all(T.map(([x,y])=>{const dx=x-x0,dy=y-y0,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);const e=mkpj('beam',x0,y0);e.style.width=len+'px';return pop(e,520,[{transform:`translate(${x0}px,${y0}px) rotate(${ang}rad) scaleX(0)`,opacity:1},{transform:`translate(${x0}px,${y0}px) rotate(${ang}rad) scaleX(1)`,opacity:1,offset:.5},{transform:`translate(${x0}px,${y0}px) rotate(${ang}rad) scaleX(1)`,opacity:0}])}));
+  case 'starfall':return fall('star',4);
+  case 'needles':return fall('needle',6);
+  case 'claw':case 'clawall':return sleep(120);
+  case 'boom':{const e=mkpj('boom',x0,y0);return pop(e,600,[{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${x0}px,${y0}px) scale(30)`,opacity:0}])}
+  case 'bonk':toEls.forEach(el=>{const [x,y]=center(el);const w=mkpj('word big',x-40,y-40,'BONK!');pop(w,650,[{transform:`translate(${x-40}px,${y-30}px) scale(.3)`,opacity:0},{transform:`translate(${x-40}px,${y-50}px) scale(1.2)`,opacity:1,offset:.35},{transform:`translate(${x-40}px,${y-60}px) scale(1)`,opacity:0}])});return sleep(250);
+  case 'spin':{const e=mkpj('boom',x0,y0);e.style.borderColor='#ffe27a';pop(e,450,[{transform:`translate(${x0}px,${y0}px) scale(1) rotate(0)`,opacity:1},{transform:`translate(${x0}px,${y0}px) scale(5) rotate(360deg)`,opacity:0}]);await sleep(150);return travel('wave',350)}
+  case 'quake':return Promise.all(T.flatMap(([x,y])=>Array.from({length:5},(_,k)=>{const ox=x+R(-30,30),oy=y+30;return sleep(k*50).then(()=>pop(mkpj('rockbit',ox,oy),450,[{transform:`translate(${ox}px,${oy}px)`},{transform:`translate(${ox+R(-20,20)}px,${oy-R(40,70)}px) rotate(200deg)`,opacity:0}]))})));
+  case 'spore':return travel('spore',480);
+  case 'blob':return travel('blob',420,'rotate(360deg)');
+  case 'rock':return travel('blob grey',420,'rotate(540deg)');
+  case 'blah':return travel('bubble',480,'',pick(['BLAH!','blah blah!','BLAH BLAH!']));
+  case 'heal':return Promise.all(toEls.map(el=>{const [x,y]=center(el);return Promise.all([0,1,2].map(k=>{const ox=x+R(-20,20);return sleep(k*90).then(()=>pop(mkpj('heart',ox,y),600,[{transform:`translate(${ox}px,${y}px)`,opacity:1},{transform:`translate(${ox}px,${y-60}px)`,opacity:0}]))}))}));
+ }}
+/* --- choosing a target --- */
+function chooseTargets(area,who){const foes=alive(B.foes);if(area)return Promise.resolve(foes);if(foes.length===1)return Promise.resolve(foes);
+ return new Promise(res=>{$('#turn').innerHTML=`<b>${esc(who)}</b>: tap the monster you want to hit!`;$('#moves').innerHTML='<button class="mv" id="tcx">Pick a different move<small>Go back</small></button>';
+  const els=foes.map(f=>$('#f'+B.foes.indexOf(f)));const done=v=>{els.forEach(e=>{e.classList.remove('pickable');e.onclick=null;e.onkeydown=null;e.removeAttribute('tabindex');e.removeAttribute('role')});res(v)};
+  els.forEach((e,i)=>{e.classList.add('pickable');e.setAttribute('role','button');e.tabIndex=0;e.onclick=()=>done([foes[i]]);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();done([foes[i]])}}});els[0]&&els[0].focus();
+  $('#tcx').onclick=()=>{done(null);showTurn()}})}
+async function strike(attIdx,targets,dmg,kind,big,sup){const ae=$('#a'+attIdx);anim(ae,'lunge');const els=targets.map(t=>$('#f'+B.foes.indexOf(t)));await attackFx(kind,ae,els);
+ targets.forEach((t,i)=>{t.hp-=dmg;anim(els[i],'hit');fx(els[i],IMPACT[kind]||'sparkle',(typeof sup==='string'?sup+' ':sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'')});if(big||sup||targets.length>1)shake();upd()}
+async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='special'?HERO_PJ[HEROES[p.hero].fx]||'star':mv.pj;
+ let targets=[];if(!mv.heal){targets=await chooseTargets(mv.area,nm);if(!targets)return}
+ lockMoves();const first=await askP(`${nm}! Solve it to power up your move.`,{});
+ if(mv.heal){const h=first?mv.heal:Math.ceil(mv.heal/2);const al=alive(B.allies);await attackFx('heal',$('#a0'),al.map(f=>$('#a'+B.allies.indexOf(f))));al.forEach(f=>{f.hp=Math.min(f.max,f.hp+h);fx($('#a'+B.allies.indexOf(f)),'heal','+'+h,'heal')});upd();log(`Your team cheers! Everyone heals ${h}.`);await sleep(1000);return next()}
+ let d=dmgOf(p,mv.pw);if(mv.area)d=Math.round(d*.65);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+.1*enchLv(p,'sword','lucky');if(sup)d=Math.round(d*1.5);
+ const ko=!mv.area&&enchLv(p,'sword','ko')&&Math.random()<.1;if(ko)d=Math.max(d,targets[0].hp);
+ const kind=enchLv(p,'sword','fire')&&pj==='bonk'?'fireball':pj;await strike(0,targets,d,kind,mv.shake||ko,ko?'KNOCKOUT!':sup);
+ let msg=mv.area?`${nm} hits ALL the monsters for ${d} each!`:ko?`KNOCKOUT! ${nm} knocks out ${targets[0].name} in one hit!`:`${nm} hits ${targets[0].name} for ${d}!`;msg+=`${sup&&!ko?' SUPER HIT!':''}${first||ko?'':' (Half power, but you figured it out!)'}`;
+ const w=enchLv(p,'sword','wide');if(w&&!mv.area){alive(B.foes).filter(f=>!targets.includes(f)).forEach(f=>{f.hp-=2*w;fx($('#f'+B.foes.indexOf(f)),'ring','-'+2*w)});upd();msg+=` Wide Swing hits the others for ${2*w}!`}
  log(msg);await sleep(1000);next()}
-async function petMove(k){lockMoves();const a=B.allies[B.turn],t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
+async function petMove(k){const a=B.allies[B.turn],ai=B.turn,t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
+ const targets=await chooseTargets(m[2],`${d.n}'s ${m[0]}`);if(!targets)return;lockMoves();
  const first=await askP(`${d.n} uses ${m[0]}! Solve it to power it up.`,{spr:d.spr,pal:d.pal,pet:a.i});
- let dm=petDmg(t,m[1]);if(!first)dm=Math.ceil(dm/2);const sup=first&&Math.random()<.12;if(sup)dm=Math.round(dm*1.5);
- const tg=await hit($('#a'+B.turn),dm,d.fx,k===2,sup);log(`${d.n}'s ${m[0]} hits ${tg.name} for ${dm}!${sup?' SUPER HIT!':''}`);await sleep(1000);next()}
+ let dm=petDmg(t,m[1]);if(m[2])dm=Math.round(dm*.65);if(!first)dm=Math.ceil(dm/2);const sup=first&&Math.random()<.12;if(sup)dm=Math.round(dm*1.5);
+ await strike(ai,targets,dm,m[3]||d.fx,k===2,sup);log(m[2]?`${d.n}'s ${m[0]} hits ALL the monsters for ${dm} each!${sup?' SUPER HIT!':''}`:`${d.n}'s ${m[0]} hits ${targets[0].name} for ${dm}!${sup?' SUPER HIT!':''}`);await sleep(1000);next()}
 async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn++;if(B.turn<B.allies.length)return showTurn();await foesTurn();if(!B)return;B.turn=0;B.round++;
  const p=P(),hl=enchLv(p,'armor','heal'),h=B.allies[0];if(hl&&h.hp>0&&h.hp<h.max){h.hp=Math.min(h.max,h.hp+2*hl);upd();fx($('#a0'),'heal','+'+2*hl,'heal')}
  showTurn()}
 async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> are attacking!';lockMoves();scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));
  for(const f of alive(B.foes)){const targets=alive(B.allies);if(!targets.length)break;const tg=pick(targets),ti=B.allies.indexOf(tg),fe=$('#f'+B.foes.indexOf(f)),te=$('#a'+ti);
-  let d=tg.kind==='h'?Math.max(1,f.atk-p.items.armor-enchLv(p,'armor','shield')):Math.max(1,Math.round(f.atk*.8));tg.hp=Math.max(0,tg.hp-d);
-  anim(fe,'lunge');await sleep(200);anim(te,'hit');fx(te,f.spr==='jelly'&&!f.pal?'slime':f.spr==='jelly'?'rock':'sparkle','-'+d);upd();
-  let msg=`${f.name}: "${f.m.say}" ${tg.name} takes ${d}.`;if(tg.hp<=0)msg+=` ${tg.name} is knocked out!`;
-  const sp=enchLv(p,'armor','spiky');if(sp&&tg.kind==='h'){f.hp-=2*sp;fx(fe,'ring','-'+2*sp);upd();msg+=` Spiky armor pokes back for ${2*sp}!`}
+  const area=f.m.area&&targets.length>1&&Math.random()<f.m.area,hitList=area?targets:[tg];
+  const dmgTo=x=>x.kind==='h'?Math.max(1,Math.round(f.atk*(area?.6:1))-p.items.armor-enchLv(p,'armor','shield')):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
+  anim(fe,'lunge');await attackFx(f.m.pj||'blob',fe,hitList.map(x=>$('#a'+B.allies.indexOf(x))));
+  let msg=area?`${f.name}: "${f.m.areaSay}"`:`${f.name}: "${f.m.say}"`,ko=[];
+  hitList.forEach(x=>{const d=dmgTo(x),xe=$('#a'+B.allies.indexOf(x));x.hp=Math.max(0,x.hp-d);anim(xe,'hit');fx(xe,IMPACT[f.m.pj]||'sparkle','-'+d);if(!area)msg+=` ${x.name} takes ${d}.`;if(x.hp<=0)ko.push(x.name)});if(area){shake();msg+=' Everyone takes damage!'}upd();
+  if(ko.length)msg+=` ${ko.join(' and ')} ${ko.length>1?'are':'is'} knocked out!`;
+  const sp=enchLv(p,'armor','spiky');if(sp&&hitList.some(x=>x.kind==='h')){f.hp-=2*sp;fx(fe,'ring','-'+2*sp);upd();msg+=` Spiky armor pokes back for ${2*sp}!`}
   log(msg);await sleep(1100);if(!alive(B.foes).length)break}
  if(!alive(B.foes).length){await win();return}}
 async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(3,6)+p.stage*2+B.foes.length+(lead.boss?10:0),egg=lead.boss||Math.random()<.3+eggBonus(p);
