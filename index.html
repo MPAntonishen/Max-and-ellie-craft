@@ -285,7 +285,7 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .planks{display:flex;justify-content:center;gap:6px;margin:14px 0;flex-wrap:wrap}
 .plank{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:70px;border-radius:8px;border:3px dashed #6b5a7b;font:900 44px/1 Nunito,system-ui,sans-serif;color:#fff}
 .plank.on{border:3px solid #a8743f;background:#8a5a2b}
-.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.cb.tile2{min-width:76px;font-size:36px;text-transform:none}.cb.tile2.used{opacity:.35}
+.rtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.cb.tile2{min-width:76px;font-size:36px;text-transform:none}.cb.tile2.used{opacity:.35}
 .cb.tile2.shake{animation:wob .35s}@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .chain{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0}.chain>div{text-align:center}.chain .rword{margin:6px 0}.chain .arrow{font-size:40px;color:var(--gold)}
 .gph.slot{border:3px dashed var(--gold);color:var(--gold)}
@@ -732,7 +732,7 @@ function askBuild(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retr
   const extra=shuf(['a','e','i','o','u','b','d','m','p','s','t','sh','ch','ck','ee','ai','oa','r','l','n'].filter(x=>!gs.includes(x))).slice(0,Math.min(4,8-gs.length));
   const tiles=shuf(gs.map((g,i)=>({g,i})).concat(extra.map(g=>({g,i:-1}))));
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Build this one.</p>':''}<div class="qrow"><span class="bigemo">${T.emo}</span>${spk(w,'')}<span class="dim2">Hear the word, then build it.</span></div>
-   <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="tiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+   <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="rtiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
   setTimeout(()=>say(w,{raw:1,force:1,rate:.8}),150);
   const fbk=$('#fbk'),planks=[...mod.querySelectorAll('.plank')];
   mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const t=tiles[+b.dataset.k],ok=t.g===gs[at];
@@ -754,7 +754,7 @@ function askChain(title,opt,done){const p=P();let wrong=0,counted=false,retry=fa
   const ch=shuf([pr.to].concat(shuf(pool.filter(x=>x!==pr.to&&x!==pr.from)).slice(0,2)));
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try this chain.</p>':''}<p class="dim2">Change one sound to make the new word.</p>
    <div class="chain"><div><span class="bigemo">${pr.a.emo}</span>${tileHtml(pr.a.w)}</div><span class="arrow">➜</span><div><span class="bigemo">${pr.b.emo}</span><div class="rword">${gb.map((g,i)=>i===pr.i?`<span class="gph slot" id="slot">?</span>`:`<span class="gph" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div></div></div>
-   <div class="tiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+   <div class="rtiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
   if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say(`This says ${pr.a.w}. Change one sound to make ${pr.b.w}.`,{raw:1}),150);
   wireGph(mod);const fbk=$('#fbk');
   mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===pr.to;
