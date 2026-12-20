@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Max and Ellie-Craft</title>
+<meta name="claude:search" content="Max and Ellie-Craft is a blocky pixel-art cave adventure where kids solve math problems to mine boulders, sneak past sleepy bats, fix bridges and battle silly monsters in three-on-three fights. Players pick a hero, rescue a lost hedgehog, hatch creature eggs into pets that level up and fight beside them, and craft and enchant gear. A math settings screen picks the problem types, from addition and telling time to multiplication and fractions, with step-by-step hints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1320;--p1:#2a2131;--p2:#382c42;--edge:#0d0910;--ink:#f6efe6;--dim:#c3b6cf;--gold:#ffcf3f;--cy:#4fe3e0;--pink:#ff6fae;--red:#ff5a4f;--ok:#7be07b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:radial-gradient(circle at 20% 0,#3a2448 0,transparent 45%),radial-gradient(circle at 90% 100%,#1f3a48 0,transparent 40%)}
+h1,h2,h3,.pix{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.3}
+h1{font-size:clamp(20px,4.4vw,34px);margin:0;color:var(--gold);text-shadow:3px 3px 0 #7a3b12}
+h2{font-size:clamp(14px,2.6vw,20px);margin:0 0 12px}
+h3{font-size:13px;margin:22px 0 10px;color:var(--cy)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:10px 16px;background:#120d16;border-bottom:4px solid var(--edge)}
+header .t{font-family:"Press Start 2P";font-size:12px;color:var(--gold)}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;background:var(--p2);padding:4px 10px;border-radius:6px;font-weight:900;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.chip img{width:22px;height:22px}
+.btn{background:var(--p2);border:0;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4),0 0 0 3px var(--edge)}
+.btn:hover{filter:brightness(1.15)}
+.btn.go{background:var(--gold);color:#2a1a05}
+.btn.cy{background:var(--cy);color:#05282a}
+.btn.ghost{background:transparent;box-shadow:0 0 0 2px #5a4b66}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.panel{background:var(--p1);border-radius:10px;padding:16px;box-shadow:0 0 0 4px var(--edge),inset 0 -6px 0 rgba(0,0,0,.25)}
+.title{text-align:center;padding-top:10px}
+.title h1{font-size:clamp(24px,6vw,48px);line-height:1.15}
+.title .by{color:var(--dim);margin:10px 0 0}
+.lineup{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,22px);margin:22px auto;padding:26px 10px 14px;max-width:760px;border-radius:12px;
+ background:linear-gradient(#2b1f35,#3d2f47 70%,#5a4a5e 70%,#4a3c50);box-shadow:0 0 0 4px var(--edge)}
+.lineup img{width:clamp(44px,11vw,96px);height:auto;animation:bob 1.6s ease-in-out infinite}
+.lineup img:nth-child(2n){animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.players{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:12px}
+.pl{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:200px}
+.pbtn{background:var(--p2);border:0;border-radius:12px;padding:16px;box-shadow:0 0 0 4px var(--edge),inset 0 -6px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:8px}
+.pbtn:hover{background:#45364f}
+.pbtn img{width:72px;height:auto}
+.pbtn .nm{font-family:"Press Start 2P";font-size:15px}
+.pbtn .lv{color:var(--dim);font-size:15px}
+.ini{width:72px;height:72px;display:grid;place-items:center;font:28px "Press Start 2P";background:#4a3c55;border-radius:8px}
+.addp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:2px solid #5a4b66;background:#1c1522;color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:80px;font-size:13px;word-break:break-all}
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:16px}
+.hc{background:var(--p2);border:0;border-radius:12px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 0 0 4px var(--edge),inset 0 -6px 0 rgba(0,0,0,.35)}
+.hc:hover,.hc.on{background:#4b3a58;box-shadow:0 0 0 4px var(--gold)}
+.hc img{width:96px;height:auto}
+.hc b{font-family:"Press Start 2P";font-size:14px}
+.hc span{color:var(--dim);font-size:15px}
+.campbar{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.campbar img{width:84px}
+.bar{height:14px;background:#140f18;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 2px #000}
+.bar i{display:block;height:100%;background:var(--cy);transition:width .4s}
+.bar.hp i{background:var(--ok)}
+.bar.mhp i{background:var(--pink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:18px 0}
+.tile{background:var(--p2);border:0;border-radius:12px;padding:18px;text-align:left;display:grid;grid-template-columns:64px 1fr;gap:6px 14px;align-items:center;box-shadow:0 0 0 4px var(--edge),inset 0 -6px 0 rgba(0,0,0,.35)}
+.tile:hover{background:#4b3a58}
+.tile img{width:64px;grid-row:span 2}
+.tile b{font-family:"Press Start 2P";font-size:13px;color:var(--gold)}
+.tile span{color:var(--dim);font-size:15px;line-height:1.35}
+.tile em{color:var(--ok);font-style:normal;font-weight:900}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.goal{color:var(--dim);font-size:16px}
+.cvwrap{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 0 5px var(--edge),0 0 0 9px #4a3c50}
+#cv{display:block;width:100%;height:auto;image-rendering:pixelated;background:#0b0710}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(18,12,22,.92);padding:8px 14px;border-radius:8px;font-weight:900;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%}
+#toast.on{opacity:1}
+.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:14px}
+.pad button{background:var(--p2);border:0;border-radius:10px;font-size:22px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4),0 0 0 3px var(--edge);touch-action:none;user-select:none}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.keys{text-align:center;color:var(--dim);font-size:14px;margin-top:8px}
+#modal{position:fixed;inset:0;background:rgba(8,5,12,.72);display:grid;place-items:center;padding:16px;z-index:10;overflow:auto}
+#modal.hide{display:none}
+.mc{background:var(--p1);border-radius:14px;padding:22px;width:min(580px,100%);box-shadow:0 0 0 5px var(--edge),0 0 0 9px var(--gold);text-align:center}
+.mc h2{color:var(--gold)}
+.mspr{width:72px;height:auto;margin-bottom:6px}
+.big{width:140px;height:auto}
+.q{font-size:clamp(24px,5vw,34px);font-weight:900;margin:8px 0;line-height:1.25}
+.q.long{font-size:clamp(19px,3.6vw,24px);font-weight:800}
+.vis{margin:10px auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cb{background:var(--p2);border:0;border-radius:10px;min-height:64px;font-size:28px;font-weight:900;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4),0 0 0 3px var(--edge)}
+.cb:hover:not(:disabled){background:#4b3a58}
+.cb:disabled{opacity:.3}
+.cb.right{background:var(--ok);color:#0b2a0b;opacity:1}
+.af{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.af input{width:150px;font-size:28px;font-weight:900;text-align:center}
+.fb2{min-height:28px;margin-top:12px;font-weight:900}
+.fb2.no{color:var(--pink)}
+.yes{color:var(--ok)!important;font-size:22px}
+.hintbtn{margin-top:12px;background:#ffe27a;color:#3a2600;border:0;border-radius:999px;padding:10px 22px;min-height:48px;font-weight:900;font-size:18px;box-shadow:0 0 0 3px var(--edge),0 0 0 0 rgba(255,226,122,.7);animation:glow 1.8s ease-in-out infinite}
+.hintbtn.pulse{animation:glow .6s ease-in-out 4,glow 1.8s ease-in-out 2.4s infinite}
+.hintbtn:disabled{animation:none;opacity:.5}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--edge),0 0 22px 8px rgba(255,226,122,.75);transform:scale(1.04)}}
+.hints{list-style:none;padding:0;margin:12px auto 0;text-align:left;max-width:460px;display:grid;gap:8px}
+.hints li{background:#3d3048;border-radius:10px;padding:10px 12px 10px 44px;position:relative;animation:pop .3s}
+.hints li::before{content:attr(data-n);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2a1a05;font-weight:900;font-size:14px;display:grid;place-items:center}
+.hints li:last-child{box-shadow:0 0 0 2px var(--gold)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.mrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.gems{display:inline-flex;flex-wrap:wrap;gap:5px;max-width:200px;justify-content:center}
+.gv{width:16px;height:16px;background:var(--cy);transform:rotate(45deg);display:inline-block;margin:3px;box-shadow:inset -3px -3px 0 #1f9fa0}
+.gv.x{opacity:.25;outline:2px solid var(--red)}
+.op{font-size:28px;font-weight:900;color:var(--gold)}
+.arr{display:inline-grid;grid-template-columns:repeat(var(--c),14px);gap:5px}
+.arr i{width:14px;height:14px;border-radius:50%;background:var(--pink)}
+.pv{display:inline-flex;gap:5px;align-items:flex-end}
+.rod{width:12px;height:100px;background:repeating-linear-gradient(#ffcf3f 0 9px,#a8791c 9px 10px);display:inline-block}
+.one{width:12px;height:12px;background:var(--cy);display:inline-block}
+.fb{display:flex;width:min(320px,90%);height:44px;gap:3px;background:#000;padding:3px;border-radius:4px}
+.fb i{flex:1;background:#eee}.fb i.f{background:var(--pink)}
+.grid{display:inline-grid;grid-template-columns:repeat(var(--c),26px);gap:2px;background:#000;padding:2px}
+.grid i{width:26px;height:26px;background:var(--cy)}
+.dim2{color:var(--dim);font-size:16px}
+/* battle */
+.arena{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:56px 14px 26px;border-radius:12px;min-height:340px;
+ background:radial-gradient(circle at 8% 38%,rgba(255,160,60,.28),transparent 22%),radial-gradient(circle at 92% 38%,rgba(255,160,60,.28),transparent 22%),radial-gradient(ellipse at 50% 120%,rgba(79,227,224,.18),transparent 60%),linear-gradient(#150f1c,#2e2338 55%,#4a3c50 76%,#3a2e40);box-shadow:0 0 0 4px var(--edge),0 0 0 8px #4a3c50}
+.arena .stal{position:absolute;left:0;right:0;top:0;height:44px;background:#0d0910;pointer-events:none}
+.arena .cr{position:absolute;width:10px;height:10px;background:var(--cy);transform:rotate(45deg);box-shadow:0 0 12px 3px rgba(79,227,224,.6);animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.35}}
+.arena .torch{position:absolute;top:96px;width:8px;height:20px;background:#6b4423;pointer-events:none}
+.arena .torch::before{content:"";position:absolute;left:-4px;top:-14px;width:16px;height:16px;background:radial-gradient(circle,#fff3b0 20%,#ffb02a 55%,transparent 70%);animation:flk .25s infinite alternate}
+@keyframes flk{to{transform:scale(1.15) translateY(-1px)}}
+.arena.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+.team2{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:flex-end}
+.ft{position:relative;display:flex;align-items:center;gap:10px;background:rgba(13,9,16,.55);border-radius:10px;padding:6px 10px;width:min(270px,100%);transition:box-shadow .2s,opacity .3s}
+.ft img{width:clamp(48px,9vw,76px);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45))}
+.ft .info{flex:1;display:grid;gap:3px;font-size:14px;line-height:1.15;font-weight:900}
+.ft .info span{color:var(--dim);font-weight:700;font-size:13px}
+.ft.act{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,207,63,.5)}
+.ft.tgt{box-shadow:0 0 0 3px var(--pink)}
+.ft.ko{opacity:.45}.ft.ko img{transform:rotate(90deg) translateY(10px);filter:grayscale(1)}
+.foes .ft{flex-direction:row-reverse;text-align:right}
+.foes .ft.boss img{width:clamp(64px,13vw,110px)}
+.foes .ft.dead{opacity:0;transform:scale(.6);transition:all .5s}
+.hit{animation:hit .4s}
+@keyframes hit{20%{transform:translateX(-10px);filter:brightness(2.5)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}}
+.lunge{animation:lunge .35s}
+@keyframes lunge{50%{transform:translateX(18px) scale(1.12)}}
+.foes .lunge{animation:lungeL .35s}
+@keyframes lungeL{50%{transform:translateX(-18px) scale(1.12)}}
+.float{position:absolute;left:50%;top:-6px;font:18px "Press Start 2P";color:var(--gold);animation:fl 1.1s forwards;pointer-events:none;text-shadow:2px 2px 0 #000;z-index:3;white-space:nowrap}
+.float.heal{color:var(--ok)}.float.sup{font-size:22px;color:#fff;text-shadow:2px 2px 0 #e2553f,4px 4px 0 #000}
+@keyframes fl{0%{transform:translate(-50%,0) scale(.6)}20%{transform:translate(-50%,-10px) scale(1.25)}100%{transform:translate(-50%,-56px) scale(1);opacity:0}}
+.fxl{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pt{position:absolute;width:8px;height:8px;border-radius:2px;animation:pt .75s ease-out forwards}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.3);opacity:0}}
+.ring{position:absolute;width:20px;height:20px;border:4px solid var(--cy);border-radius:50%;transform:translate(-50%,-50%);animation:ring .5s ease-out forwards}
+@keyframes ring{to{width:150px;height:150px;opacity:0}}
+.slash{position:absolute;width:120px;height:8px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%) rotate(-35deg);animation:sl .35s ease-out forwards;box-shadow:0 0 12px #fff}
+@keyframes sl{from{width:0;opacity:1}to{width:150px;opacity:0}}
+.banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:clamp(22px,5vw,40px) "Press Start 2P";color:var(--gold);text-shadow:3px 3px 0 #7a3b12,6px 6px 0 #000;z-index:4;animation:ban .8s;white-space:nowrap}
+@keyframes ban{from{transform:translate(-50%,-50%) scale(3);opacity:0}}
+.turn{margin:14px 0 8px;font-weight:900;font-size:19px}
+.turn b{color:var(--gold)}
+.log{min-height:28px;font-size:17px;color:var(--dim);margin-bottom:10px}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mv{background:var(--p2);border:0;border-radius:10px;padding:12px;min-height:60px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4),0 0 0 3px var(--edge);font-weight:900;text-align:left}
+.mv:hover:not(:disabled){background:#4b3a58}
+.mv small{display:block;color:var(--dim);font-weight:700}
+.mv.rv{background:var(--ok);color:#0b2a0b}.mv.rv small{color:#1f4a1f}
+.mv:disabled{opacity:.45}
+/* settings + cards */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tog{display:flex;align-items:center;gap:10px;background:var(--p2);padding:10px 12px;border-radius:8px;min-height:48px;cursor:pointer}
+.tog input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
+.tog small{display:block;color:var(--dim);font-weight:600;font-size:14px;line-height:1.2}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.srow{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.srow label{display:flex;gap:8px;align-items:center}
+.stat{display:grid;grid-template-columns:150px 1fr 120px;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.stat .bar i{background:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--p2);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 0 0 4px var(--edge)}
+.card img{width:72px}
+.card b{font-family:"Press Start 2P";font-size:12px;line-height:1.5}
+.card.on{box-shadow:0 0 0 4px var(--gold)}
+.ench{width:100%;border-top:2px solid #4a3c55;margin-top:6px;padding-top:10px;display:grid;gap:8px}
+.ench .btn{font-size:15px;padding:8px 10px;text-align:left}
+.ench .btn small{display:block;font-weight:700;opacity:.8}
+.glowF{filter:drop-shadow(0 0 6px #ff7a2a)}.glowB{filter:drop-shadow(0 0 6px #4fe3e0)}.glowP{filter:drop-shadow(0 0 6px #d07bff)}
+/* v3: big, clear, one-click controls */
+button,label.btn,.card[data-t]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button img,button span,button b,button small,button div,button i{pointer-events:none}
+.btn,.mv,.cb,.tile,.pbtn,.hc,.card[data-t],.pad button,.hintbtn{position:relative;transition:transform .08s,background-color .15s,box-shadow .15s,filter .15s}
+.btn::after,.mv::after,.cb::after,.pad button::after,.hintbtn::after{content:"";position:absolute;inset:-6px;border-radius:inherit}
+.btn{min-height:56px;padding:14px 22px;font-size:18px}
+.btn.ghost{background:#2f2538}
+.btn:hover:not(:disabled),.mv:hover:not(:disabled),.cb:hover:not(:disabled),.tile:hover,.pbtn:hover,.hc:hover,.card[data-t]:hover,.pad button:hover{background:#5d4973;filter:none;box-shadow:0 0 0 4px var(--gold),0 0 20px rgba(255,207,63,.6);transform:translateY(-2px)}
+.btn.go:hover:not(:disabled){background:#ffe27a}.btn.cy:hover:not(:disabled){background:#9bf6f3}.mv.rv:hover:not(:disabled){background:#a6f0a6}
+.btn:active:not(:disabled),.mv:active:not(:disabled),.cb:active:not(:disabled),.tile:active,.pbtn:active,.hc:active,.card[data-t]:active,.pad button:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 4px var(--gold),inset 0 4px 0 rgba(0,0,0,.4)}
+button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline-offset:4px}
+.pad{grid-template-columns:repeat(3,80px);grid-template-rows:repeat(2,80px);gap:12px}
+.pad button{font-size:32px}
+.cb{min-height:84px;font-size:32px}
+.mv{min-height:80px;padding:16px 18px;font-size:19px}
+.hintbtn{min-height:58px;font-size:20px;padding:12px 28px}
+.tile{padding:22px;min-height:120px}
+.ench .btn{min-height:60px}
+#modal .mrow .btn{min-width:150px;min-height:60px;font-size:19px}
+@media (max-width:600px){.stat{grid-template-columns:1fr 1fr}.stat .bar{grid-column:span 2;order:3}.arena{padding:50px 8px 20px;gap:6px}.ft{padding:4px 6px;gap:6px}.ft .info{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="t">Max and Ellie-Craft</span><div class="hud" id="hud"></div></header>
+<main class="wrap" id="scr"><p>Loading the caves...</p></main>
+<div id="modal" class="hide" role="dialog" aria-modal="true"></div>
+<script>
+{
+const $=s=>document.querySelector(s), scr=$('#scr'), mod=$('#modal');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- pixel sprites ---------- */
+const SPR={
+ellie:{p:{h:'#d9b13b',H:'#f4d36b',S:'#f6c9a0',W:'#fff',E:'#2f6fd6',M:'#c0504d',P:'#e8579a',B:'#3b5fa8',K:'#3a2a22'},d:[
+"...hhhhhh...","..hHHHHHHh..",".hHHHHHHHHh.",".hHSSSSSSHh.",".hSWESSWESh.",".hSSSSSSSSh.",".hhSSMMSShh.",".hhPPPPPPhh.","..SPPPPPPS..","..SPPPPPPS..","...BBBBBB...","...KK..KK..."]},
+max:{p:{h:'#b8955a',H:'#d8b878',S:'#f3c39a',W:'#fff',E:'#2f6fd6',M:'#b5473f',O:'#e0782e',B:'#34508f',K:'#3a2a22'},d:[
+"............","..hhhhhhhh..","..hHHHHHHh..","..HSSSSSSH..","..SWESSWES..","..SSSSSSSS..","..SSSMMSSS..","...SSSSSS...","..OOOOOOOO..",".SOOOOOOOOS.","...BBBBBB...","...KK..KK..."]},
+dragon:{p:{G:'#3fb37f',W:'#fff',E:'#1a1a1a',M:'#ff5a4f',w:'#8fe3b8',Y:'#ffd23f',K:'#1f6b4a'},d:[
+"............","......GG.G..",".....GGGGG..",".....GWEGGG.","..w..GGGGGGM",".ww..GGGG...","wwwGGGGG....",".wGGGYYGG...","..GGGYYGG...","...GGGGGGG.G","...GG..GGGG.","...KK..KK..."]},
+unicorn:{p:{Y:'#ffcf3f',P:'#ff6fae',W:'#f7f3ff',E:'#2a2a3a',N:'#d9a3b8',K:'#8a7f99'},d:[
+"..........Y.",".........YY.","......PPWW..",".....PPWWEW.",".....PWWWWWW","....PPWWW.N.","PP..PWWW....",".PWWWWWW....","..WWWWWWW...","..WWWWWWW...","..W.W..W.W..","..K.K..K.K.."]},
+kitty:{p:{O:'#f39a3b',E:'#3fbf6a',P:'#ff8fb1',W:'#fff3e0',D:'#c4691e',T:'#f39a3b'},d:[
+"............","..O......O..","..OO....OO..","..OOOOOOOO..","..OEOOOOEO..","..OOOPPOOO..","..WOOOOOOW..","...OOOOOO...","..OODOODOO..","..OOOOOOOO..","..OOOOOOOOT.","..WW....WW.."]},
+hog:{p:{b:'#7a4a2a',B:'#a8703f',S:'#f0d2a8',E:'#1a1a1a',N:'#2a1a1a',s:'#f0d2a8',C:'#4fe3e0'},d:[
+"............","............","....bbCb....","..bbBbBbb...",".bBbBbBbBb..","bbBbBbBbSSS.","bBbBbBbSSESs","bbBbBbBSSSSN",".bbbbbbSSSS.","..SS...SS...","............","............"]},
+bat:{p:{V:'#7a55c9',Z:'#d8c8ff'},d:[
+"V....VV....V","VV..VVVV..VV","VVVVVZZVVVVV","VVVVVVVVVVVV",".VV.VVVV.VV.","V....VV....V"]},
+dummy:{p:{T:'#f2d060',S:'#d9b77a',X:'#2a1a12',R:'#c0392b',r:'#ff8fb1',L:'#8a5a2b',P:'#6b4423'},d:[
+"....TTTT....","...TSSSST...","..SSSSSSSS..","..SXSSSSXS..","..SSSSSSSS..","..SSRRRRSS..","..SSRrrRSS..","..SSRRRRSS..","LLSSSSSSSSLL","..SSSSSSSS..","...SSSSSS...",".....PP.....",".....PP.....","....PPPP...."]},
+jelly:{p:{J:'#ff6fae',j:'#ffc2dc',W:'#fff',E:'#2a1030',M:'#8a1f4f'},d:[
+"....JJJJ....","..JJjjJJJJ..",".JJjJJJJJJJ.",".JJWWJJWWJJ.","JJJWEJJWEJJJ","JJJJJJJJJJJJ","JJJJMMMMJJJJ","JJJJJMMJJJJJ","JJJJJJJJJJJJ",".JJ.JJJJ.JJ."]},
+mush:{p:{R:'#e04848',W:'#fff3e0',S:'#f0dcc0',E:'#2a1a12',M:'#8a3a2a'},d:[
+"...RRRRRR...",".RRWRRRRWRR.","RRRRRRRWRRRR","RWWRRRRRRRRR","RRRRRRRRRRRR","..SSSSSSSS..","..SEESSEES..","..SSSMMSSS..","..SSSSSSSS..","...S....S..."]},
+boulder:{p:{R:'#7d7685',r:'#a39cab',D:'#4e4856'},d:[
+"....RRRR....","..RRrrRRRR..",".RrrRRRRRRR.",".RrRRRRRRDR.","RRRRRRRRRDDR","RRRRRRRDDDRR","RRRRRRRRRRRR",".RRRRRRRDRR.","..RRRRRRRR.."]},
+chest:{p:{k:'#5a3414',A:'#b0702e',Y:'#ffcf3f'},d:[
+".kkkkkkkkkk.",".kAAAAAAAAk.",".kAAAAAAAAk.",".kkkkYYkkkk.",".kAAAYYAAAk.",".kAAAAAAAAk.",".kAAAAAAAAk.",".kkkkkkkkkk."]},
+gem:{p:{C:'#4fe3e0',c:'#d8ffff'},d:["..CCCC..",".CcCCcC.","CCCCCCCC",".CCCCCC.","..CCCC..","...CC..."]},
+egg:{p:{E:'#fff1d6',s:'#ff8fb1'},d:["...EE...","..EEEE..",".EEsEEE.",".EEEEsE.","EEsEEEEE","EEEEEsEE",".EEEEEE.","..EEEE.."]},
+sword:{p:{W:'#dfe3ea',h:'#6b4423',H:'#ffcf3f'},d:[".......W","......WW",".....WW.","....WW..",".h.WW...","..hW....",".hHh....","H..h...."]},
+pick:{p:{W:'#dfe3ea',H:'#8a5a2b'},d:[".WWWWW..","W..H..W.","...H....","...H....","...H....","...H....","...H...."]},
+armor:{p:{W:'#dfe3ea',d:'#9aa0aa'},d:[".WW..WW.","WWWWWWWW","WdWWWWdW",".WWWWWW.",".WWddWW.",".WWWWWW.",".WW..WW."]}
+};
+const cache={};
+function spr(n,pal){const key=n+JSON.stringify(pal||{});if(cache[key])return cache[key];const s=SPR[n],P=Object.assign({},s.p,pal||{}),h=s.d.length,w=s.d[0].length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');s.d.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch!=='.'&&P[ch]){x.fillStyle=P[ch];x.fillRect(i,y,1,1)}}));return cache[key]=c}
+const url=(n,p)=>{const c=spr(n,p);return c._u||(c._u=c.toDataURL())};
+const img=(n,p,cls='')=>`<img class="px ${cls}" src="${url(n,p)}" alt="">`;
+
+const HEROES={ellie:{n:'Ellie',sub:'Age 6, blond hair, blue eyes',special:'Sparkle Swing',fx:'sparkle'},max:{n:'Max',sub:'Age 8, sandy blond, blue eyes',special:'Diamond Strike',fx:'diamond'},dragon:{n:'Dragon',sub:'Breathes fire',special:'Fire Breath',fx:'fire'},unicorn:{n:'Unicorn',sub:'Magic horn',special:'Rainbow Blast',fx:'rainbow'},kitty:{n:'Kitty',sub:'Super quick',special:'Super Pounce',fx:'slash'}};
+const MOVES={bonk:{n:'Bonk',pw:6,fx:'slash'},spin:{n:'Spin Attack',pw:9,fx:'ring'},cheer:{n:'Team Cheer',heal:14,fx:'heal'},pound:{n:'Ground Pound',pw:12,fx:'ring',shake:1},special:{n:'',pw:16,shake:1}};
+const LEARN=['spin','cheer','pound','special'];
+const MON=[
+ {n:'Grumpy Mushroom',spr:'mush',say:'Spore sneeze!'},
+ {n:'Silly the Jilly the Jelly the Ellie',spr:'jelly',say:'Jiggle jiggle SPLAT!',by:'Ellie'},
+ {n:'Wobble Rock',spr:'jelly',pal:{J:'#8a8f99',j:'#c2c6cc',M:'#3a3a44'},say:'Rock burp!'},
+ {n:'Blahblahblahblah the Dummy',spr:'dummy',say:'Blah blah blah blah blah!',by:'Max'},
+ {n:'King Blahzilla',spr:'dummy',pal:{S:'#9b6bd6',T:'#ffd23f',L:'#5a3a8a'},say:'BLAAAAAAH!',boss:true}];
+const PETS=[
+ {id:'bdragon',n:'Baby Dragon',spr:'dragon',pal:{G:'#e2553f',Y:'#ffd23f',w:'#f79b6b',K:'#8a2a1a'},pw:3,fx:'fire',mv:[['Ember Puff',5],['Flame Spin',8],['Dragon Roar',12]]},
+ {id:'pony',n:'Rainbow Pony',spr:'unicorn',pal:{P:'#4aa8ff'},pw:3,fx:'rainbow',mv:[['Sparkle Kick',5],['Rainbow Dash',8],['Star Shower',12]]},
+ {id:'skitty',n:'Shadow Kitty',spr:'kitty',pal:{O:'#6b6e80',D:'#3a3b48',T:'#6b6e80'},pw:2,fx:'slash',mv:[['Sneaky Swipe',5],['Shadow Pounce',8],['Nine Lives Strike',12]]},
+ {id:'spike',n:'Spike Jr.',spr:'hog',pal:{b:'#2f5f9f',B:'#4a85c9'},pw:2,fx:'ring',mv:[['Spike Roll',5],['Needle Rain',8],['Super Spiky Ball',12]]},
+ {id:'batb',n:'Bat Buddy',spr:'bat',pal:{V:'#2fb3a6',Z:'#fff'},pw:2,fx:'ring',mv:[['Echo Screech',5],['Wing Gust',8],['Sonic Boom',12]]}];
+const petDef=id=>PETS.find(p=>p.id===id);
+const TIERC=['#b07a43','#9a96a0','#dfe3ea','#4fe3e0'];
+const ITEMS={sword:{n:'Sword',does:'Stronger attacks in battle'},armor:{n:'Armor',does:'Monsters hurt less, more health'},pick:{n:'Pickaxe',does:'More gems from every boulder'}};
+const TIERS=['Wood','Stone','Iron','Crystal'],COST=[4,10,20,35];
+const ENCH={
+ sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`+${2*l} damage on every hero hit`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`+${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Also hits the other monsters for ${2*l}`}],
+ armor:[{id:'shield',n:'Shield',g:'glowB',d:l=>`Monsters hit your hero ${l} less`},{id:'heal',n:'Healing',g:'glowP',d:l=>`Your hero heals ${2*l} every round`},{id:'spiky',n:'Spiky',g:'glowF',d:l=>`Monsters that hit your hero take ${2*l}`}],
+ pick:[{id:'dig',n:'Lucky Digging',g:'glowB',d:l=>`+${l} gem${l>1?'s':''} from every boulder`},{id:'treasure',n:'Treasure Sense',g:'glowF',d:l=>`+${2*l} gems from every chest`},{id:'eggs',n:'Egg Finder',g:'glowP',d:l=>`+${10*l}% chance to find eggs`}]};
+const ECOST=[8,16,28],ROMAN=['','I','II','III'];
+const enchLv=(p,item,id)=>(p.ench[item]&&p.ench[item][id])||0;
+const GLOWC={glowF:'#ff7a2a',glowB:'#4fe3e0',glowP:'#d07bff'};
+const enchList=(p,k)=>ENCH[k].filter(x=>enchLv(p,k,x.id));
+const glowStyle=(p,k)=>{const l=enchList(p,k);return l.length?`filter:${l.map(x=>`drop-shadow(0 0 5px ${GLOWC[x.g]})`).join(' ')}`:''};
+const itemImgE=(p,k,t,cls='')=>itemImg(k,t,cls).replace('<img ',`<img style="${glowStyle(p,k)}" `);
+const enchDef=(item,id)=>ENCH[item].find(e=>e.id===id);
+const itemImg=(k,t,glow='')=>img(k,{W:TIERC[Math.max(0,t-1)]},glow);
+
+/* ---------- math ---------- */
+const gems=(n,cross=0)=>'<span class="gems">'+Array.from({length:n},(_,i)=>`<i class="gv${i>=n-cross?' x':''}"></i>`).join('')+'</span>';
+const OP=s=>`<b class="op">${s}</b>`;
+const fmtT=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+function clock(h,m){const ha=((h%12)+m/60)*30,ma=m*6,rad=a=>a*Math.PI/180;const hand=(a,l,w,c)=>`<line x1="60" y1="60" x2="${(60+l*Math.sin(rad(a))).toFixed(1)}" y2="${(60-l*Math.cos(rad(a))).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;let n='';for(let i=1;i<=12;i++)n+=`<text x="${(60+44*Math.sin(rad(i*30))).toFixed(1)}" y="${(65-44*Math.cos(rad(i*30))).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#2a2131" font-family="Nunito,sans-serif">${i}</text>`;return `<svg viewBox="0 0 120 120" width="170" height="170"><circle cx="60" cy="60" r="56" fill="#fff8e6" stroke="#ffcf3f" stroke-width="6"/>${n}${hand(ha,26,7,'#2a2131')}${hand(ma,42,4,'#e8579a')}<circle cx="60" cy="60" r="4" fill="#2a2131"/></svg>`}
+function poly(s){const pts=Array.from({length:s},(_,i)=>{const a=i*2*Math.PI/s-Math.PI/2;return `${(60+48*Math.cos(a)).toFixed(1)},${(60+48*Math.sin(a)).toFixed(1)}`}).join(' ');return `<svg viewBox="0 0 120 120" width="150" height="150"><polygon points="${pts}" fill="#4fe3e0" stroke="#ffcf3f" stroke-width="5" stroke-linejoin="round"/></svg>`}
+const fbar=(n,d)=>`<span class="fb">${Array.from({length:d},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
+const SHAPES={3:'triangle',4:'square',5:'pentagon',6:'hexagon',8:'octagon'};
+function fill(set,make,n=4){let g=0;while(set.size<n&&g++<60)set.add(make());return shuf([...set])}
+/* counting-on steps that never say the answer */
+const countUp=(start,k,word)=>k>=2?`Count up ${k} more ${word}: ${Array.from({length:Math.min(2,k-1)},(_,i)=>start+i+1).join(', ')}...`:`Count up ${k} more ${word}.`;
+const countBack=(start,k)=>k>=2?`Count back ${k}: ${Array.from({length:Math.min(2,k-1)},(_,i)=>start-i-1).join(', ')}...`:`Count back 1.`;
+const colAdd=(a,b)=>[`Line the numbers up: ones under ones, tens under tens.`,`Add the ones first: ${a%10} + ${b%10}. If it's 10 or more, carry a 1 to the tens.`,`Now add the tens${Math.max(a,b)>=100?', then the hundreds':''}. What's the total?`];
+const colSub=(a,b)=>[`Line the numbers up: ones under ones, tens under tens.`,`Ones first: ${a%10} − ${b%10}.${a%10<b%10?' The top is smaller, so borrow 1 ten (that makes '+(a%10+10)+').':''}`,`Now subtract the tens${a>=100?', then the hundreds':''}. What's left?`];
+const CATS={
+ add:{n:'Addition',d:'3 + 4',make(s){const M=s.max,a=R(1,Math.ceil(M*.65)),b=R(1,Math.max(1,M-a)),big=Math.max(a,b),sm=Math.min(a,b),t=b-b%10;
+  const steps=a+b<=20?[`Start with the bigger number: ${big}. Hold it in your head!`,countUp(big,sm,'on your fingers'),`What number did you land on? That's your answer!`]:(t&&b%10?[`Split ${b} into ${t} and ${b%10}.`,`Add the tens first: ${a} + ${t} = ${a+t}.`,`Now add ${b%10} more to ${a+t}. What do you get?`]:colAdd(a,b));
+  return{q:`${a} + ${b} = ?`,answer:a+b,vis:s.pics&&a+b<=20?gems(a)+OP('+')+gems(b):'',steps}}},
+ sub:{n:'Subtraction',d:'9 − 5',make(s){const a=R(2,s.max),b=R(1,a-1);
+  const steps=a<=20?[s.pics?`Look at the ${a} gems. The ${b} with red lines are taken away.`:`Start at ${a}.`,s.pics?`Count the gems that are NOT crossed out.`:countBack(a,b),`How many are left? That's your answer!`]:colSub(a,b);
+  return{q:`${a} − ${b} = ?`,answer:a-b,vis:s.pics&&a<=20?gems(a,b):'',steps}}},
+ missing:{n:'Missing numbers',d:'4 + ? = 10',make(s){const c=R(3,s.max),a=R(1,c-1);return{q:`${a} + ? = ${c}`,answer:c-a,vis:s.pics&&c<=20?gems(a)+OP('+ ? =')+gems(c):'',steps:c<=20?[`You start with ${a}. You need to get to ${c}.`,`Count up from ${a}, putting up one finger for each number, until you say ${c}.`,`How many fingers are up? That's the missing number!`]:[`Think: what do I add to ${a} to make ${c}?`,`It's the same as ${c} − ${a}.`,`Subtract ones first, then tens. What do you get?`]}}},
+ compare:{n:'Comparing numbers',d:'Which is bigger?',make(s){const a=R(0,s.max);let b=R(0,s.max);while(b===a)b=R(0,s.max);return{q:'Which number is bigger?',answer:Math.max(a,b),choices:[a,b].map(String),force:1,vis:s.pics&&Math.max(a,b)<=20?`<div>${gems(a)}</div>${OP('or')}<div>${gems(b)}</div>`:'',steps:Math.max(a,b)<=20?[`Say the two numbers out loud: ${a} and ${b}.`,`Count from 1. Which number do you say later?`,`The number you say later is the bigger one!`]:[`Count the digits. More digits means a bigger number.`,`Same number of digits? Compare the first digit on the left.`,`If those match, compare the next digit. Which is bigger?`]}}},
+ place:{n:'Tens and ones',d:'Place value',make(s){if(s.max>=1000&&Math.random()<.5){const n=R(100,999),pl=pick(['hundreds','tens','ones']),dg={hundreds:Math.floor(n/100),tens:Math.floor(n/10)%10,ones:n%10}[pl];return{q:`What digit is in the ${pl} place of ${n}?`,answer:dg,steps:[`A 3-digit number has hundreds, tens and ones.`,`From left to right: hundreds, then tens, then ones.`,`Point to the ${pl} spot in ${n}. What digit is there?`]}}const n=R(11,99),t=Math.floor(n/10),o=n%10,v=s.pics?`<span class="pv">${'<i class="rod"></i>'.repeat(t)}${'<i class="one"></i>'.repeat(o)}</span>`:'';return Math.random()<.5?{q:`How many tens are in ${n}?`,answer:t,vis:v,steps:[`${n} has two digits.`,`The left digit is the tens. The right digit is the ones.`,s.pics?`Count the tall yellow sticks. Each one is a ten!`:`What is the left digit of ${n}?`]}:{q:`${t} tens and ${o} ones make what number?`,answer:n,vis:v,steps:[`Each ten is a stick of 10.`,`Count the tens by 10s: 10${t>2?', 20':''}... Stop after ${t} tens.`,`Now count on ${o} more ones. What number did you reach?`]}}},
+ mult:{n:'Multiplication',d:'4 × 6',make(s){const T=s.times,a=R(1,T),b=R(2,T);return{q:`${a} × ${b} = ?`,answer:a*b,vis:s.pics&&a*b<=50?`<span class="arr" style="--c:${b}">${'<i></i>'.repeat(a*b)}</span>`:'',steps:a===1?[`${a} × ${b} means 1 group of ${b}.`,`One group of something is just that thing!`,`So what is 1 × ${b}?`]:[`${a} × ${b} means ${a} groups of ${b}.`,`Skip count by ${b}, one jump for each group: ${b}${a>2?', '+2*b:''}...`,`Keep jumping until you've made ${a} jumps. Where did you land?`]}}},
+ div:{n:'Division',d:'24 ÷ 6',make(s){const b=R(2,s.times),a=R(1,s.times),n=a*b;return{q:`${n} ÷ ${b} = ?`,answer:a,steps:[`${n} ÷ ${b} asks: how many groups of ${b} fit into ${n}?`,`Skip count by ${b} and keep track of your jumps: ${b}, ${2*b}...`,`Stop when you reach ${n}. How many jumps did you make?`]}}},
+ story:{n:'Story problems',d:'Word problems',make(s,H){const ops=['add','sub'];if(s.cats.mult)ops.push('mult','mult');if(s.cats.div)ops.push('div');const op=pick(ops),sm=s.max<=20;let a,b,q,ans,steps,vis='';
+  if(op==='add'){a=sm?R(2,9):R(12,Math.min(s.max,99));b=sm?R(1,9):R(5,Math.min(s.max,99));ans=a+b;
+   q=sm?pick([`${H} has ${a} gems. ${H} finds ${b} more. How many gems now?`,`${a} bats sleep. ${b} more bats come. How many bats now?`,`Crystal eats ${a} berries. Then she eats ${b} more. How many did she eat?`]):pick([`${H} found ${a} gems, then found ${b} more. How many gems does ${H} have now?`,`${a} bats are sleeping. Then ${b} more bats fly in. How many bats are there now?`,`Crystal the hedgehog ate ${a} berries for breakfast and ${b} berries for lunch. How many berries did she eat in all?`]);
+   steps=[`Find the two numbers in the story: ${a} and ${b}.`,`We are getting MORE, so we add.`,`What is ${a} + ${b}?${sm&&s.pics?' Count all the gems!':''}`];if(s.pics&&sm)vis=gems(a)+OP('+')+gems(b)}
+  else if(op==='sub'){a=sm?R(5,18):R(30,Math.min(s.max,200));b=R(1,a-1);if(sm)b=R(1,Math.min(9,a-1));ans=a-b;
+   q=sm?pick([`${H} has ${a} gems. ${H} uses ${b}. How many are left?`,`There are ${a} eggs. ${b} eggs hatch. How many eggs are left?`,`${a} bats sleep. ${b} fly away. How many bats are left?`]):pick([`${H} had ${a} gems and used ${b} to craft a pickaxe. How many gems are left?`,`There were ${a} mushrooms. A silly monster ate ${b} of them. How many mushrooms are left?`,`${a} torches lit the cave. ${b} blew out. How many are still lit?`]);
+   steps=[`Find the two numbers in the story: ${a} and ${b}.`,`Some go AWAY, so we take away.`,`What is ${a} − ${b}?${sm&&s.pics?' Count the gems that are not crossed out!':''}`];if(s.pics&&sm)vis=gems(a,b)}
+  else if(op==='mult'){a=R(2,s.times);b=R(2,Math.min(10,s.times));ans=a*b;q=pick([`${H} opened ${a} chests. Each chest had ${b} gems. How many gems in all?`,`There are ${a} rows of torches with ${b} torches in each row. How many torches?`]);steps=[`Find the numbers: ${a} groups, with ${b} in each group.`,`The same number in every group means we multiply.`,`What is ${a} × ${b}? Skip count by ${b}!`]}
+  else{b=R(2,Math.min(10,s.times));ans=R(2,s.times);a=ans*b;q=pick([`${a} gems are shared equally by ${b} friends. How many gems does each friend get?`,`${a} eggs go into nests, ${b} eggs in each nest. How many nests?`]);steps=[`Find the numbers: ${a} in all, split into groups of ${b} (or between ${b}).`,`Sharing equally means we divide.`,`What is ${a} ÷ ${b}? Think: ${b} × ? = ${a}`]}
+  return{q,answer:ans,vis,steps,long:1}}},
+ shapes:{n:'Shapes',d:'Count the sides',make(s){const n=pick([3,4,5,6,8]);if(s.max>20&&Math.random()<.5)return{q:'What is this shape called?',answer:SHAPES[n],choices:shuf(Object.values(SHAPES).filter(x=>x!==SHAPES[n])).slice(0,3).concat(SHAPES[n]).sort(()=>Math.random()-.5),force:1,vis:poly(n),steps:[`First count the straight sides.`,`Triangle = 3, square = 4, pentagon = 5.`,`Hexagon = 6, octagon = 8. Which one matches?`]};return{q:'How many sides does this shape have?',answer:n,vis:poly(n),steps:[`Put your finger on one corner of the shape.`,`Slide along each straight side and count: 1, 2, 3...`,`Stop when you get back to where you started. How many sides?`]}}},
+ time:{n:'Telling time',d:'Read the clock',make(s){const mins=s.max<=20?[0,30]:s.max<=100?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];const h=R(1,12),m=pick(mins),a=fmtT(h,m);return{q:'What time does the clock show?',answer:a,force:1,vis:clock(h,m),choices:fill(new Set([a,fmtT(h===1?12:h-1,m),fmtT(h,(m+30)%60)]),()=>fmtT(R(1,12),pick(mins))),steps:[`Find the short dark hand. It points to the hour.${m>=30?' If it is between two numbers, use the smaller one.':''}`,`Find the long pink hand. It shows the minutes.`,m===0?'Long hand straight up at 12 means :00.':m===30?'Long hand straight down at 6 means :30.':'For the long hand, count by 5s from the 12 to where it points.']}}},
+ frac:{n:'Fractions',d:'Parts of a whole',make(s){const ds=s.max<=100?[2,3,4]:[2,3,4,6,8];if(s.max>=1000&&Math.random()<.35){let d1=pick(ds),d2=pick(ds);while(d2===d1)d2=pick(ds);return{q:'Which fraction is bigger?',answer:`1/${Math.min(d1,d2)}`,choices:[`1/${d1}`,`1/${d2}`],force:1,vis:`<div>${fbar(1,d1)}</div><div>${fbar(1,d2)}</div>`,steps:[`Look at the two bars. Each has one pink piece.`,`Which pink piece is longer?`,`Fewer pieces means each piece is bigger!`]}}const d=pick(ds),n=R(1,d-1),a=`${n}/${d}`;return{q:'What fraction of the bar is colored?',answer:a,force:1,vis:fbar(n,d),choices:fill(new Set([a,`${d-n}/${d}`,`${n}/${d+1}`]),()=>{const y=pick([2,3,4,5,6,8]);return `${R(1,y-1)}/${y}`}),steps:[`Count the pink parts. That's the TOP number.`,`Count ALL the parts. That's the BOTTOM number.`,`Put them together: pink parts / all parts.`]}}},
+ area:{n:'Area and perimeter',d:'Squares and sides',make(s){const w=R(2,6),h=R(2,5),v=`<span class="grid" style="--c:${w}">${'<i></i>'.repeat(w*h)}</span>`;return Math.random()<.6?{q:'What is the area? (How many squares?)',answer:w*h,vis:v,steps:[`Count the squares in the top row.`,`Count how many rows there are.`,`Multiply: rows × squares in a row. (Or count them all!)`]}:{q:`What is the perimeter? The sides are ${w} and ${h} long.`,answer:2*(w+h),vis:v,steps:[`Perimeter means the distance all the way around.`,`The top and bottom are ${w} each. The two sides are ${h} each.`,`Add all four sides: ${w} + ${h} + ${w} + ${h}.`]}}}
+};
+function numChoices(ans){const n=+ans,set=new Set([n]),ds=shuf(n>=20?[1,2,10,-1,-2,-10,5,-5]:[1,2,-1,-2,3,-3,4]);for(const d of ds){if(set.size>=4)break;if(n+d>=0)set.add(n+d)}return shuf([...set]).map(String)}
+function gen(s,H){const ks=Object.keys(CATS).filter(k=>s.cats[k]);const k=ks.length?pick(ks):'add';const p=CATS[k].make(s,H);p.cat=k;p.answer=String(p.answer);if(!p.choices)p.choices=numChoices(p.answer);p.choices=p.choices.map(String);return p}
+
+/* ---------- save data (v2, migrates v1) ---------- */
+const PRESETS={
+ g1:{n:'1st grade',cats:['add','sub','missing','compare','place','story','shapes','time'],max:20,times:5,style:'choice',pics:true},
+ g2:{n:'2nd grade',cats:['add','sub','missing','compare','place','story','time','shapes'],max:100,times:5,style:'choice',pics:true},
+ g3:{n:'3rd grade',cats:['add','sub','mult','div','story','frac','area'],max:1000,times:10,style:'type',pics:false},
+ g4:{n:'4th grade',cats:['mult','div','missing','place','story','frac','area'],max:1000,times:12,style:'type',pics:false}};
+const applyPreset=(st,k)=>{const p=PRESETS[k];st.cats=Object.fromEntries(Object.keys(CATS).map(c=>[c,p.cats.includes(c)]));st.max=p.max;st.times=p.times;st.style=p.style;st.pics=p.pics};
+function newProfile(name,pre){const st={};applyPreset(st,pre);return fixProfile({name,settings:st})}
+function fixPet(t){const d=petDef(t.id)||PETS[0];t.id=d.id;if(t.lv==null){t.lv=1;t.xp=0;t.moves=1;t.power=Math.max(0,(t.pw||d.pw)-d.pw)}t.xp=t.xp||0;t.moves=Math.min(3,Math.max(1,t.moves||1));t.power=t.power||0;t.on=!!t.on;return t}
+function fixProfile(p){const D={hero:null,gems:0,eggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{}};
+ for(const k in D)if(p[k]==null)p[k]=JSON.parse(JSON.stringify(D[k]));
+ p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(t.on&&on<2)on++;else t.on=false});
+ if(!p.settings)applyPreset(p.settings={},'g1');Object.keys(CATS).forEach(k=>{if(p.settings.cats[k]==null)p.settings.cats[k]=false});p.ver=3;return p}
+const KEY='maxellie.craft.v2',OLD='maxellie.craft.v1';
+let DB=null;
+try{const s=localStorage.getItem(KEY);if(s)DB=JSON.parse(s)}catch(e){}
+if(!DB){try{const o=localStorage.getItem(OLD);if(o)DB=JSON.parse(o)}catch(e){}}
+if(!DB||!DB.order||!DB.order.length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
+DB.order=DB.order.filter(id=>DB.profiles[id]);Object.values(DB.profiles).forEach(fixProfile);DB.ver=2;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};save();
+let cur=null;const P=()=>DB.profiles[cur];
+const need=l=>40+l*20,petNeed=l=>30+l*15;
+const maxHp=p=>30+p.level*5+p.items.armor*10+p.hpBonus,petHp=t=>18+t.lv*5;
+const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25+p.items.sword*.25))+2*enchLv(p,'sword','fire');
+const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.08));
+const moveName=id=>id==='special'?HEROES[P().hero].special:MOVES[id].n;
+const heroImg=(p,cls)=>p.hero?img(p.hero,null,cls):`<span class="ini">${esc(p.name[0]||'?')}</span>`;
+const eggBonus=p=>.1*enchLv(p,'pick','eggs');
+
+function hud(){const p=cur&&P();$('#hud').innerHTML=p?`<span class="chip">${heroImg(p,'')}${esc(p.name)} · Lv ${p.level}</span><span class="chip">${img('gem')}${p.gems}</span><span class="chip">${img('egg')}${p.eggs}</span>`:''}
+
+/* ---------- modal + asking ---------- */
+let modalOpen=false,LQ=[];
+function modal(html){mod.innerHTML=`<div class="mc">${html}</div>`;mod.classList.remove('hide');modalOpen=true;setTimeout(()=>{const f=mod.querySelector('input,.cb,.btn');f&&f.focus()},30)}
+function closeModal(){mod.classList.add('hide');mod.innerHTML='';modalOpen=false}
+function addXP(n){const p=P();p.xp+=n;while(p.xp>=need(p.level)){p.xp-=need(p.level);p.level++;LQ.push({k:'h',lv:p.level})}save();hud()}
+function addPetXP(i,n){const t=P().team[i];if(!t)return;t.xp+=n;while(t.xp>=petNeed(t.lv)){t.xp-=petNeed(t.lv);t.lv++;LQ.push({k:'p',i,lv:t.lv})}save()}
+function afterLv(then){const e=LQ.shift();if(!e)return then();const p=P();
+ if(e.k==='h'){const nx=LEARN.find(m=>!p.moves.includes(m));
+  modal(`${heroImg(p,'big')}<h2>Level ${e.lv}!</h2><p>You're getting stronger from all that math. Pick your reward:</p><div class="mrow">${nx?`<button class="btn go" id="l1">New move: ${esc(moveName(nx))}</button>`:`<button class="btn go" id="l1">Tougher: +10 health</button>`}<button class="btn cy" id="l2">Power up: stronger attacks</button></div>`);
+  $('#l1').onclick=()=>{nx?p.moves.push(nx):p.hpBonus+=10;save();closeModal();afterLv(then)};
+  $('#l2').onclick=()=>{p.power++;save();closeModal();afterLv(then)}}
+ else{const t=p.team[e.i],d=petDef(t.id),nm=t.moves<3?d.mv[t.moves][0]:null;
+  modal(`${img(d.spr,d.pal,'big')}<h2>${esc(d.n)} is level ${e.lv}!</h2><p>Pick a reward for ${esc(d.n)}:</p><div class="mrow">${nm?`<button class="btn go" id="l1">New move: ${esc(nm)}</button>`:''}<button class="btn cy" id="l2">Power up: stronger attacks</button></div>`);
+  if(nm)$('#l1').onclick=()=>{t.moves++;save();closeModal();afterLv(then)};
+  $('#l2').onclick=()=>{t.power++;save();closeModal();afterLv(then)}}}
+function stat(cat,ok){const s=P().stats;s[cat]=s[cat]||[0,0];s[cat][1]++;if(ok)s[cat][0]++;save()}
+const norm=v=>String(v).trim().toLowerCase().replace(/\s+/g,'');
+function ask(title,opt,done){const p=P(),q=gen(p.settings,p.name),choice=p.settings.style==='choice'||q.force;let wrong=0,counted=false,over=false,shown=0;
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><div class="q${q.long?' long':''}">${esc(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
+ ${choice?`<div class="ch">${q.choices.map(c=>`<button class="cb" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:`<form class="af" id="af"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn go">Check</button></form>`}
+ <div class="fb2" id="fbk" aria-live="polite"></div><button class="hintbtn" id="hb">Need a hint?</button><ol class="hints" id="hints" aria-live="polite"></ol>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`);
+ const fbk=$('#fbk'),hb=$('#hb'),hl=$('#hints');
+ const more=()=>{if(shown>=q.steps.length)return;const li=document.createElement('li');li.dataset.n=shown+1;li.textContent=q.steps[shown];hl.appendChild(li);shown++;hb.textContent=shown<q.steps.length?'Next hint':'You can do it!';if(shown>=q.steps.length)hb.disabled=true};
+ hb.onclick=more;
+ const check=(v,btn)=>{if(over)return;const ok=norm(v)===norm(q.answer);if(!counted){counted=true;stat(q.cat,ok)}
+  if(ok){over=true;fbk.className='fb2';fbk.innerHTML='<b class="yes">Yes! Great job!</b>';mod.querySelectorAll('button,input').forEach(b=>b.disabled=true);btn&&btn.classList.add('right');const xp=wrong?4:10;addXP(xp);if(opt.pet!=null)addPetXP(opt.pet,xp);setTimeout(()=>{closeModal();afterLv(()=>done(wrong===0))},900)}
+  else{wrong++;if(btn)btn.disabled=true;fbk.className='fb2 no';
+   if(wrong>=4&&!choice){fbk.innerHTML=`The answer is <b>${esc(q.answer)}</b>. Type it in to keep going!`}
+   else{fbk.textContent=wrong===1?'Not quite! Here is a hint:':'Try again! Here is another hint:';more();hb.classList.remove('pulse');void hb.offsetWidth;hb.classList.add('pulse')}
+   const i=$('#ans');if(i){i.value='';i.focus()}}};
+ mod.querySelectorAll('.cb').forEach(b=>b.onclick=()=>check(b.dataset.v,b));
+ const f=$('#af');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#ans').value;if(v.trim())check(v)};
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}}
+const askP=(title,opt)=>new Promise(r=>ask(title,opt,r));
+function notice(html,btns){modal(html+`<div class="mrow">${btns.map((b,i)=>`<button class="btn ${b[2]||'go'}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`);mod.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeModal();btns[b.dataset.i][1]()})}
+
+/* ---------- screens ---------- */
+let scrName='';
+function show(n,...a){scrName=n;held=null;hud();SCREENS[n](...a);window.scrollTo(0,0)}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+function openAdv(mode){const p=P();if(p.adv[mode])notice(`${img(mode==='rescue'?'hog':'dummy',null,'big')}<h2>${mode==='rescue'?'Rescue Crystal':'Battle Quest'}</h2><p>You have an adventure in progress. Keep going where you left off, or start over?</p>`,[['Continue',()=>startWorld(mode)],['New adventure',()=>{p.adv[mode]=null;save();startWorld(mode)},'ghost']]);else startWorld(mode)}
+function saveFile(){let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed)return notice(`<h2>Save files work in the Mac copy</h2><p>This online version can't save files. Open the copy of Max and Ellie-Craft saved on your Mac to save a game file.</p>`,[['OK',()=>{}]]);const p=P(),d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const blob=new Blob([JSON.stringify({app:'MaxEllieCraft',ver:2,saved:d.toString(),profile:p},null,1)],{type:'application/json'});
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${p.name} Max and Ellie-Craft save ${stamp}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){}
+ notice(`${heroImg(p,'big')}<h2>Game saved!</h2><p>${esc(p.name)}'s save file went to the <b>Downloads</b> folder. Level ${p.level}, ${p.gems} gems, ${p.team.length} pet${p.team.length===1?'':'s'}.</p><p class="dim2">To load it later, pick "Load a save file" on the start screen.</p>`,[['OK',()=>{}]])}
+function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),src=o.profile||o;if(!src||!src.name||src.level==null)throw 0;const np=fixProfile(src);
+ let id=Object.keys(DB.profiles).find(k=>DB.profiles[k].name.toLowerCase()===np.name.toLowerCase());
+ const go=()=>{if(!id){id=np.name.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.order.push(id)}DB.profiles[id]=np;save();notice(`${heroImg(np,'big')}<h2>Welcome back, ${esc(np.name)}!</h2><p>Level ${np.level} with ${np.gems} gems is loaded.</p>`,[['Play',()=>{cur=id;show(np.hero?'camp':'hero')}]])};
+ if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
+const SCREENS={
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3</p>
+  <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
+  <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><button class="btn ghost" data-set="${esc(id)}">Math settings</button></div>`}).join('')}</div>
+  <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div></section>`;
+  scr.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{cur=b.dataset.id;const p=P(),go=()=>show(p.hero?'camp':'hero');if(!['ellie','max'].includes(cur)||(p.gift1&&p.gift2))return go();
+  let msg='';const from=p.level;
+  if(!p.gift1){p.gift1=true;p.level=Math.max(p.level,7);for(let l=from+1;l<=p.level;l++)LQ.push({k:'h',lv:l});p.gems+=72;p.eggs+=6;msg+='<b>Level 7</b>, <b>72 gems</b> and <b>6 creature eggs</b>! '}
+  p.gift2=true;p.hero=cur==='max'?'dragon':'kitty';p.items={sword:4,armor:4,pick:4};msg+=`You start as the <b>${HEROES[p.hero].n}</b> with a <b>Crystal Sword</b>, <b>Crystal Armor</b> and <b>Crystal Pickaxe</b>!`;save();
+  notice(`<div>${img(p.hero,null,'big')}</div><div>${itemImg('sword',4)}${itemImg('armor',4)}${itemImg('pick',4)}</div><h2>A fresh-start gift for ${esc(p.name)}!</h2><p>${msg}</p>${LQ.length?`<p class="dim2">Now pick your ${LQ.length} level-up rewards. Hatch your eggs at the Egg Nest!</p>`:''}`,[['Yay!',()=>afterLv(go)]])});
+  scr.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{cur=b.dataset.set;show('settings','title')});
+  $('#lf').onchange=e=>loadFile(e.target.files[0]);$('#addp').onsubmit=e=>{e.preventDefault();const n=$('#np').value.trim();if(!n)return;let id=n.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.profiles[id]=newProfile(n,$('#npg').value);DB.order.push(id);save();show('title')}},
+ hero(){const p=P();scr.innerHTML=`<h2>${esc(p.name)}, choose your hero!</h2><p class="dim2">You can change heroes any time at camp.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hc${p.hero===k?' on':''}" data-h="${k}">${img(k)}<b>${h.n}</b><span>${h.sub}</span><span>Special: ${h.special}</span></button>`).join('')}</div>`;
+  scr.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{p.hero=b.dataset.h;save();show('camp')})},
+ camp(){const p=P();const tm=p.team.filter(t=>t.on);scr.innerHTML=`<div class="panel campbar">${heroImg(p,'')}<div style="flex:1;min-width:200px"><h2 style="margin:0 0 6px">${esc(p.name)} the ${HEROES[p.hero].n}</h2><div class="dim2">Level ${p.level} · Power ${p.power} · Health ${maxHp(p)} · Moves: ${p.moves.map(moveName).map(esc).join(', ')}</div><div class="bar" style="margin-top:8px" title="Experience"><i style="width:${Math.round(p.xp/need(p.level)*100)}%"></i></div><div class="dim2" style="font-size:14px">${need(p.level)-p.xp} XP to the next level. Every right answer gives XP!</div></div>${tm.length?`<div class="row" title="Battle team">${tm.map(t=>{const d=petDef(t.id);return `<div style="text-align:center">${img(d.spr,d.pal)}<div class="dim2" style="font-size:13px">Lv ${t.lv}</div></div>`}).join('')}</div>`:''}</div>
+  <div class="tiles">
+   <button class="tile" id="t1">${img('hog')}<b>Rescue Crystal</b><span>${p.adv.rescue?'<em>Adventure in progress!</em> ':''}Crystal the hedgehog is lost in the caves! Mine boulders, tiptoe past bats and fix bridges.${p.rescues?` Rescued ${p.rescues}×`:''}</span></button>
+   <button class="tile" id="t2">${img('dummy')}<b>Battle Quest</b><span>${p.adv.battle?'<em>Adventure in progress!</em> ':''}Battle teams of silly monsters with your pets. Stage ${p.stage}.</span></button>
+   <button class="tile" id="t3">${img('sword',{W:TIERC[2]})}<b>Workshop</b><span>Craft and enchant swords, armor and pickaxes.</span></button>
+   <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}.</span></button>
+  </div><div class="row"><button class="btn go" id="sv">Save game to file</button><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Math settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
+  $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');
+  $('#sv').onclick=saveFile;$('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
+ settings(back){const p=P(),s=p.settings;const st=Object.keys(CATS).filter(k=>p.stats[k]);
+  scr.innerHTML=`<div class="panel"><h2>Math settings for ${esc(p.name)}</h2><p class="dim2">Pick what to practice. Changes save right away.</p>
+  <h3>Quick start</h3><div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button class="btn" data-pre="${k}">${v.n}</button>`).join('')}</div>
+  <h3>Problem types</h3><div class="cats">${Object.entries(CATS).map(([k,c])=>`<label class="tog"><input type="checkbox" id="c_${k}" ${s.cats[k]?'checked':''}><span>${c.n}<small>${c.d}</small></span></label>`).join('')}</div>
+  <h3>How big?</h3><div class="srow"><label>Numbers up to <select id="smax">${[10,20,100,1000].map(n=>`<option ${s.max===n?'selected':''}>${n}</option>`).join('')}</select></label><label>Times tables up to <select id="stimes">${[5,10,12].map(n=>`<option ${s.times===n?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <h3>Answers</h3><div class="srow"><label><input type="radio" name="sty" id="sch" ${s.style==='choice'?'checked':''}> Tap a choice</label><label><input type="radio" name="sty" id="sty" ${s.style==='type'?'checked':''}> Type the answer</label><label><input type="checkbox" id="spics" ${s.pics?'checked':''}> Picture helpers (gems, dots, blocks)</label></div>
+  <h3>How ${esc(p.name)} is doing</h3>${st.length?st.map(k=>{const [r,t]=p.stats[k];return `<div class="stat"><span>${CATS[k].n}</span><div class="bar"><i style="width:${Math.round(r/t*100)}%"></i></div><span>${r} of ${t} first try</span></div>`}).join(''):'<p class="dim2">No problems solved yet. Go play!</p>'}
+  <h3>Backup code</h3><p class="dim2">Copy this code to keep ${esc(p.name)}'s progress safe, or paste a code to restore it on any computer.</p>
+  <div class="row"><button class="btn" id="bcopy">Copy backup code</button><button class="btn ghost" id="bshow">Restore from a code</button></div><div id="bbox"></div>
+  <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
+  const sync=()=>{Object.keys(CATS).forEach(k=>s.cats[k]=$('#c_'+k).checked);if(!Object.values(s.cats).some(Boolean)){s.cats.add=true;$('#c_add').checked=true}s.max=+$('#smax').value;s.times=+$('#stimes').value;s.style=$('#sty').checked?'type':'choice';s.pics=$('#spics').checked;save()};
+  scr.querySelectorAll('.cats input,.srow input,.srow select').forEach(e=>e.onchange=sync);
+  scr.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{applyPreset(s,b.dataset.pre);save();show('settings',back)});
+  $('#bcopy').onclick=async()=>{const code='MEC2:'+enc(p);$('#bbox').innerHTML='<textarea id="bcode" readonly aria-label="Backup code"></textarea><p class="dim2" id="bmsg">Select all and copy this code.</p>';$('#bcode').value=code;$('#bcode').select();try{await navigator.clipboard.writeText(code);$('#bmsg').textContent='Copied! Paste it somewhere safe, like a note.'}catch(e){}};
+  $('#bshow').onclick=()=>{$('#bbox').innerHTML='<textarea id="bin" aria-label="Paste backup code" placeholder="Paste a backup code here"></textarea><div class="row" style="margin-top:8px"><button class="btn go" id="brest">Restore ${esc(p.name)}</button></div><p class="dim2" id="bmsg"></p>';
+   $('#brest').onclick=()=>{try{const v=$('#bin').value.replace(/^MEC2:/,'');const np=fixProfile(dec(v));np.name=p.name;DB.profiles[cur]=np;save();notice(`${heroImg(np,'big')}<h2>Restored!</h2><p>${esc(np.name)} is back at level ${np.level} with ${np.gems} gems.</p>`,[['Great',()=>show('settings',back)]])}catch(e){$('#bmsg').textContent="That code didn't work. Check that you pasted all of it."}}};
+  $('#done').onclick=()=>show(back==='camp'&&p.hero?'camp':'title')},
+ shop(){const p=P();scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Workshop</h2><button class="btn" id="bk">Back to camp</button></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
+  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>x.n+' '+ROMAN[enchLv(p,k,x.id)]).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<4?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
+  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=3?`<span class="dim2">${x.n} III is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ECOST[nx-1]?'disabled':''}>${lv?'Upgrade':'Add'} ${x.n} ${ROMAN[nx]} · ${ECOST[nx-1]} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
+  $('#bk').onclick=()=>show('camp');
+  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];ask(`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return;p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])})});
+  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${x.n} ${ROMAN[nx]}.`,{cancel:1,spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ECOST[nx-1];p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${x.n} ${ROMAN[nx]}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
+ nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Egg Nest</h2><button class="btn" id="bk">Back to camp</button></div>
+  <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
+  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${p.team.length?p.team.map((t,i)=>{const d=petDef(t.id);return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
+  $('#bk').onclick=()=>show('camp');
+  scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const f=p.team.find(x=>x.on);f.on=false}t.on=!t.on;save();show('nest')});
+  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()}},
+};
+function hatch(){const p=P();p.eggs--;const left=PETS.filter(d=>!p.team.some(t=>t.id===d.id));let d,msg;
+ if(left.length){d=pick(left);p.team.push(fixPet({id:d.id,on:p.team.filter(t=>t.on).length<2}));msg=`Meet <b>${d.n}</b>! Their first move is ${d.mv[0][0]}.`}
+ else{const t=pick(p.team);t.power++;d=petDef(t.id);msg=`It was a power snack! <b>${d.n}</b> got stronger (Power ${t.power}).`}
+ save();notice(`${img(d.spr,d.pal,'big')}<h2>It hatched!</h2><p>${msg}</p>`,[['Yay!',()=>show('nest')]])}
+
+/* ---------- cave world ---------- */
+const T=16,VW=15,VH=10;
+const MAPS={rescue:[
+"################################",
+"#.P..g..#...C....#....~~....g..#",
+"#.......B........b....==.......#",
+"#.......#.....g..#....~~.......#",
+"#.......#........#....~~.......#",
+"####t#######t###############B###",
+"#.......#........#.............#",
+"#..e....B...g....b.....C.......#",
+"#.......#........#.............#",
+"#.......#........#..g..........#",
+"####B###############t###########",
+"#........~~....#...............#",
+"#..g.....~~....#.....C.........#",
+"#........==....b...........H...#",
+"#........~~....#....e..........#",
+"#........~~....#...............#",
+"################################"],
+battle:[
+"######################",
+"#P.......#...........#",
+"#........#....2......#",
+"#...1....#...........#",
+"#........t......g....#",
+"##.####..##.####..####",
+"#.....g.......#......#",
+"#..3..........#..4...#",
+"#.............#......#",
+"######.....########..#",
+"#g.........5.........#",
+"######################"]};
+let Wd=null,held=null,raf=0;
+function mkTex(base,sp,seed,extra){const c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,T,T);let s=seed*7919+13;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<20;i++){x.fillStyle=sp[Math.floor(r()*sp.length)];x.fillRect(Math.floor(r()*T),Math.floor(r()*T),r()<.5?1:2,1)}extra&&extra(x,r);return c}
+let TX=null;
+function buildTex(){TX={floor:[0,1,2,3].map(i=>mkTex('#3b3040',['#463a4c','#30273a','#4d4152'],i+1)),
+ wall:[0,1,2,3].map(i=>mkTex('#5e5568',['#6b6275','#544b5e'],i+11,(x,r)=>{x.fillStyle='#463f50';x.fillRect(0,7,T,1);x.fillRect(0,15,T,1);x.fillRect(i%2?4:10,0,1,7);x.fillRect(i%2?11:3,8,1,7);x.fillStyle='#7c7387';x.fillRect(0,0,T,1);if(i===2){x.fillStyle='#4fe3e0';x.fillRect(5,10,2,2);x.fillRect(9,3,1,1)}if(i===3){x.fillStyle='#ffcf3f';x.fillRect(12,4,2,2);x.fillRect(6,11,1,1)}})),
+ water:[0,1].map(i=>mkTex('#1f5fbf',['#2a6fd1'],i+30,x=>{x.fillStyle='#5fa0f0';for(let y=2;y<T;y+=5){x.fillRect((y*3+i*5)%12,y,4,1)}}))}}
+function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face};save()}
+function startWorld(mode){const p=P(),sv=p.adv[mode],base=MAPS[mode];
+ const okSave=sv&&Array.isArray(sv.g)&&sv.g.length===base.length&&sv.g.every((r,i)=>typeof r==='string'&&r.length===base[i].length);
+ Wd={mode,g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
+ Wd.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){Wd.px=Wd.dx=x;Wd.py=Wd.dy=y;r[x]='.'}}));
+ if(okSave){Wd.px=Wd.dx=sv.px;Wd.py=Wd.dy=sv.py}
+ renderWorld();saveAdv();
+ if(okSave)return toast('Welcome back! Your adventure is right where you left it.');
+ if(mode==='rescue')notice(`${img('hog',null,'big')}<h2>Oh no!</h2><p>Crystal the hedgehog wandered deep into the caves. Use the arrow keys (or the buttons) to explore and find her!</p><p class="dim2">Solve math to mine boulders, tiptoe past sleepy bats and fix broken bridges. Your adventure saves as you go.</p>`,[["Let's go!",()=>{}]]);
+ else notice(`${img('dummy',null,'big')}<h2>Battle Quest · Stage ${p.stage}</h2><p>Teams of silly monsters have moved into the caves! Walk into a monster to battle its gang with your hero and pets.</p><p class="dim2">Watch out for Blahblahblahblah the Dummy (by Max) and Silly the Jilly the Jelly the Ellie (by Ellie)!</p>`,[["Let's battle!",()=>{}]])}
+function renderWorld(){scrName='world';hud();if(!TX)buildTex();
+ scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><span class="goal" id="goal"></span></div><div class="cvwrap"><canvas id="cv" width="${VW*T}" height="${VH*T}"></canvas><div id="toast"></div></div>
+ <div class="pad"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="d" data-d="0,1" aria-label="Down">▼</button><button class="r" data-d="1,0" aria-label="Right">▶</button></div><div class="keys">Arrow keys or W A S D to move. Your spot saves when you go back to camp.</div>`;
+ $('#bk').onclick=()=>{saveAdv();Wd=null;show('camp')};
+ $('#goal').textContent=Wd.mode==='rescue'?'Find Crystal the hedgehog!':`Monster gangs left: ${countMon()}`;
+ scr.querySelectorAll('[data-d]').forEach(b=>{const d=b.dataset.d.split(',').map(Number);b.onpointerdown=e=>{e.preventDefault();held=d};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{held=null}))});
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+const countMon=()=>Wd.g.flat().filter(c=>/[1-5]/.test(c)).length;
+let toastT=0;function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2000)}
+function frame(ts){if(!Wd||scrName!=='world')return;const sp=.22;
+ Wd.dx+=Math.sign(Wd.px-Wd.dx)*Math.min(sp,Math.abs(Wd.px-Wd.dx));Wd.dy+=Math.sign(Wd.py-Wd.dy)*Math.min(sp,Math.abs(Wd.py-Wd.dy));
+ if(Wd.dx===Wd.px&&Wd.dy===Wd.py&&held&&!Wd.busy&&!modalOpen)tryMove(held[0],held[1]);
+ draw(ts);raf=requestAnimationFrame(frame)}
+function floodSet(x,y,from,to){const g=Wd.g;if(g[y]?.[x]!==from)return;g[y][x]=to;floodSet(x+1,y,from,to);floodSet(x-1,y,from,to);floodSet(x,y+1,from,to);floodSet(x,y-1,from,to)}
+function step(x,y){Wd.px=x;Wd.py=y;saveAdv()}
+function tryMove(dx,dy){if(dx)Wd.face=dx;const x=Wd.px+dx,y=Wd.py+dy,g=Wd.g,c=g[y]?.[x],p=P();if(c==null)return;
+ const solve=(title,o,win)=>{Wd.busy=true;held=null;ask(title,Object.assign({cancel:1},o),ok=>{Wd.busy=false;if(ok===null)return;win();hud();saveAdv()})};
+ if('#t'.includes(c))return;
+ if(c==='~'){held=null;return toast('Too deep to swim! Find a bridge.')}
+ if(c==='o')return;
+ if(c==='=')return solve('The bridge is broken! Solve to fix it.',{},()=>{floodSet(x,y,'=','_');toast('Bridge fixed!')});
+ if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{spr:'boulder'},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
+ if(c==='b')return solve('A sleepy bat! Solve quietly to tiptoe past.',{spr:'bat'},()=>{g[y][x]='.';toast('The bat flutters away. Shhh!')});
+ if(c==='C')return solve('A locked chest! Solve to open it.',{spr:'chest'},()=>{g[y][x]='o';const n=R(3,5)+2*enchLv(p,'pick','treasure');p.gems+=n;const egg=Math.random()<.4+eggBonus(p);if(egg)p.eggs++;toast(`+${n} gems${egg?' and a creature egg!':''}`)});
+ if(c==='g'){g[y][x]='.';p.gems++;save();hud();toast('+1 gem');return step(x,y)}
+ if(c==='e'){g[y][x]='.';p.eggs++;save();hud();toast('A creature egg! Hatch it at the Egg Nest.');return step(x,y)}
+ if(c==='H'){Wd.busy=true;held=null;p.gems+=10;p.eggs++;p.rescues++;p.adv.rescue=null;save();hud();return notice(`<div>${heroImg(p,'big')} ${img('hog',null,'big')}</div><h2>You found Crystal!</h2><p>Crystal the hedgehog is safe and snuggly. She gives you <b>10 gems</b> and a <b>creature egg</b> as a thank you!</p>`,[['Back to camp',()=>{Wd=null;show('camp')}],['Play again',()=>startWorld('rescue'),'cy']])}
+ if(/[1-5]/.test(c)){held=null;if(c==='5'&&countMon()>1)return toast('King Blahzilla: "Beat my friends first! Blah!"');return startBattle(+c,x,y)}
+ step(x,y)}
+function draw(ts){const cv=$('#cv');if(!cv)return;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const W=VW*T,H=VH*T;
+ const cx=Math.max(0,Math.min(Wd.w-VW,Wd.dx+.5-VW/2)),cy=Math.max(0,Math.min(Wd.h-VH,Wd.dy+.5-VH/2));
+ c.fillStyle='#0b0710';c.fillRect(0,0,W,H);const t=ts/1000;const wf=Math.floor(t*2)%2;const torches=[];
+ const put=(s,X,Y,bob=0,flip=false)=>{const w=s.width,h=s.height,ox=Math.round(X+(T-w)/2),oy=Math.round(Y+T-h-1+bob);if(flip){c.save();c.translate(ox+w,oy);c.scale(-1,1);c.drawImage(s,0,0);c.restore()}else c.drawImage(s,ox,oy)};
+ for(let ty=Math.floor(cy);ty<Math.min(Wd.h,cy+VH+1);ty++)for(let tx=Math.floor(cx);tx<Math.min(Wd.w,cx+VW+1);tx++){const ch=Wd.g[ty][tx],X=Math.round((tx-cx)*T),Y=Math.round((ty-cy)*T),v=(tx*7+ty*13)%4;
+  if(ch==='#'||ch==='t'){c.drawImage(TX.wall[v],X,Y);if(ch==='t'){torches.push([X+8,Y+6]);c.fillStyle='#6b4423';c.fillRect(X+7,Y+7,2,6);c.fillStyle=Math.sin(t*12+tx)>0?'#ffcf3f':'#ff8a2a';c.fillRect(X+6,Y+3,4,4);c.fillStyle='#fff3b0';c.fillRect(X+7,Y+4,2,2)}continue}
+  if(ch==='~'||ch==='='||ch==='_'){c.drawImage(TX.water[wf],X,Y);if(ch!=='~'){c.fillStyle='#a8743f';for(let i=0;i<4;i++){if(ch==='='&&(i===1||i===2))continue;c.fillRect(X+i*4,Y+3,3,10)}c.fillStyle='#d8a066';if(ch==='_'){c.fillRect(X,Y+2,T,1);c.fillRect(X,Y+13,T,1)}}continue}
+  c.drawImage(TX.floor[v],X,Y);
+  if(ch==='B')put(spr('boulder'),X,Y);
+  else if(ch==='b'){put(spr('bat'),X,Y,-4+Math.sin(t*3+tx)*1.5);if(Math.floor(t*1.5+tx)%2){c.fillStyle='#d8c8ff';c.fillRect(X+12,Y+1,3,1);c.fillRect(X+13,Y+2,1,1);c.fillRect(X+12,Y+3,3,1)}}
+  else if(ch==='C')put(spr('chest'),X,Y);
+  else if(ch==='o'){c.globalAlpha=.45;put(spr('chest'),X,Y);c.globalAlpha=1}
+  else if(ch==='g')put(spr('gem'),X,Y,-3+Math.sin(t*4+tx)*1.2);
+  else if(ch==='e')put(spr('egg'),X,Y,-2);
+  else if(ch==='H')put(spr('hog'),X,Y,Math.abs(Math.sin(t*3))*-2);
+  else if(/[1-5]/.test(ch)){const m=MON[+ch-1];put(spr(m.spr,m.pal),X,Y,Math.sin(t*4+tx)*1)}}
+ const hp=P();put(spr(hp.hero),(Wd.dx-cx)*T,(Wd.dy-cy)*T,(Wd.dx!==Wd.px||Wd.dy!==Wd.py)?-Math.abs(Math.sin(t*14)):0,Wd.face<0);
+ const gx=(Wd.dx-cx+.5)*T,gy=(Wd.dy-cy+.5)*T,gr=c.createRadialGradient(gx,gy,T*1.6,gx,gy,T*7);gr.addColorStop(0,'rgba(10,6,16,0)');gr.addColorStop(1,'rgba(10,6,16,.72)');c.fillStyle=gr;c.fillRect(0,0,W,H);
+ torches.forEach(([x,y])=>{const g2=c.createRadialGradient(x,y,1,x,y,T*2.2);g2.addColorStop(0,'rgba(255,190,90,.35)');g2.addColorStop(1,'rgba(255,190,90,0)');c.fillStyle=g2;c.fillRect(x-T*2.2,y-T*2.2,T*4.4,T*4.4)})}
+const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+addEventListener('keydown',e=>{if(scrName!=='world'||modalOpen)return;const k=KEYS[e.key];if(k){e.preventDefault();held=k}});
+addEventListener('keyup',e=>{const k=KEYS[e.key];if(k&&held&&held[0]===k[0]&&held[1]===k[1])held=null});
+
+/* ---------- battle: trio vs gang ---------- */
+let B=null;
+const STAL=(()=>{let s='0 0,100% 0,100% 30%';for(let i=19;i>=1;i--){const x=i*5;s+=`,${x+2.5}% ${i%3?30:70}%,${x}% ${i%2?20:45}%`}return `polygon(${s},0 40%)`})();
+function startBattle(n,x,y){const p=P(),lead=MON[n-1],L=p.level,sk=1+.15*(p.stage-1);Wd.busy=true;saveAdv();
+ const team=p.team.map((t,i)=>[t,i]).filter(([t])=>t.on).slice(0,2);
+ const allies=[{kind:'h',name:p.name,spr:p.hero,hp:maxHp(p),max:maxHp(p)}].concat(team.map(([t,i])=>{const d=petDef(t.id);return{kind:'p',i,name:d.n,spr:d.spr,pal:d.pal,hp:petHp(t),max:petHp(t)}}));
+ const mk=(m,role)=>{const hp=Math.round((14+L*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+L*.9)*sk+(m.boss?2:0)),boss:m.boss}};
+ const foes=[mk(lead,lead.boss?1.8:1)];for(let i=1;i<allies.length;i++)foes.push(mk(MON[R(0,3)],.8));
+ B={x,y,allies,foes,turn:0,round:1,lead};scrName='battle';renderBattle();
+ log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
+const alive=a=>a.filter(f=>f.hp>0);
+function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span><div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
+ const crys=[[14,22],[33,14],[61,20],[80,12],[48,30]].map(([l,t],i)=>`<i class="cr" style="left:${l}%;top:${t+30}px;animation-delay:${i*.5}s"></i>`).join('');
+ scr.innerHTML=`<div class="arena" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
+ <div class="team2">${B.allies.map((f,i)=>card(f,i,'a')).join('')}</div><div class="team2 foes">${B.foes.map((f,i)=>card(f,i,'f')).join('')}</div><div class="fxl" id="fxl"></div></div>
+ <div class="turn" id="turn"></div><div class="log" id="log" aria-live="polite"></div><div class="moves" id="moves"></div>`}
+function log(t){const l=$('#log');if(l)l.textContent=t}
+function upd(){B.allies.forEach((f,i)=>{const e=$('#a'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('ko',f.hp<=0)});
+ B.foes.forEach((f,i)=>{const e=$('#f'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('dead',f.hp<=0)})}
+function center(el){const a=$('#arena').getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-a.left+r.width*(el.closest('.foes')?.75:.25),r.top-a.top+r.height/2]}
+const FXC={fire:['#ff5a2a','#ffb02a','#ffe27a'],sparkle:['#fff','#ffe27a','#ff9fd0'],rainbow:['#ff5a4f','#ffb02a','#ffe27a','#7be07b','#4fe3e0','#7a8cff','#d07bff'],diamond:['#4fe3e0','#d8ffff','#fff'],heal:['#7be07b','#d8ffd8','#fff'],slime:['#ff6fae','#ffc2dc'],rock:['#8a8f99','#c2c6cc'],confetti:['#ff5a4f','#ffcf3f','#4fe3e0','#7be07b','#ff6fae','#fff']};
+function fx(el,type,num,cls=''){const L=$('#fxl');if(!L||!el)return;const [x,y]=center(el);
+ if(type==='ring'){const r=document.createElement('i');r.className='ring';r.style.left=x+'px';r.style.top=y+'px';L.appendChild(r);setTimeout(()=>r.remove(),600)}
+ else if(type==='slash'){for(let k=0;k<2;k++){const s=document.createElement('i');s.className='slash';s.style.left=x+'px';s.style.top=(y+k*14-7)+'px';s.style.animationDelay=k*.08+'s';L.appendChild(s);setTimeout(()=>s.remove(),600)}}
+ if(type!=='slash'||cls){const cols=FXC[type]||FXC.sparkle,N=type==='ring'?10:18;for(let k=0;k<N;k++){const pt=document.createElement('i');pt.className='pt';const a=Math.random()*Math.PI*2,d=30+Math.random()*60;pt.style.cssText=`left:${x}px;top:${y}px;background:${cols[k%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-20}px;${type==='sparkle'||type==='diamond'?'transform:rotate(45deg);':''}`;L.appendChild(pt);setTimeout(()=>pt.remove(),800)}}
+ if(num){const s=document.createElement('span');s.className='float '+cls;s.textContent=num;el.appendChild(s);setTimeout(()=>s.remove(),1100)}}
+function anim(el,cls){if(!el)return;const im=el.querySelector('img');im.classList.remove('hit','lunge');void im.offsetWidth;im.classList.add(cls)}
+function shake(){const a=$('#arena');if(!a)return;a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));const a=B.allies[B.turn],el=$('#a'+B.turn);el&&el.classList.add('act');
+ const tg=alive(B.foes)[0];if(tg)$('#f'+B.foes.indexOf(tg))?.classList.add('tgt');
+ const p=P();let html='';
+ if(a.hp<=0){$('#turn').innerHTML=`<b>${esc(a.name)}</b> is knocked out! Solve a problem to help them up.`;html=`<button class="mv rv" id="rev">Revive ${esc(a.name)}!<small>Solve to bring them back with health</small></button>`}
+ else{$('#turn').innerHTML=`It's <b>${esc(a.name)}</b>'s turn! Pick a move.`;
+  if(a.kind==='h')html=p.moves.map(id=>{const mv=MOVES[id];return `<button class="mv" data-m="${id}">${esc(moveName(id))}<small>${mv.heal?`Heals the whole team ${mv.heal}`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
+  else{const t=p.team[a.i],d=petDef(t.id);html=d.mv.slice(0,t.moves).map((m,k)=>`<button class="mv" data-pm="${k}">${esc(m[0])}<small>Power ${petDmg(t,m[1])}</small></button>`).join('')}}
+ $('#moves').innerHTML=html+`<button class="mv" id="run">Run away<small>Back to the cave</small></button>`;
+ $('#moves').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>heroMove(b.dataset.m));
+ $('#moves').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>petMove(+b.dataset.pm));
+ const rv=$('#rev');if(rv)rv.onclick=revive;
+ $('#run').onclick=()=>{B=null;Wd.busy=false;renderWorld()}}
+const lockMoves=()=>$('#moves').querySelectorAll('button').forEach(b=>b.disabled=true);
+async function revive(){lockMoves();const a=B.allies[B.turn];const first=await askP(`Help ${a.name} get back up!`,{spr:a.spr,pal:a.pal});a.hp=Math.round(a.max*(first?.6:.35));upd();fx($('#a'+B.turn),'heal','+'+a.hp,'heal');log(`${a.name} is back up! Great math!`);await sleep(900);next()}
+async function hit(attEl,dmg,fxType,big,sup){anim(attEl,'lunge');await sleep(200);const tg=alive(B.foes)[0],ti=B.foes.indexOf(tg),el=$('#f'+ti);tg.hp-=dmg;anim(el,'hit');fx(el,fxType,(sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'');if(big||sup)shake();upd();return tg}
+async function heroMove(id){lockMoves();const p=P(),mv=MOVES[id],nm=moveName(id),fxT=id==='special'?HEROES[p.hero].fx:mv.fx;
+ const first=await askP(`${nm}! Solve it to power up your move.`,{});
+ if(mv.heal){const h=first?mv.heal:Math.ceil(mv.heal/2);alive(B.allies).forEach(f=>{f.hp=Math.min(f.max,f.hp+h);fx($('#a'+B.allies.indexOf(f)),'heal','+'+h,'heal')});upd();log(`Your team cheers! Everyone heals ${h}.`);await sleep(1000);return next()}
+ let d=dmgOf(p,mv.pw);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+.1*enchLv(p,'sword','lucky');if(sup)d=Math.round(d*1.5);
+ const fire=enchLv(p,'sword','fire');const tg=await hit($('#a0'),d,fire&&fxT==='slash'?'fire':fxT,mv.shake,sup);
+ let msg=`${nm} hits ${tg.name} for ${d}!${sup?' SUPER HIT!':''}${first?'':' (Half power, but you figured it out!)'}`;
+ const w=enchLv(p,'sword','wide');if(w){alive(B.foes).filter(f=>f!==tg).forEach(f=>{f.hp-=2*w;fx($('#f'+B.foes.indexOf(f)),'ring','-'+2*w)});upd();msg+=` Wide Swing hits the others for ${2*w}!`}
+ log(msg);await sleep(1000);next()}
+async function petMove(k){lockMoves();const a=B.allies[B.turn],t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
+ const first=await askP(`${d.n} uses ${m[0]}! Solve it to power it up.`,{spr:d.spr,pal:d.pal,pet:a.i});
+ let dm=petDmg(t,m[1]);if(!first)dm=Math.ceil(dm/2);const sup=first&&Math.random()<.12;if(sup)dm=Math.round(dm*1.5);
+ const tg=await hit($('#a'+B.turn),dm,d.fx,k===2,sup);log(`${d.n}'s ${m[0]} hits ${tg.name} for ${dm}!${sup?' SUPER HIT!':''}`);await sleep(1000);next()}
+async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn++;if(B.turn<B.allies.length)return showTurn();await foesTurn();if(!B)return;B.turn=0;B.round++;
+ const p=P(),hl=enchLv(p,'armor','heal'),h=B.allies[0];if(hl&&h.hp>0&&h.hp<h.max){h.hp=Math.min(h.max,h.hp+2*hl);upd();fx($('#a0'),'heal','+'+2*hl,'heal')}
+ showTurn()}
+async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> are attacking!';lockMoves();scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));
+ for(const f of alive(B.foes)){const targets=alive(B.allies);if(!targets.length)break;const tg=pick(targets),ti=B.allies.indexOf(tg),fe=$('#f'+B.foes.indexOf(f)),te=$('#a'+ti);
+  let d=tg.kind==='h'?Math.max(1,f.atk-p.items.armor-enchLv(p,'armor','shield')):Math.max(1,Math.round(f.atk*.8));tg.hp=Math.max(0,tg.hp-d);
+  anim(fe,'lunge');await sleep(200);anim(te,'hit');fx(te,f.spr==='jelly'&&!f.pal?'slime':f.spr==='jelly'?'rock':'sparkle','-'+d);upd();
+  let msg=`${f.name}: "${f.m.say}" ${tg.name} takes ${d}.`;if(tg.hp<=0)msg+=` ${tg.name} is knocked out!`;
+  const sp=enchLv(p,'armor','spiky');if(sp&&tg.kind==='h'){f.hp-=2*sp;fx(fe,'ring','-'+2*sp);upd();msg+=` Spiky armor pokes back for ${2*sp}!`}
+  log(msg);await sleep(1100);if(!alive(B.foes).length)break}
+ if(!alive(B.foes).length){await win();return}}
+async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(3,6)+p.stage*2+B.foes.length+(lead.boss?10:0),egg=lead.boss||Math.random()<.3+eggBonus(p);
+ const L=$('#fxl');if(L){const bn=document.createElement('div');bn.className='banner';bn.textContent='VICTORY!';L.appendChild(bn);const a=$('#arena');for(let k=0;k<5;k++)setTimeout(()=>{const e=document.createElement('i');e.style.cssText=`position:absolute;left:${10+Math.random()*80}%;top:${20+Math.random()*50}%;width:1px;height:1px`;a.appendChild(e);fx(e,'confetti');setTimeout(()=>e.remove(),900)},k*180)}
+ $('#moves').innerHTML='';$('#turn').innerHTML='<b>You won!</b>';
+ p.gems+=n;if(egg)p.eggs++;Wd.g[B.y][B.x]='.';B=null;Wd.busy=false;saveAdv();hud();await sleep(1500);
+ const left=countMon();
+ notice(`${img(lead.spr,lead.pal,'big')}<h2>You beat ${esc(lead.boss?lead.n:'the monster gang')}!</h2><p>Your team wins <b>${n} gems</b>${egg?' and a <b>creature egg</b>':''}!</p>`,[[left?'Keep exploring':'Finish stage',()=>{
+  if(left){renderWorld();return}p.stage++;p.adv.battle=null;save();Wd=null;notice(`${img('dummy',{S:'#9b6bd6',T:'#ffd23f'},'big')}<h2>Cave cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>`,[['Back to camp',()=>show('camp')]])}]])}
+
+/* ---------- boot ---------- */
+window.claude?.hot?.snapshot?.(()=>({cur}));
+const boot=d=>{if(d&&d.cur&&DB.profiles[d.cur]){cur=d.cur;show(P().hero?'camp':'hero')}else show('title')};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
