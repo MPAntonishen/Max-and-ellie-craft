@@ -276,6 +276,17 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .skill .st{font-size:13px;font-weight:900;padding:3px 8px;border-radius:999px;text-align:center}
 .st.strong{background:#2f6b3a;color:#d8ffd8}.st.practicing{background:#2f5a8a;color:#d8f0ff}.st.learning{background:#6b5a2a;color:#fff0c0}.st.help{background:#8a2f4a;color:#ffd8e4}
 @media (max-width:600px){.skill{grid-template-columns:1fr 100px}.skill .why{grid-column:span 2}}
+.rword{display:flex;justify-content:center;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+.gph{font:900 54px/1 Nunito,system-ui,sans-serif;letter-spacing:1px;padding:6px 10px 10px;border-radius:10px;background:#1c1522;box-shadow:0 0 0 3px #4a3c50;cursor:pointer;min-width:44px;text-align:center;color:#fff;transition:background .15s,transform .15s}
+.gph:hover{box-shadow:0 0 0 3px var(--gold)}.gph.sil{color:#9a8fa8;font-style:italic}.gph.lit{background:#3d7bd9;transform:translateY(-4px)}
+.ch.pics{grid-template-columns:repeat(4,1fr)}.cb.pic{font-size:58px;min-height:104px;line-height:1}
+@media (max-width:600px){.ch.pics{grid-template-columns:repeat(2,1fr)}}
+.bigemo{font-size:72px;line-height:1}
+.planks{display:flex;justify-content:center;gap:6px;margin:14px 0;flex-wrap:wrap}
+.plank{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:70px;border-radius:8px;border:3px dashed #6b5a7b;font:900 44px/1 Nunito,system-ui,sans-serif;color:#fff}
+.plank.on{border:3px solid #a8743f;background:#8a5a2b}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.cb.tile2{min-width:76px;font-size:36px;text-transform:none}.cb.tile2.used{opacity:.35}
+.cb.tile2.shake{animation:wob .35s}@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -488,7 +499,7 @@ function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,
  p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(!t.unknown&&t.on&&on<2)on++;else t.on=false});
  if(!p.settings||typeof p.settings!=='object')applyPreset(p.settings={},'g1');const sd={};applyPreset(sd,'g1');for(const k of ['max','times','style','pics'])if(p.settings[k]==null)p.settings[k]=sd[k];if(!p.settings.cats||typeof p.settings.cats!=='object')p.settings.cats=sd.cats;Object.keys(CATS).forEach(k=>{if(p.settings.cats[k]==null)p.settings.cats[k]=false});
  let v=p.schema||3;while(v<SCHEMA){v++;MIGR[v]&&MIGR[v](p)}p.schema=SCHEMA;
- p.learn=Object.assign({readAloud:true,autoRead:true,adaptive:true,mix:null,reading:{on:false,placed:false,level:null}},p.learn||{});if(!p.skills||typeof p.skills!=='object')p.skills={};p.ver=3;return p}
+ p.learn=Object.assign({readAloud:true,autoRead:true,adaptive:true,mix:null,reading:{on:true,placed:false,level:null}},p.learn||{});if(!p.skills||typeof p.skills!=='object')p.skills={};p.ver=3;return p}
 const myTeam=p=>p.team.filter(t=>!t.unknown);
 const KEY='maxellie.craft.v2',OLD='maxellie.craft.v1',SNAP='maxellie.craft.snap.',UNDO='maxellie.craft.undo';
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -503,16 +514,38 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
  return null}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
+/* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
+const APPVER='3.7',PRE='maxellie.craft.pre.';
+let preRaw=null;
+if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
 DB.order=(DB.order||[]).filter(id=>DB.profiles[id]);Object.keys(DB.profiles).forEach(id=>{if(!DB.order.includes(id))DB.order.push(id)});
-Object.values(DB.profiles).forEach(fixProfile);DB.ver=2;DB.schema=SCHEMA;
+Object.values(DB.profiles).forEach(fixProfile);DB.ver=2;DB.schema=SCHEMA;DB.appVer=APPVER;
 let saveStamp=Date.now();
 let stale=false;
 const save=()=>{if(stale)return;try{saveStamp=Date.now();DB.stamp=saveStamp;const j=JSON.stringify(DB);localStorage.setItem(KEY,j);
  /* one snapshot per day, keep the newest 3 */
- const k=SNAP+today();if(!localStorage.getItem(k)){localStorage.setItem(k,j);snapKeys().slice(3).forEach(x=>localStorage.removeItem(x))}}catch(e){}};save();
+ const k=SNAP+today();if(!localStorage.getItem(k)){localStorage.setItem(k,j);snapKeys().slice(7).forEach(x=>localStorage.removeItem(x))}}catch(e){}autoFile()};
 /* two tabs: the other tab's save wins, and this tab stops saving so it can't overwrite it */
 addEventListener('storage',e=>{if(e.key!==KEY||stale)return;stale=true;try{const m=document.querySelector('#modal');m.innerHTML='<div class="mc"><h2>The game is open in another tab</h2><p>Progress was saved in another tab or window. Load the newest progress here so nothing gets lost.</p><div class="mrow"><button class="btn go" id="stl">Load newest progress</button></div></div>';m.classList.remove('hide');modalOpen=true;document.querySelector('#stl').onclick=()=>location.reload()}catch(x){location.reload()}});
+/* ---------- backup files in a folder on the Mac (Chrome's File System Access) ---------- */
+const BK={dir:null,perm:'none',last:{}};
+const idb=(fn)=>new Promise((res,rej)=>{try{const r=indexedDB.open('maxellie.craft',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{const db=r.result,tx=db.transaction('kv','readwrite'),st=tx.objectStore('kv');const q=fn(st);tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const hasFS=()=>!!window.showDirectoryPicker;
+async function bkLoad(){if(!hasFS())return;try{BK.dir=await idb(st=>st.get('dir'));if(BK.dir)BK.perm=await BK.dir.queryPermission({mode:'readwrite'})}catch(e){}}
+async function bkAsk(){/* needs a click; Chrome offers "Allow on every visit" */if(!BK.dir||BK.perm==='granted')return;try{BK.perm=await BK.dir.requestPermission({mode:'readwrite'});if(BK.perm==='granted')autoFile(true)}catch(e){}}
+async function bkPick(){if(!hasFS())return false;try{const d=await showDirectoryPicker({id:'mec-backups',mode:'readwrite',startIn:'documents'});await idb(st=>st.put(d,'dir'));BK.dir=d;BK.perm='granted';await autoFile(true);return true}catch(e){return false}}
+const fileJSON=p=>JSON.stringify({app:'MaxEllieCraft',ver:2,schema:SCHEMA,appVer:APPVER,saved:new Date().toString(),profile:p},null,1);
+let bkTimer=0;
+function autoFile(now){if(!BK.dir||BK.perm!=='granted')return;clearTimeout(bkTimer);bkTimer=setTimeout(writeBackups,now?0:4000)}
+async function writeBackups(){if(!BK.dir||BK.perm!=='granted')return;const d=today();
+ if(preRaw){try{for(const p of Object.values(preRaw.db.profiles||{})){const f=await BK.dir.getFileHandle(`${p.name} backup before update ${APPVER} (was ${preRaw.from}) ${d}.json`,{create:true}),w=await f.createWritable();await w.write(JSON.stringify({app:'MaxEllieCraft',ver:2,saved:new Date().toString(),profile:p},null,1));await w.close()}preRaw=null}catch(e){}}
+ for(const id of DB.order){const p=DB.profiles[id];if(!p)continue;const j=fileJSON(p);if(BK.last[id]===j)continue;
+  try{const f=await BK.dir.getFileHandle(`${p.name} backup ${d}.json`,{create:true}),w=await f.createWritable();await w.write(j);await w.close();BK.last[id]=j}catch(e){BK.perm='error';return}}
+ try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()))}catch(e){}}
+bkLoad().then(()=>{if(BK.perm==='granted'){autoFile(true);/* first backup file of a new version, before anything changes */}});
+addEventListener('pointerdown',()=>{if(BK.dir&&BK.perm==='prompt')bkAsk()},{capture:true});
+save();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* undo for restores and loads: keeps the replaced player for a day */
 function keepUndo(id){try{localStorage.setItem(UNDO,JSON.stringify({id,at:Date.now(),profile:DB.profiles[id]||null,inOrder:DB.order.includes(id)}))}catch(e){}}
@@ -559,9 +592,9 @@ function errOf(q,v){if(q.err&&q.err[v])return q.err[v];const a=+q.answer,b=+v;if
  if(d===1)return 'off by one';if(d===10||d===100)return 'place value slip';if(q.cat==='mult'){const n=(String(q.q).match(/\d+/g)||[]).map(Number);if(n.some(k=>k>1&&b%k===0))return 'skip counting slip'}if(q.cat==='sub'&&n2(q)&&b===n2(q)[0]+n2(q)[1])return 'added instead of subtracting';return 'other'}
 const n2=q=>{const n=(String(q.q).match(/\d+/g)||[]).map(Number);return n.length>=2?n:null};
 const ERRN={'off by one':'Off by one (often counts the start number)','place value slip':'Mixes up tens and ones','skip counting slip':'Slips when skip counting','added instead of subtracting':'Adds when it should take away','other':'Other mistakes'};
-function track(q,ok,hints,secs,v){const p=P(),id=skillOf(q),cat=q.cat;let k=p.skills[id];
+function track(q,ok,hints,secs,v,e6){const p=P(),id=skillOf(q),cat=q.cat;let k=p.skills[id];
  if(!k){const old=p.stats[cat];k=p.skills[id]={log:[],state:old&&old[1]>=10&&old[0]/old[1]>=.85?'practicing':'learning'}}
- const err=ok?'':errOf(q,v);k.log.push([ok?1:0,hints||0,Math.round(secs),dayN(),err]);if(k.log.length>20)k.log.shift();
+ const err=ok?'':(e6||errOf(q,v));k.log.push([ok?1:0,hints||0,Math.round(secs),dayN(),err]);if(k.log.length>20)k.log.shift();
  const f=factOf(q);if(f){k.miss=k.miss||{};if(!ok)k.miss[f]=(k.miss[f]||0)+2;else if(k.miss[f]){k.miss[f]--;if(k.miss[f]<=0)delete k.miss[f]}}
  const L=k.log,last=n=>L.slice(-n),firsts=n=>last(n).filter(x=>x[0]).length,days=n=>new Set(last(n).map(x=>x[3])).size,t=dayN();
  if(k.state==='learning'){if(L.length>=10&&firsts(10)>=8&&days(10)>=2)k.state='practicing'}
@@ -584,7 +617,7 @@ function skillView(k){const L=k.log,n=Math.min(10,L.length),r=L.slice(-n).filter
  return {label:help?'Needs help':{learning:'Learning',practicing:'Practicing',strong:'Strong'}[k.state],cls:help?'help':k.state,r,n,due:k.state==='strong'&&k.due<=dayN()}}
 
 const norm=v=>String(v).trim().toLowerCase().replace(/\s+/g,'');
-function ask(title,opt,done){const p=P();let q=null,choice,wrong=0,wq=0,counted=false,over=false,shown=0,retry=false;
+function ask(title,opt,done){if(readingTurn(opt))return askReading(title,opt,done);const p=P();let q=null,choice,wrong=0,wq=0,counted=false,over=false,shown=0,retry=false;
  let t0=0;const render=()=>{q=retry?gen(p.settings,p.name,q.cat):gen(p.settings,p.name);choice=p.settings.style==='choice'||q.force;wq=0;shown=0;t0=performance.now();const wordy=q.choices.some(c=>/[a-z]{2}/i.test(c));
  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try one like it.</p>':''}<div class="qrow"><div class="q${q.long?' long':''}">${esc(q.q)}</div>${spk(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
  ${choice?`<div class="ch">${q.choices.map(c=>`<button class="cb" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${wordy?`<div class="qrow" style="margin-top:8px">${spk('The choices are: '+q.choices.join(', '),'sm')}<span class="dim2">Hear the choices</span></div>`:''}`:`<form class="af" id="af"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn go">Check</button></form>`}
@@ -611,13 +644,118 @@ function ask(title,opt,done){const p=P();let q=null,choice,wrong=0,wq=0,counted=
 const askP=(title,opt)=>new Promise(r=>ask(title,opt,r));
 function notice(html,btns){modal(html+`<div class="mrow">${btns.map((b,i)=>`<button class="btn ${b[2]||'go'}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`);mod.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeModal();btns[b.dataset.i][1]()})}
 
+/* ---------- reading challenges (decoding practice) ----------
+   Rules: the word is read, not guessed (pictures in a set differ by one sound); audio helps only after a try;
+   reading and spelling both count; only patterns already reached; short and mixed into play. */
+const RSK={
+ 'r.cvc.a':{n:'Short a words',ex:'cat',w:'cat🐱 hat🎩 map🗺️ bag👜 cap🧢 rat🐀 pan🍳 van🚐 bat🦇 can🥫 ram🐏'},
+ 'r.cvc.i':{n:'Short i words',ex:'pig',w:'pig🐷 pin📌 lip👄 six6️⃣ zip🤐 bin🗑️ dig⛏️'},
+ 'r.cvc.o':{n:'Short o words',ex:'dog',w:'dog🐶 pot🍲 mop🧹 log🪵 fox🦊 box📦 cop👮 dot⚫'},
+ 'r.cvc.u':{n:'Short u words',ex:'bug',w:'bug🐛 cup☕ sun☀️ bus🚌 hug🤗 nut🥜 tub🛁 hut🛖 run🏃'},
+ 'r.cvc.e':{n:'Short e words',ex:'bed',w:'bed🛏️ hen🐔 pen🖊️ net🥅 leg🦵 jet✈️ red🔴 ten🔟 web🕸️ egg🥚'},
+ 'r.dig':{n:'sh, ch, th and ck',ex:'ship',w:'ship🚢 shop🏪 fish🐟 dish🍽️ chick🐥 bath🛀 duck🦆 sock🧦 lock🔒 shell🐚 cash💵 rock🪨'},
+ 'r.blend':{n:'Blends like st, fl, nd',ex:'frog',w:'frog🐸 flag🚩 crab🦀 drum🥁 swim🏊 clap👏 sled🛷 hand✋ tent⛺ milk🥛 truck🚚 clock🕰️ plant🌱 skunk🦨'},
+ 'r.vce':{n:'Silent e words',ex:'cake',w:'cake🎂 lake🏞️ bike🚲 kite🪁 rope🪢 cube🧊 game🎮 bone🦴 home🏠 nose👃 five5️⃣ pine🌲 snake🐍 skate⛸️ smile😃 cone🍦'},
+ 'r.vt':{n:'Vowel teams like ai, ee, oa',ex:'rain',w:'rain🌧️ feet🦶 boat⛵ coat🧥 tree🌳 leaf🍃 snow❄️ bee🐝 sheep🐑 train🚆 road🛣️ goat🐐 queen👸 sleep😴 paint🎨 snail🐌 soap🧼 peach🍑 tea🍵'},
+ 'r.rc':{n:'Bossy r: ar, or, ir, ur',ex:'car',w:'car🚗 star⭐ bird🐦 girl👧 fork🍴 corn🌽 horn📯 shark🦈 yarn🧶 scarf🧣 shirt👕 storm⛈️ horse🐴 arm💪'},
+ 'r.dip':{n:'ow, oi, oy, oo, ou',ex:'cow',w:'cow🐄 owl🦉 coin🪙 boy👦 moon🌙 book📖 cloud☁️ toy🧸 mouse🐭 crown👑 spoon🥄 boot👢 hook🪝'},
+ 'r.big':{n:'Big words in chunks',ex:'sunset',w:'sun|set🌅 pic|nic🧺 kit|ten🐈 bas|ket🛒 pump|kin🎃 mag|net🧲 hel|met⛑️ in|sect🐜 muf|fin🧁 ro|bot🤖 lem|on🍋 plan|et🪐 rock|et🚀 pen|cil✏️ but|ton🔘 drag|on🐉 pop|corn🍿 sand|wich🥪 hot|dog🌭 snow|man☃️ rain|bow🌈 foot|ball🏈 cac|tus🌵 pen|guin🐧 ti|ger🐯 ze|bra🦓 spi|der🕷️ mon|ster👾'}};
+const RSEQ=Object.keys(RSK);
+const RW={};/* word -> {w, emo, sk, parts} */
+RSEQ.forEach(sk=>{RSK[sk].words=RSK[sk].w.split(' ').map(t=>{const m=t.match(/^([a-z|]+)(.+)$/);const parts=m[1].split('|'),w=parts.join('');RW[w]={w,emo:m[2],sk,parts};return w})});
+window.RSK=RSK;
+/* letter groups, longest first, and a key word for each (the Mac voice can't say a bare sound, so it says "sh, as in ship") */
+const GR=['tch','sh','ch','th','wh','ck','ng','qu','ai','ay','ee','ea','oa','ow','ou','oi','oy','oo','ar','or','ir','ur','er'];
+const KEYW={a:'apple',b:'ball',c:'cat',d:'dog',e:'egg',f:'fish',g:'goat',h:'hat',i:'itch',j:'jam',k:'kite',l:'lip',m:'moon',n:'nest',o:'octopus',p:'pig',q:'queen',r:'rat',s:'sun',t:'top',u:'up',v:'van',w:'web',x:'fox',y:'yes',z:'zip',
+ sh:'ship',ch:'chick',th:'bath',wh:'whale',ck:'duck',ng:'ring',qu:'queen',tch:'catch',ai:'rain',ay:'play',ee:'bee',ea:'leaf',oa:'boat',ow:'snow',ou:'cloud',oi:'coin',oy:'boy',oo:'moon',ar:'car',or:'fork',ir:'bird',ur:'burn',er:'her'};
+function graphs(w){const out=[];let i=0;while(i<w.length){const g=GR.find(g=>w.startsWith(g,i));if(g){out.push(g);i+=g.length}else{out.push(w[i]);i++}}
+ if(/[aeiou][^aeiou]e$/.test(w)&&!/(ee|oe)$/.test(w))out[out.length-1]='e*';return out}
+const gSay=g=>g==='e*'?'silent e. It makes the vowel say its name':`${g.length>1?g.split('').join(' '):g}, as in ${KEYW[g]||g}`;
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+function rErr(target,picked){const a=target,b=picked;if(!b)return 'other';if(a.length===b.length){const i=[...a].findIndex((c,k)=>c!==b[k]);if(i===0)return 'first sound';if(i===a.length-1&&!'aeiou'.includes(a[i]))return 'last sound';if('aeiou'.includes(a[i]))return 'vowel sound'}
+ if(Math.abs(a.length-b.length)===1)return 'blend or team';return 'other'}
+Object.assign(ERRN,{'first sound':'Misses the first sound','last sound':'Misses the last sound','vowel sound':'Mixes up vowel sounds','blend or team':'Drops or adds a sound in blends and teams','silent e':'Forgets what silent e does'});
+/* where each kid is: the first reading skill not yet Practicing */
+const rState=(p,sk)=>(p.skills[sk]||{}).state;
+const frontier=p=>RSEQ.find(sk=>!['practicing','strong'].includes(rState(p,sk)))||RSEQ[RSEQ.length-1];
+const unlocked=p=>RSEQ.slice(0,RSEQ.indexOf(frontier(p))+1);
+function pickRSkill(p){const fr=frontier(p),un=unlocked(p),t=dayN();
+ const shaky=un.filter(sk=>sk!==fr&&p.skills[sk]&&skillView(p.skills[sk]).cls==='help');
+ const due=un.filter(sk=>sk!==fr&&p.skills[sk]&&p.skills[sk].state==='strong'&&p.skills[sk].due<=t);
+ const rest=un.filter(sk=>sk!==fr);
+ const r=Math.random();if(r<.5||!rest.length)return fr;if(r<.8&&shaky.length)return pick(shaky);if(due.length)return pick(due);return pick(rest)}
+/* four pictures whose words differ by as little as possible from the target */
+function wordSet(p,sk,n=4){const w=pick(RSK[sk].words),T=RW[w],pool=Object.values(RW).filter(x=>x.w!==w&&RSEQ.indexOf(x.sk)<=Math.max(RSEQ.indexOf(sk),RSEQ.indexOf(frontier(p))));
+ const score=x=>lev(x.w,w)+(x.w[0]===w[0]?-.3:0)+(x.sk===sk?-.2:0)+Math.random()*.6;
+ const out=[T],emos=new Set([T.emo]);pool.sort((a,b)=>score(a)-score(b)).forEach(x=>{if(out.length<n&&!emos.has(x.emo)){out.push(x);emos.add(x.emo)}});return {T,choices:shuf(out)}}
+const RXP=10;
+const tileHtml=(w,cls='')=>`<div class="rword ${cls}">${graphs(w).map((g,i)=>`<span class="gph${g==='e*'?' sil':''}" data-i="${i}" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div>`;
+async function blendShow(root,w,{sayIt=true}={}){const els=[...root.querySelectorAll('.gph')];for(const e of els){e.classList.add('lit');await sleep(380)}if(sayIt)say(w,{raw:1,rate:.75});await sleep(500);els.forEach(e=>e.classList.remove('lit'))}
+function wireGph(root){root.querySelectorAll('.gph').forEach(e=>{e.onclick=()=>{e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),500);say(gSay(e.dataset.g),{raw:1})}})}
+/* finish a reading challenge just like a math one: XP, level ups, then done(firstTry) */
+function rDone(opt,done,first,fbk){fbk.className='fb2';fbk.innerHTML='<b class="yes">Yes! You read it!</b>';mod.querySelectorAll('button').forEach(b=>b.disabled=true);const xp=first?RXP:4;addXP(xp);if(opt.pet!=null)addPetXP(opt.pet,xp);setTimeout(()=>{closeModal();afterLv(()=>done(first))},1000)}
+/* Password Word: read the word, tap its picture */
+function askPassword(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retry=false,sk=sk0||pickRSkill(p),t0=0,set;
+ const render=()=>{set=wordSet(p,sk);const w=set.T.w;t0=performance.now();let wq=0,over=false;
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Read this one.</p>':''}<p class="dim2">Read the word. Tap a letter to hear its sound.</p>${tileHtml(w)}<div class="ch pics">${set.choices.map(x=>`<button class="cb pic" data-v="${x.w}" aria-label="picture">${x.emo}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say('Read the word. Then tap its picture.',{raw:1}),120);
+  const fbk=$('#fbk');wireGph(mod);
+  mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
+   if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w},ok,0,(performance.now()-t0)/1000,v,rErr(w,v))}
+   if(ok){over=true;b.classList.add('right');say(w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
+   wrong++;wq++;b.disabled=true;fbk.className='fb2 no';
+   if(wq>=2){over=true;mod.querySelectorAll('.cb').forEach(x=>{x.disabled=true;if(x.dataset.v===w)x.classList.add('right')});fbk.innerHTML=`Let's sound it out together. Watch the letters.<div class="mrow"><button class="btn go" id="tl" disabled>Try another word</button></div>`;await blendShow(mod,w);const tl=$('#tl');if(tl){tl.disabled=false;if(opt.scan){tl.textContent='Next word';tl.onclick=()=>{closeModal();done(false)}}else tl.onclick=()=>{retry=true;render()};tl.focus()}return}
+   fbk.textContent=`That picture is "${v}". Try again! Tap each letter, then put the sounds together.`;say(`That picture is ${v}. Try again. Tap each letter, then put the sounds together.`,{raw:1})});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
+/* Bridge Builder: hear the word, build it from letter tiles (each right tile lays a plank) */
+function askBuild(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retry=false,sk=sk0||pickRSkill(p);
+ const render=()=>{const w=pick(RSK[sk].words),T=RW[w],gs=graphs(w).map(g=>g==='e*'?'e':g),t0=performance.now();let at=0,wq=0,over=false;
+  const extra=shuf(['a','e','i','o','u','b','d','m','p','s','t','sh','ch','ck','ee','ai','oa','r','l','n'].filter(x=>!gs.includes(x))).slice(0,Math.min(4,8-gs.length));
+  const tiles=shuf(gs.map((g,i)=>({g,i})).concat(extra.map(g=>({g,i:-1}))));
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Build this one.</p>':''}<div class="qrow"><span class="bigemo">${T.emo}</span>${spk(w,'')}<span class="dim2">Hear the word, then build it.</span></div>
+   <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="tiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  setTimeout(()=>say(w,{raw:1,force:1,rate:.8}),150);
+  const fbk=$('#fbk'),planks=[...mod.querySelectorAll('.plank')];
+  mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const t=tiles[+b.dataset.k],ok=t.g===gs[at];
+   if(ok){b.disabled=true;b.classList.add('used');planks[at].textContent=t.g;planks[at].classList.add('on');at++;if(at===gs.length){over=true;if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w,kind:'build'},true,0,(performance.now()-t0)/1000,w,'')}say(w,{raw:1});return rDone(opt,done,wrong===0,fbk)}return}
+   wrong++;wq++;if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w,kind:'build'},false,0,(performance.now()-t0)/1000,'',at===0?'first sound':at===gs.length-1?'last sound':'aeiou'.includes(gs[at][0])?'vowel sound':'blend or team')}
+   b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);fbk.className='fb2 no';
+   if(wq>=3){over=true;planks.forEach((pl,i)=>{pl.textContent=gs[i];pl.classList.add('on')});fbk.innerHTML=`Here's how it's built. Listen to each part.<div class="mrow"><button class="btn go" id="tl" disabled>Try another word</button></div>`;mod.querySelector('.planks').innerHTML=tileHtml(w).replace(/^<div class="rword ">|<\/div>$/g,'');await blendShow(mod,w);const tl=$('#tl');if(tl){tl.disabled=false;tl.onclick=()=>{retry=true;render()};tl.focus()}return}
+   fbk.textContent='Not that one. Say the word slowly. What sound comes next?';say(`Say ${w} slowly. What sound comes next?`,{raw:1})});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
+/* which reading challenge fits each obstacle */
+const RFIT={bridge:'build',bat:'password',boulder:'password',chest:'password',egg:'password',craft:'password',enchant:'password',battle:'any'};
+function readingTurn(opt){const p=P(),L=p.learn;if(!L.reading||!L.reading.on||!L.reading.placed||opt.noRead)return false;const mix=(L.mix&&L.mix.reading!=null)?L.mix.reading:40;return Math.random()*100<mix}
+function askReading(title,opt,done){const kind=RFIT[opt.kind]||'any',k=kind==='any'?(Math.random()<.6?'password':'build'):kind;return k==='build'?askBuild(title,opt,done):askPassword(title,opt,done)}
+/* Cave Scan: a short solo check (Password Words, getting harder) that finds where each kid starts */
+const SCAN=[['r.cvc.a','r.cvc.i','r.cvc.o','r.cvc.u','r.cvc.e'],['r.dig'],['r.blend'],['r.vce'],['r.vt'],['r.rc'],['r.dip'],['r.big']];
+function caveScan(then){const p=P();let lv=0,n=0,right=0;
+ const finish=()=>{const passed=SCAN.slice(0,lv).flat();passed.forEach(sk=>{const k=p.skills[sk]||(p.skills[sk]={log:[]});k.state='practicing'});
+  (SCAN[lv]||[]).forEach(sk=>{if(!p.skills[sk])p.skills[sk]={log:[],state:'learning'}});p.learn.reading.placed=true;p.learn.reading.level=frontier(p);save();
+  notice(`${img('hog',null,'big')}<h2>Cave Scan done!</h2><p>Great reading, ${esc(p.name)}! Reading challenges will pop up in your adventures now. Start: <b>${esc(RSK[frontier(p)].n)}</b>.</p>`,[['Yay!',()=>then&&then()]])};
+ const step=()=>{if(lv>=SCAN.length)return finish();const sk=pick(SCAN[lv]);
+  askPassword(`Cave Scan · Level ${lv+1} of ${SCAN.length}`,{spr:'hog',scan:1},ok=>{if(ok===null)return then&&then();n++;if(ok)right++;
+   if(n>=4){if(right>=3){lv++;n=0;right=0;return step()}return finish()}if(n-right>=2)return finish();step()},sk)};
+ notice(`${img('hog',null,'big')}<h2>New: reading challenges!</h2><p>Crystal wants to see how you read. Read each word and tap its picture. It gets harder as you go, and that's OK!</p>`,[['Start the Cave Scan',step],['Later',()=>then&&then(),'ghost']])}
+/* reading part of Learning settings */
+function readingSettings(p,back){const box=$('#rdset');if(!box)return;const R=p.learn.reading,mix=(p.learn.mix&&p.learn.mix.reading!=null)?p.learn.mix.reading:40;
+ box.innerHTML=`<h2 style="margin-top:22px">Reading</h2><div class="lrow"><label><input type="checkbox" id="ron" ${R.on?'checked':''}> Reading challenges in the game</label>
+  <label>Reading share of challenges: <input type="range" id="rmix" min="10" max="80" step="10" value="${mix}" style="min-height:0"> <b id="rmv">${mix}%</b></label>
+  <p class="dim2">${R.placed?`Now working on: <b>${esc(RSK[frontier(p)].n)}</b> (for example "${esc(RSK[frontier(p)].ex)}").`:'A short Cave Scan runs the first time, to find the starting level.'}</p>
+  <div class="row"><button class="btn ghost" id="rscan">${R.placed?'Run the Cave Scan again':'Run the Cave Scan now'}</button></div></div>`;
+ $('#ron').onchange=()=>{R.on=$('#ron').checked;save()};$('#rmix').oninput=()=>{$('#rmv').textContent=$('#rmix').value+'%'};$('#rmix').onchange=()=>{p.learn.mix=Object.assign({},p.learn.mix,{reading:+$('#rmix').value});save()};
+ $('#rscan').onclick=()=>caveScan(()=>show('settings',back))}
+window.readingSettings=readingSettings;
+
 /* ---------- screens ---------- */
 let scrName='';
-let lastArgs=[];function show(n,...a){hush();lastArgs=a;scrName=n;held=null;hud();SCREENS[n](...a);addSpk(scr);window.scrollTo(0,0)}
+let lastArgs=[],scanAsked={},remindAsked=0;function show(n,...a){hush();lastArgs=a;scrName=n;held=null;hud();SCREENS[n](...a);addSpk(scr);window.scrollTo(0,0)}
 function addSpk(root){if(!speakOn())return;root.querySelectorAll('.tile,.card,.hc,.say').forEach(el=>{if(el.querySelector(':scope>.spk'))return;const t=plain(el.innerHTML);if(t)el.insertAdjacentHTML('afterbegin',spk(t,'sm'))})}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function openAdv(mode){const p=P();if(p.adv[mode])notice(`${img(mode==='rescue'?'hog':'dummy',null,'big')}<h2>${mode==='rescue'?'Rescue Crystal':'Battle Quest'}</h2><p>You have an adventure in progress${p.adv[mode]?' in the '+esc(areaOf(p.adv[mode].area).n):''}. Keep going where you left off, or start over?</p>`,[['Continue',()=>startWorld(mode)],['New adventure',()=>pickArea(mode),'ghost']]);else pickArea(mode)}
-function saveFile(){const p=P(),d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function saveFile(){try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()))}catch(e){}const p=P(),d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const blob=new Blob([JSON.stringify({app:'MaxEllieCraft',ver:2,schema:SCHEMA,saved:d.toString(),profile:p},null,1)],{type:'application/json'});
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${p.name} Max and Ellie-Craft save ${stamp}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){}
  notice(`${heroImg(p,'big')}<h2>Game saved!</h2><p>${esc(p.name)}'s save file went to the <b>Downloads</b> folder. Level ${p.level}, ${p.gems} gems, ${p.team.length} pet${p.team.length===1?'':'s'}.</p><p class="dim2">To load it later, pick "Load a save file" on the start screen.</p>`,[['OK',()=>{}]])}
@@ -627,7 +765,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.6</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.7</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Learning settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>${(()=>{const u=getUndo();return u&&u.profile&&!DB.profiles[u.id]?`<div class="addp"><button class="btn ghost" id="undorm">Bring back ${esc(u.profile.name)} (removed today)</button></div>`:''})()}</section>`;
@@ -645,6 +783,8 @@ const SCREENS={
    <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}${p.rareEggs?` and ${p.rareEggs} rare egg${p.rareEggs===1?'':'s'}`:''}.</span></button>
   </div><div class="row"><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Learning settings</button><button class="btn" id="gs">${GEAR}Settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
   $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');
+  {let lf=0;try{lf=+localStorage.getItem('maxellie.craft.lastfile')||0}catch(e){}if(!(BK.dir&&BK.perm==='granted')&&!remindAsked&&Date.now()-lf>7*864e5&&(p.learn.reading.placed||!p.learn.reading.on)){remindAsked=1;if(!lf)try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()-6*864e5))}catch(e){}else setTimeout(()=>{if(scrName==='camp'&&!modalOpen)notice(`${img('chest',null,'big')}<h2>Backup time!</h2><p>Save a backup file of your progress. It goes to the Downloads folder.</p>`,[['Save backup file',saveFile],['Later',()=>{},'ghost']])},350)}}
+  if(p.learn.reading.on&&!p.learn.reading.placed&&!scanAsked[cur]){scanAsked[cur]=1;setTimeout(()=>{if(scrName==='camp'&&!modalOpen)caveScan(()=>show('camp'))},350)}
   $('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#gs').onclick=()=>show('gear','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
  settings(back){const p=P(),s=p.settings;const st=Object.keys(CATS).filter(k=>p.stats[k]);
   const L=p.learn;scr.innerHTML=`<div class="panel"><h2>Learning settings for ${esc(p.name)}</h2><p class="dim2">For grown-ups. Pick what to practice. Changes save right away.</p>
@@ -666,10 +806,22 @@ const SCREENS={
  gear(back){const p=P();
   scr.innerHTML=`<div class="panel"><h2>${GEAR}Settings for ${esc(p.name)}</h2><p class="dim2">Progress saves by itself on this computer. These are extra tools for keeping it safe.</p>
   <h3>Save file</h3><p class="dim2">Download a copy of ${esc(p.name)}'s progress, or load one back in.</p><div class="row"><button class="btn" id="gsv">Save game to file</button><label class="btn ghost" for="glf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="glf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>
+  <h3>Automatic backup files</h3><div id="bkbox"></div>
+  <h3>Backups kept in this browser</h3><p class="dim2">The game keeps a copy of every player each day (last 7 days) and before every update (last 5 updates).</p><div id="snapbox"></div>
   <h3>Backup code</h3><p class="dim2">Copy this code to keep ${esc(p.name)}'s progress safe, or paste a code to restore it on any computer.</p>
   <div class="row"><button class="btn" id="bcopy">Copy backup code</button><button class="btn ghost" id="bshow">Restore from a code</button></div><div id="bbox"></div>${(()=>{const u=getUndo();return u&&u.id===cur?`<h3>Undo</h3><p class="dim2">${esc(p.name)} was replaced by a restore or a save file. You can put back how ${esc(p.name)} was before (level ${u.profile?u.profile.level:"-"}).</p><div class="row"><button class="btn ghost" id="bundo">Undo the last restore</button></div>`:""})()}
   <h3>Remove player</h3><p class="dim2">Take ${esc(p.name)} off this computer. Their progress here is deleted, so copy a backup code first if you want to keep it.</p><div class="row"><button class="btn ghost" id="bdel" style="color:var(--pink)">Remove ${esc(p.name)} from this computer</button></div>
   <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
+  const bkUI=()=>{const b=$('#bkbox');if(!b)return;if(!hasFS()){b.innerHTML='<p class="dim2">This browser can\'t save backup files by itself. Use "Save game to file" now and then.</p>';return}
+   b.innerHTML=!BK.dir?`<p class="dim2">For a grown-up, one time on each Mac login: pick a folder (for example Documents). The game then saves a backup file for every player there each day, plus one before every update. If Chrome asks, choose <b>Allow on every visit</b>.</p><div class="row"><button class="btn go" id="bkp">Pick a backup folder</button></div>`
+    :BK.perm==='granted'?`<p>Saving backup files to the folder <b>${esc(BK.dir.name)}</b>. One file per player per day, named like "${esc(p.name)} backup ${today()}.json". To restore one, use Load a save file.</p><div class="row"><button class="btn ghost" id="bkp">Change folder</button><button class="btn ghost" id="bkn">Save a backup now</button></div>`
+    :`<p>Backup folder <b>${esc(BK.dir.name)}</b> needs permission again.</p><div class="row"><button class="btn go" id="bka">Allow backups</button><button class="btn ghost" id="bkp">Change folder</button></div>`;
+   const x=$('#bkp');if(x)x.onclick=async()=>{await bkPick();bkUI()};const y=$('#bka');if(y)y.onclick=async()=>{await bkAsk();bkUI()};const z=$('#bkn');if(z)z.onclick=async()=>{BK.last={};await writeBackups();z.textContent='Saved!'}};bkUI();
+  {const list=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SNAP)||k.startsWith(PRE))list.push(k)}}catch(e){}list.sort((a,b)=>a.replace(/^.*\.(snap|pre)\./,'')<b.replace(/^.*\.(snap|pre)\./,'')?1:-1);
+   const rows=list.map(k=>{let d;try{d=JSON.parse(localStorage.getItem(k))}catch(e){return ''}const q=d&&d.profiles&&d.profiles[cur];if(!q)return '';const isPre=k.startsWith(PRE),dt=k.replace(isPre?PRE:SNAP,'').split('.from-');
+    return `<div class="stat" style="grid-template-columns:1.4fr 1fr auto"><span>${isPre?`Before update (${esc(dt[0])})`:esc(dt[0])}</span><span class="dim2">Level ${q.level} · ${q.gems} gems · ${(q.team||[]).length} pet${(q.team||[]).length===1?'':'s'}</span><button class="btn ghost" data-snap="${esc(k)}">Restore</button></div>`}).join('');
+   $('#snapbox').innerHTML=rows||'<p class="dim2">No backups yet. One is made today.</p>';
+   scr.querySelectorAll('[data-snap]').forEach(b=>b.onclick=()=>{const d=JSON.parse(localStorage.getItem(b.dataset.snap)),q=fixProfile(JSON.parse(JSON.stringify(d.profiles[cur])));notice(`<h2>Restore ${esc(p.name)} from this backup?</h2><p>${esc(p.name)} goes back to level ${q.level} with ${q.gems} gems. You can undo this for one day.</p>`,[['Yes, restore',()=>{keepUndo(cur);DB.profiles[cur]=q;save();show('gear',back)}],['Cancel',()=>show('gear',back),'ghost']])})}
   $('#gsv').onclick=saveFile;$('#glf').onchange=e=>loadFile(e.target.files[0]);
   $('#bcopy').onclick=async()=>{const code='MEC2:'+enc(p);$('#bbox').innerHTML='<textarea id="bcode" readonly aria-label="Backup code"></textarea><p class="dim2" id="bmsg">Select all and copy this code.</p>';$('#bcode').value=code;$('#bcode').select();try{await navigator.clipboard.writeText(code);$('#bmsg').textContent='Copied! Paste it somewhere safe, like a note.'}catch(e){}};
   $('#bshow').onclick=()=>{$('#bbox').innerHTML='<textarea id="bin" aria-label="Paste backup code" placeholder="Paste a backup code here"></textarea><div class="row" style="margin-top:8px"><button class="btn go" id="brest">Restore ${esc(p.name)}</button></div><p class="dim2" id="bmsg"></p>';
@@ -681,16 +833,16 @@ const SCREENS={
   return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<TIERS.length?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems${t>=4?'<small>Forge it: 3 problems in a row</small>':''}</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
   <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||5)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
   $('#bk').onclick=()=>show('camp');
-  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];const N=t>=4?3:1;let i=0;const step=()=>ask(N>1?`Forge the ${TIERS[t]} ${ITEMS[k].n}! Problem ${i+1} of 3`:`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return show('shop');if(++i<N)return step();p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])});step()});
-  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
+  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];const N=t>=4?3:1;let i=0;const step=()=>ask(N>1?`Forge the ${TIERS[t]} ${ITEMS[k].n}! Problem ${i+1} of 3`:`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,kind:'craft',spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return show('shop');if(++i<N)return step();p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])});step()});
+  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,kind:'enchant',spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
  nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Egg Nest</h2><button class="btn" id="bk">Back to camp</button></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',GOLDEGG,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.rareEggs}</b> rare egg${p.rareEggs===1?'':'s'}. Rare eggs come from bosses and from battles in Stage 3 and up. Five special pets hide inside! (${p.team.filter(t=>(petDef(t.id)||{}).rare).length} of ${RARE_PETS.length} found)</p><button class="btn go" id="warmr" ${p.rareEggs?'':'disabled'}>Warm a rare egg</button></div></div>
   <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${myTeam(p).length?p.team.map((t,i)=>{const d=petDef(t.id);if(!d)return '';return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
   $('#bk').onclick=()=>show('camp');
   scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const f=p.team.find(x=>x.on);f.on=false}t.on=!t.on;save();show('nest')});
-  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
-  $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
+  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
+  $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
 };
 function hatch(rare){const p=P();if(rare)p.rareEggs--;else p.eggs--;const pool=rare?RARE_PETS:PETS,left=pool.filter(d=>!p.team.some(t=>t.id===d.id));let d,msg;
  if(left.length){d=pick(left);p.team.push(fixPet({id:d.id,on:p.team.filter(t=>t.on).length<2}));msg=`Meet <b>${d.n}</b>! Their first move is ${d.mv[0][0]}.`}
@@ -784,10 +936,10 @@ function tryMove(dx,dy){if(dx)Wd.face=dx;const x=Wd.px+dx,y=Wd.py+dy,g=Wd.g,c=g[
  if('#t'.includes(c))return;
  if(c==='~'){held=null;return toast(Wd.area.lava?'Too hot! That\'s lava. Find a bridge.':'Too deep to swim! Find a bridge.')}
  if(c==='o')return;
- if(c==='=')return solve('The bridge is broken! Solve to fix it.',{},()=>{floodSet(x,y,'=','_');toast('Bridge fixed!')});
- if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{spr:'boulder',pal:Wd.area.boulder},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
- if(c==='b')return solve(`A ${Wd.area.sleepy.n}! Solve quietly to tiptoe past.`,{spr:Wd.area.sleepy.spr,pal:Wd.area.sleepy.pal},()=>{g[y][x]='.';toast(`The ${Wd.area.sleepy.n.replace('sleepy ','')} wanders off. Shhh!`)});
- if(c==='C')return solve('A locked chest! Solve to open it.',{spr:'chest'},()=>{g[y][x]='o';const n=R(3,5)+2*enchLv(p,'pick','treasure');p.gems+=n;const egg=Math.random()<.4+eggBonus(p);if(egg)p.eggs++;toast(`+${n} gems${egg?' and a creature egg!':''}`)});
+ if(c==='=')return solve('The bridge is broken! Solve to fix it.',{kind:'bridge'},()=>{floodSet(x,y,'=','_');toast('Bridge fixed!')});
+ if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{kind:'boulder',spr:'boulder',pal:Wd.area.boulder},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
+ if(c==='b')return solve(`A ${Wd.area.sleepy.n}! Solve quietly to tiptoe past.`,{kind:'bat',spr:Wd.area.sleepy.spr,pal:Wd.area.sleepy.pal},()=>{g[y][x]='.';toast(`The ${Wd.area.sleepy.n.replace('sleepy ','')} wanders off. Shhh!`)});
+ if(c==='C')return solve('A locked chest! Solve to open it.',{kind:'chest',spr:'chest'},()=>{g[y][x]='o';const n=R(3,5)+2*enchLv(p,'pick','treasure');p.gems+=n;const egg=Math.random()<.4+eggBonus(p);if(egg)p.eggs++;toast(`+${n} gems${egg?' and a creature egg!':''}`)});
  if(c==='g'){g[y][x]='.';p.gems++;save();hud();toast('+1 gem');return step(x,y)}
  if(c==='e'){g[y][x]='.';p.eggs++;save();hud();toast('A creature egg! Hatch it at the Egg Nest.');return step(x,y)}
  if(c==='H'){Wd.busy=true;held=null;p.gems+=10;p.eggs++;p.rescues++;p.adv.rescue=null;save();hud();return notice(`<div>${heroImg(p,'big')} ${img('hog',null,'big')}</div><h2>You found Crystal!</h2><p>Crystal the hedgehog is safe and snuggly. She gives you <b>10 gems</b> and a <b>creature egg</b> as a thank you!</p>${areasOpen(p)<=AREAS.length&&areasOpen(p)>areasOpen(Object.assign({},p,{rescues:p.rescues-1}))?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(AREAS[areasOpen(p)-1].n)}!</p>`:''}`,[['Back to camp',()=>{Wd=null;show('camp')}],['Play again',()=>startWorld('rescue',Wd.area.id),'cy']])}
@@ -916,7 +1068,7 @@ async function strike(attIdx,targets,dmg,kind,big,sup){const ae=$('#a'+attIdx);a
  targets.forEach((t,i)=>{t.hp-=dmg;anim(els[i],'hit');if(sup==='KNOCKOUT!'){fx(els[i],'ring');fx(els[i],'confetti')}fx(els[i],imp,(typeof sup==='string'?sup+' ':sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'')});if(big||sup||targets.length>1)shake();upd()}
 async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='special'?HERO_PJ[HEROES[p.hero].fx]||'star':mv.pj;
  let targets=[];if(!mv.heal){targets=await chooseTargets(mv.area,nm);if(!targets)return}
- lockMoves();const first=await askP(`${nm}! Solve it to power up your move.`,{});
+ lockMoves();const first=await askP(`${nm}! Solve it to power up your move.`,{kind:'battle'});
  if(mv.heal){const h=first?mv.heal:Math.ceil(mv.heal/2);const al=alive(B.allies);await attackFx('heal',$('#a0'),al.map(f=>$('#a'+B.allies.indexOf(f))));al.forEach(f=>{f.hp=Math.min(f.max,f.hp+h);fx($('#a'+B.allies.indexOf(f)),'heal','+'+h,'heal')});upd();log(`Your team cheers! Everyone heals ${h}.`);await sleep(1000);return next()}
  const isS=id==='sword';let d=isS?swordDmg(p):dmgOf(p,mv.pw);if(mv.area)d=Math.round(d*.65);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+(isS?.1*enchLv(p,'sword','lucky'):0);if(sup)d=Math.round(d*1.5);
  const ko=isS&&enchLv(p,'sword','ko')&&Math.random()<.1;if(ko)d=Math.max(d,targets[0].hp);
@@ -927,7 +1079,7 @@ async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='sp
  log(msg);await sleep(1000);next()}
 async function petMove(k){const a=B.allies[B.turn],ai=B.turn,t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
  const targets=await chooseTargets(m[2],`${d.n}'s ${m[0]}`);if(!targets)return;lockMoves();
- const first=await askP(`${d.n} uses ${m[0]}! Solve it to power it up.`,{spr:d.spr,pal:d.pal,pet:a.i});
+ const first=await askP(`${d.n} uses ${m[0]}! Solve it to power it up.`,{kind:'battle',spr:d.spr,pal:d.pal,pet:a.i});
  let dm=petDmg(t,m[1]);if(m[2])dm=Math.round(dm*.65);if(!first)dm=Math.ceil(dm/2);const sup=first&&Math.random()<.12;if(sup)dm=Math.round(dm*1.5);
  await strike(ai,targets,dm,m[3]||d.fx,k===2,sup);log(m[2]?`${d.n}'s ${m[0]} hits ALL the monsters for ${dm} each!${sup?' SUPER HIT!':''}`:`${d.n}'s ${m[0]} hits ${targets[0].name} for ${dm}!${sup?' SUPER HIT!':''}`);await sleep(1000);next()}
 async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn++;if(B.turn<B.allies.length)return showTurn();await foesTurn();if(!B)return;B.turn=0;B.round++;if(!alive(B.allies).length){log('Oh no, the whole team is knocked out! Solve problems to help everyone back up.');await sleep(1400);if(!B)return}

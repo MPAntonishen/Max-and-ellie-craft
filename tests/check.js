@@ -23,14 +23,15 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
     for(const c in a.stats||{})num(a.stats[c][1],(n.stats[c]||[0,0])[1],`${id} stats ${c}`);
     for(const m in a.adv||{})if(a.adv[m]&&!n.adv[m])bad(`${id} lost ${m} adventure`)}}
   // open every screen for every player
-  for(const id of Object.keys(src.profiles)){await pg.click(`[data-id="${id}"]`);await pg.waitForTimeout(150);
-   if(await pg.$('#modal:not(.hide)'))bad(`${id}: a pop-up appeared on entering (gift?)`);
+  for(const id of Object.keys(src.profiles)){await pg.click(`[data-id="${id}"]`);await pg.waitForTimeout(600);
+   if(await pg.$('#modal:not(.hide)')){const t=await pg.textContent('#modal');if(/gift/i.test(t))bad(`${id}: the fresh-start gift ran again`);const later=await pg.$('#modal .btn.ghost');if(later)await later.click();else bad(`${id}: unexpected pop-up: ${t.slice(0,60)}`)}
    if(await pg.$('[data-h]')){await pg.click('[data-h="ellie"]')}
    for(const t of ['#t3','#t4']){await pg.click(t);await pg.waitForTimeout(80);await pg.click('#bk');await pg.waitForTimeout(80)}
    await pg.click('#ms');await pg.waitForTimeout(80);await pg.click('#done');await pg.click('#gs');await pg.waitForTimeout(80);await pg.click('#done');
    await pg.click('#t2');await pg.waitForTimeout(80);const mb=await pg.$('#modal .btn');if(mb)await mb.click();await pg.waitForTimeout(200);
    if(await pg.$('#modal:not(.hide) .btn')){await pg.click('#modal:not(.hide) .btn')}await pg.waitForTimeout(150);const bk=await pg.$('#bk');if(bk)await bk.click();else{const g=await pg.$('#modal .btn.ghost');g&&await g.click()}
    await pg.waitForTimeout(100);const sw=await pg.$('#sw');if(sw)await sw.click();else await pg.evaluate(()=>location.reload());await pg.waitForTimeout(100)}
+  {const ks=await pg.evaluate(()=>Object.keys(localStorage));if(!ks.some(k=>k.startsWith('maxellie.craft.pre.')))bad('no before-update copy was kept');if(!ks.some(k=>k.startsWith('maxellie.craft.snap.')))bad('no daily snapshot')}
   errs.forEach(e=>bad('page error: '+e));await ctx.close()}
  // corrupt save is parked, not thrown away
  {const ctx=await b.newContext();const pg=await ctx.newPage();await pg.goto(PAGE);await pg.evaluate(()=>{localStorage.clear();localStorage.setItem('maxellie.craft.v2','{"profiles":{"max":{"name":"Ma')});await pg.reload();
