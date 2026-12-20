@@ -5,6 +5,7 @@ A blocky pixel-art cave adventure where kids solve math problems to mine boulder
 Play it: https://mpantonishen.github.io/Max-and-ellie-craft/
 
 ## How it works
+- Camp has Rescue Crystal, Battle Quest, the Workshop, the Egg Nest (with the Hat Shop) and the Monster Book.
 - The whole game is one file: `index.html` (plain HTML, CSS and JavaScript, no build step).
 - Progress saves in the browser (localStorage key `maxellie.craft.v2`), separately for each computer login.
 - "Save game to file" at camp downloads a backup; "Load a save file" on the start screen restores it.
