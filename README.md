@@ -2,7 +2,7 @@
 
 A blocky pixel-art cave adventure where kids solve math problems to mine boulders, sneak past sleepy bats, fix bridges, rescue Crystal the hedgehog and battle silly monsters with a team of pets. Designed by Max and Ellie.
 
-Play it: https://mpantonishen.github.io/max-and-ellie-craft/
+Play it: https://mpantonishen.github.io/Max-and-ellie-craft/
 
 ## How it works
 - The whole game is one file: `index.html` (plain HTML, CSS and JavaScript, no build step).
