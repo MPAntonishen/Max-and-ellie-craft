@@ -227,6 +227,8 @@ textarea{width:100%;min-height:80px;font-size:13px;word-break:break-all}
 .pj.blob.grey{background:#8a8f99;box-shadow:inset -4px -4px 0 #5a5f69;border-radius:4px}
 .pj.spore{width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c8f07a 0 4px,transparent 5px),radial-gradient(circle at 70% 40%,#a8e05a 0 5px,transparent 6px),radial-gradient(circle at 45% 75%,#d8ff9a 0 4px,transparent 5px),radial-gradient(circle at 80% 80%,#9ad04a 0 3px,transparent 4px)}
 .pj.bubble{background:#fff;color:#2a1a12;font:13px "Press Start 2P";padding:8px 10px;border-radius:12px;white-space:nowrap;box-shadow:3px 3px 0 #000}
+.pj.poison{width:26px;height:26px;margin:-13px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 35% 35%,#d8ffb0 0 4px,#7be04a 5px,#2f8a1e 80%);box-shadow:0 0 14px 4px rgba(123,224,74,.7)}
+.psnb{display:none;font-size:12px;font-weight:900;color:#0d2a08;background:#7be04a;border-radius:8px;padding:1px 6px;justify-self:end;width:max-content}.psnb.on{display:inline-block}.ft .info .psnb{color:#0d2a08}.float.psn{color:#9bff6a}.mv.psnm{box-shadow:inset 0 0 0 3px #7be04a}
 .pj.boom{width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #7ff3e8;box-shadow:0 0 20px #7ff3e8}
 .pj.swordpj{width:52px;height:52px;margin:-26px;z-index:4}
 .mv .mvi{width:28px;height:auto;vertical-align:-6px;margin-right:8px}
@@ -295,6 +297,7 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .rune{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font:900 52px/1 Nunito,system-ui,sans-serif;color:#d07bff;text-shadow:0 0 12px rgba(208,123,255,.6)}
 .rune .cut{width:26px;height:64px;border:0;background:repeating-linear-gradient(to bottom,rgba(255,207,63,.55) 0 6px,transparent 6px 12px) center/3px 100% no-repeat;border-radius:8px;cursor:pointer;position:relative}.rune .cut:hover{background:rgba(255,207,63,.35)}.rune .cut::after{content:"";position:absolute;inset:-4px -6px}
 .rune .chunk{background:#2a1f3a;border-radius:10px;padding:6px 12px;box-shadow:0 0 0 3px #6b4a9b}.rune .dot{margin:0 8px;color:var(--gold)}
+.sndon{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px auto;padding:8px 12px;border-radius:12px;background:#1d3a2a;box-shadow:0 0 0 3px #4fd07a;font-weight:900;max-width:520px}.sndon .bigspk svg{width:40px;height:40px;color:#7bffa8;animation:spkp 1.2s infinite alternate}@keyframes spkp{to{transform:scale(1.15)}}
 p.say{display:flex;align-items:center;gap:10px}
 .px.sil{filter:brightness(0) drop-shadow(0 0 2px #6b5a7b);opacity:.8}
 .card.mb .mbq{font-style:italic;color:#ffe27a}.card.mb.unseen b{color:var(--dim)}.card.mb.boss{box-shadow:0 0 0 3px #d07bff}
@@ -325,11 +328,15 @@ function spoken(t){return String(t).replace(/\b(\d+)\/(\d+)\b/g,(m,a,b)=>FRW[b]?
  .replace(/\?\s*=/g,'what equals').replace(/=\s*\?/g,'equals what').replace(/\+ \?/g,'plus what').replace(/−/g,' minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/=/g,' equals ').replace(/\+/g,' plus ')}
 const speakOn=()=>{try{const p=cur&&P();return !!window.speechSynthesis&&(!p||!p.learn||p.learn.readAloud!==false)}catch(e){return false}};
 function say(t,o={}){if(!window.speechSynthesis||(!speakOn()&&!o.force))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(o.raw?t:spoken(t));if(VOICE)u.voice=VOICE;u.lang='en-US';u.rate=o.rate||.88;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+/* only the grown-up 'read each question by itself' setting lets the game talk without a tap */
+const autoSay=(t,o)=>{try{const p=cur&&P();if(p&&p.learn&&p.learn.autoRead===true)say(t,o)}catch(e){}};
+/* listening games: the voice IS the question, so it plays by itself; show a clear sound sign and a hear-again button that works even with speaker buttons off */
+const hearIt=t=>`<div class="sndon"><span class="bigspk">${SPK}</span><span>Turn your sound on to hear the word!</span><button class="btn cy" data-say="${esc(t)}" data-raw="1" data-force="1">Hear it again</button></div>`;
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
 /* a speaker button; the text it reads goes in data-say */
 const spk=(t,cls='')=>speakOn()?`<span class="spk ${cls}" role="button" tabindex="0" aria-label="Read it to me" title="Read it to me" data-say="${esc(t)}">${SPK}</span>`:'';
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('button,.spk,small.nosay').forEach(x=>x.remove());return d.textContent.replace(/\s+/g,' ').trim()};
-addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(b.dataset.say,{raw:b.dataset.raw==='1'})},true);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(b.dataset.say,{raw:b.dataset.raw==='1',force:b.dataset.force==='1'})},true);
 addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.spk[data-say]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();say(b.dataset.say)}},true);
 
 /* ---------- pixel sprites ---------- */
@@ -378,7 +385,8 @@ const url=(n,p)=>{const c=spr(n,p);return c._u||(c._u=c.toDataURL())};
 const img=(n,p,cls='')=>`<img class="px ${cls}" src="${url(n,p)}" alt="">`;
 
 const HEROES={ellie:{n:'Ellie',sub:'Age 6, blond hair, blue eyes',special:'Sparkle Swing',fx:'sparkle'},max:{n:'Max',sub:'Age 8, sandy blond, blue eyes',special:'Diamond Strike',fx:'diamond'},dragon:{n:'Dragon',sub:'Breathes fire',special:'Fire Breath',fx:'fire'},unicorn:{n:'Unicorn',sub:'Magic horn',special:'Rainbow Blast',fx:'rainbow'},kitty:{n:'Kitty',sub:'Super quick',special:'Super Pounce',fx:'slash'}};
-const MOVES={sword:{n:'Sword Strike',pw:0,pj:'sword'},bonk:{n:'Bonk',pw:6,pj:'bonk'},spin:{n:'Spin Attack',pw:9,pj:'spin',area:1},cheer:{n:'Team Cheer',heal:14,pj:'heal'},pound:{n:'Ground Pound',pw:12,pj:'quake',area:1,shake:1},special:{n:'',pw:16,shake:1}};
+const MOVES={sword:{n:'Sword Strike',pw:0,pj:'sword'},bonk:{n:'Bonk',pw:6,pj:'bonk'},spin:{n:'Spin Attack',pw:9,pj:'spin',area:1},cheer:{n:'Team Cheer',heal:14,pj:'heal'},pound:{n:'Ground Pound',pw:12,pj:'quake',area:1,shake:1},special:{n:'',pw:16,shake:1},
+ poison:{n:'Poison Strike',pw:8,pj:'poison',psn:1},splash:{n:'Poison Splash',pw:6,pj:'poisonall',area:1,psn:.5}};  /* from the Poison Aspect sword enchantment (Max's idea, v4.1); not saved in p.moves */
 const HERO_PJ={sparkle:'star',diamond:'diamond',fire:'bigfire',rainbow:'rainbow',slash:'claw'};
 const LEARN=['spin','cheer','pound','special'];
 const MON=[
@@ -433,12 +441,12 @@ const TIERC=['#b07a43','#9a96a0','#dfe3ea','#4fe3e0','#c9d6ff','#9b4dff','#ff6fd
 const ITEMS={sword:{n:'Sword',does:'Unlocks Sword Strike, your strongest basic move. Better swords hit harder'},armor:{n:'Armor',does:'More health, and monster hits on your hero are weaker'},pick:{n:'Pickaxe',does:'More gems from every boulder'}};
 const TIERS=['Wood','Stone','Iron','Crystal','Starmetal','Dragonglass','Rainbow','Legendary'],COST=[4,10,20,35,60,110,180,275];
 const ENCH={
- sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`Sword Strike does +${2*l} fire damage`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`Sword Strike gets +${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Sword Strike also hits the other monsters for ${2*l}`},{id:'ko',n:'Knockout',g:'glowG',max:1,cost:[250],d:()=>'Sword Strike has a 10% chance to knock out a monster in ONE hit'}],
+ sword:[{id:'fire',n:'Fire',g:'glowF',d:l=>`Sword Strike does +${2*l} fire damage`},{id:'lucky',n:'Lucky Strike',g:'glowP',d:l=>`Sword Strike gets +${10*l}% chance of a SUPER hit`},{id:'wide',n:'Wide Swing',g:'glowB',d:l=>`Sword Strike also hits the other monsters for ${2*l}`},{id:'poison',n:'Poison Aspect',g:'glowV',d:l=>`Unlocks Poison Strike (one monster, stronger) and Poison Splash (all monsters). Poison hurts every turn for 3 turns, and more at each level`},{id:'ko',n:'Knockout',g:'glowG',max:1,cost:[250],d:()=>'Sword Strike has a 10% chance to knock out a monster in ONE hit'}],
  armor:[{id:'shield',n:'Shield',g:'glowB',d:l=>`Monsters hit your hero ${l} less`},{id:'heal',n:'Healing',g:'glowP',d:l=>`Your hero heals ${2*l} every round`},{id:'spiky',n:'Spiky',g:'glowF',d:l=>`Monsters that hit your hero take ${2*l}`}],
  pick:[{id:'dig',n:'Lucky Digging',g:'glowB',d:l=>`+${l} gem${l>1?'s':''} from every boulder`},{id:'treasure',n:'Treasure Sense',g:'glowF',d:l=>`+${2*l} gems from every chest`},{id:'eggs',n:'Egg Finder',g:'glowP',d:l=>`+${10*l}% chance to find eggs`}]};
 const ECOST=[8,16,28,50,90],ROMAN=['','I','II','III','IV','V'];
 const enchLv=(p,item,id)=>(p.ench[item]&&p.ench[item][id])||0;
-const GLOWC={glowF:'#ff7a2a',glowB:'#4fe3e0',glowP:'#d07bff',glowG:'#ffcf3f'};
+const GLOWC={glowF:'#ff7a2a',glowB:'#4fe3e0',glowP:'#d07bff',glowG:'#ffcf3f',glowV:'#7be04a'};
 const ecost=(x,nx)=>x.cost?x.cost[nx-1]:ECOST[nx-1],enm=(x,l)=>x.max===1?x.n:x.n+' '+ROMAN[l];
 const enchList=(p,k)=>ENCH[k].filter(x=>enchLv(p,k,x.id));
 const glowStyle=(p,k)=>{const l=enchList(p,k);return l.length?`filter:${l.map(x=>`drop-shadow(0 0 5px ${GLOWC[x.g]})`).join(' ')}`:''};
@@ -510,11 +518,12 @@ const applyPreset=(st,k)=>{const p=PRESETS[k];st.cats=Object.fromEntries(Object.
 function newProfile(name,pre){const st={};applyPreset(st,pre);return fixProfile({name,settings:st})}
 function fixPet(t){const d=petDef(t.id);if(!d){t.unknown=true;return t}delete t.unknown;if(t.lv==null){t.lv=1;t.xp=0;t.moves=1;t.power=Math.max(0,(t.pw||d.pw)-d.pw)}t.xp=t.xp||0;t.moves=Math.min(3,Math.max(1,t.moves||1));t.power=t.power||0;t.on=!!t.on;return t}
 /* save schema: every step is a small migration that runs once, in order. Never delete or rename a saved field. */
-const SCHEMA=6;
+const SCHEMA=7;
 const MIGR={
  4:p=>{p.gift1=true;p.gift2=true},  /* the one-time fresh-start gift (2026-12-20) is over: never re-run it on old saves */
  5:p=>{p.learn=p.learn||{};p.skills=p.skills||{}},  /* Learning settings and the skill tracker (v3.6) */
- 6:p=>{p.book=p.book||{};p.bookPaid=p.bookPaid||{};p.hatsOwned=p.hatsOwned||[]}  /* Monster Book and pet hats (v4.0) */
+ 6:p=>{p.book=p.book||{};p.bookPaid=p.bookPaid||{};p.hatsOwned=p.hatsOwned||[]},  /* Monster Book and pet hats (v4.0) */
+ 7:p=>{p.learn=p.learn||{};p.learn.autoRead=false}  /* v4.1: read-aloud only plays when a speaker button is tapped (Mike) */
 };
 function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{},book:{},bookPaid:{},hatsOwned:[]};
  for(const k in D)if(p[k]==null)p[k]=JSON.parse(JSON.stringify(D[k]));
@@ -522,7 +531,7 @@ function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,
  p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(!t.unknown&&t.on&&on<2)on++;else t.on=false});
  if(!p.settings||typeof p.settings!=='object')applyPreset(p.settings={},'g1');const sd={};applyPreset(sd,'g1');for(const k of ['max','times','style','pics'])if(p.settings[k]==null)p.settings[k]=sd[k];if(!p.settings.cats||typeof p.settings.cats!=='object')p.settings.cats=sd.cats;Object.keys(CATS).forEach(k=>{if(p.settings.cats[k]==null)p.settings.cats[k]=false});
  let v=p.schema||3;while(v<SCHEMA){v++;MIGR[v]&&MIGR[v](p)}p.schema=SCHEMA;
- p.learn=Object.assign({readAloud:true,autoRead:true,adaptive:true,mix:null,reading:{on:true,placed:false,level:null}},p.learn||{});if(!p.skills||typeof p.skills!=='object')p.skills={};p.ver=3;return p}
+ p.learn=Object.assign({readAloud:true,autoRead:false,adaptive:true,mix:null,reading:{on:true,placed:false,level:null}},p.learn||{});if(!p.skills||typeof p.skills!=='object')p.skills={};p.ver=3;return p}
 const myTeam=p=>p.team.filter(t=>!t.unknown);
 const KEY='maxellie.craft.v2',OLD='maxellie.craft.v1',SNAP='maxellie.craft.snap.',UNDO='maxellie.craft.undo';
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -538,7 +547,7 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
 /* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
-const APPVER='4.0',PRE='maxellie.craft.pre.';
+const APPVER='4.1',PRE='maxellie.craft.pre.';
 let preRaw=null;
 if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
@@ -579,6 +588,8 @@ const maxHp=p=>30+p.level*5+p.items.armor*10+p.hpBonus,petHp=t=>18+t.lv*5;
 const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25));
 const swordPw=p=>6+4*p.items.sword,swordDmg=p=>dmgOf(p,swordPw(p))+2*enchLv(p,'sword','fire');
 const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.12));
+const psnTick=(p,mv)=>Math.max(1,Math.round(dmgOf(p,2+enchLv(p,'sword','poison'))*mv.psn));
+const heroMoves=p=>(p.items.sword?['sword']:[]).concat(p.moves,enchLv(p,'sword','poison')?['poison','splash']:[]);
 const moveName=id=>id==='special'?HEROES[P().hero].special:id==='sword'?`${TIERS[P().items.sword-1]||''} Sword Strike`.trim():MOVES[id].n;
 const heroImg=(p,cls)=>p.hero?img(p.hero,null,cls):`<span class="ini">${esc(p.name[0]||'?')}</span>`;
 const eggBonus=p=>.1*enchLv(p,'pick','eggs');
@@ -645,14 +656,14 @@ function ask(title,opt,done){if(readingTurn(opt))return askReading(title,opt,don
  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try one like it.</p>':''}<div class="qrow"><div class="q${q.long?' long':''}">${esc(q.q)}</div>${spk(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
  ${choice?`<div class="ch">${q.choices.map(c=>`<button class="cb" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${wordy?`<div class="qrow" style="margin-top:8px">${spk('The choices are: '+q.choices.join(', '),'sm')}<span class="dim2">Hear the choices</span></div>`:''}`:`<form class="af" id="af"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn go">Check</button></form>`}
  <div class="fb2" id="fbk" aria-live="polite"></div><button class="hintbtn" id="hb">Need a hint?</button><ol class="hints" id="hints" aria-live="polite"></ol>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
- if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say((retry?'Your turn! Try one like it. ':title+(/[.!?]$/.test(title)?' ':'. '))+q.q),120);
+ if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say((retry?'Your turn! Try one like it. ':title+(/[.!?]$/.test(title)?' ':'. '))+q.q),120);
  const fbk=$('#fbk'),hb=$('#hb'),hl=$('#hints');
- const more=o=>{if(shown>=q.steps.length)return;const li=document.createElement('li');li.dataset.n=shown+1;li.innerHTML=esc(q.steps[shown])+spk(q.steps[shown],'sm');hl.appendChild(li);if(o&&o.speak&&p.learn.autoRead!==false)say(q.steps[shown]);shown++;hb.textContent=shown<q.steps.length?'Next hint':'You can do it!';if(shown>=q.steps.length)hb.disabled=true};
+ const more=o=>{if(shown>=q.steps.length)return;const li=document.createElement('li');li.dataset.n=shown+1;li.innerHTML=esc(q.steps[shown])+spk(q.steps[shown],'sm');hl.appendChild(li);if(o&&o.speak&&p.learn.autoRead===true)say(q.steps[shown]);shown++;hb.textContent=shown<q.steps.length?'Next hint':'You can do it!';if(shown>=q.steps.length)hb.disabled=true};
  hb.onclick=()=>more({speak:1});
  /* after too many wrong taps, guessing stops paying: show the worked steps, then a fresh problem of the same kind */
  const worked=()=>{over=true;while(shown<q.steps.length)more();hb.classList.add('hide');mod.querySelectorAll('.cb').forEach(b=>{b.disabled=true;if(norm(b.dataset.v)===norm(q.answer))b.classList.add('right')});
   fbk.className='fb2';fbk.innerHTML=`Let's work it out together. Read the steps below. The answer is <b>${esc(q.answer)}</b>.<div class="mrow"><button class="btn go" id="tl">Try one like it</button></div>`;
-  $('#tl').onclick=()=>{retry=true;over=false;render()};$('#tl').focus();if(p.learn.autoRead!==false)say(`Let's work it out together. The answer is ${q.answer}.`)};
+  $('#tl').onclick=()=>{retry=true;over=false;render()};$('#tl').focus();if(p.learn.autoRead===true)say(`Let's work it out together. The answer is ${q.answer}.`)};
  const check=(v,btn)=>{if(over)return;const ok=norm(v)===norm(q.answer);if(!counted){counted=true;stat(q.cat,ok);track(q,ok,shown,(performance.now()-t0)/1000,v)}
   if(ok){over=true;fbk.className='fb2';fbk.innerHTML='<b class="yes">Yes! Great job!</b>';mod.querySelectorAll('button,input').forEach(b=>b.disabled=true);btn&&btn.classList.add('right');const xp=wrong?4:10;addXP(xp);if(opt.pet!=null)addPetXP(opt.pet,xp);setTimeout(()=>{closeModal();afterLv(()=>done(wrong===0))},900)}
   else{wrong++;wq++;if(btn)btn.disabled=true;fbk.className='fb2 no';
@@ -721,14 +732,14 @@ function rDone(opt,done,first,fbk){fbk.className='fb2';fbk.innerHTML='<b class="
 function askPassword(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retry=false,sk=sk0||pickRSkill(p),t0=0,set;
  const render=()=>{set=wordSet(p,sk);const w=set.T.w;t0=performance.now();let wq=0,over=false;
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Read this one.</p>':''}<p class="dim2">Read the word. Tap a letter to hear its sound.</p>${tileHtml(w)}<div class="ch pics">${set.choices.map(x=>`<button class="cb pic" data-v="${x.w}" aria-label="picture">${x.emo}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
-  if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say('Read the word. Then tap its picture.',{raw:1}),120);
+  if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say('Read the word. Then tap its picture.',{raw:1}),120);
   const fbk=$('#fbk');wireGph(mod);
   mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
    if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w},ok,0,(performance.now()-t0)/1000,v,rErr(w,v))}
-   if(ok){over=true;b.classList.add('right');say(w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
+   if(ok){over=true;b.classList.add('right');autoSay(w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
    wrong++;wq++;b.disabled=true;fbk.className='fb2 no';
    if(wq>=2){over=true;mod.querySelectorAll('.cb').forEach(x=>{x.disabled=true;if(x.dataset.v===w)x.classList.add('right')});fbk.innerHTML=`Let's sound it out together. Watch the letters.<div class="mrow"><button class="btn go" id="tl" disabled>Try another word</button></div>`;await blendShow(mod,w);const tl=$('#tl');if(tl){tl.disabled=false;if(opt.scan){tl.textContent='Next word';tl.onclick=()=>{closeModal();done(false)}}else tl.onclick=()=>{retry=true;render()};tl.focus()}return}
-   fbk.textContent=`That picture is "${v}". Try again! Tap each letter, then put the sounds together.`;say(`That picture is ${v}. Try again. Tap each letter, then put the sounds together.`,{raw:1})});
+   fbk.textContent=`That picture is "${v}". Try again! Tap each letter, then put the sounds together.`;autoSay(`That picture is ${v}. Try again. Tap each letter, then put the sounds together.`,{raw:1})});
   const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
  render()}
 /* Bridge Builder: hear the word, build it from letter tiles (each right tile lays a plank) */
@@ -736,7 +747,7 @@ function askBuild(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retr
  const render=()=>{const w=pick(RSK[sk].words),T=RW[w],gs=graphs(w).map(g=>g==='e*'?'e':g),t0=performance.now();let at=0,wq=0,over=false;
   const extra=shuf(['a','e','i','o','u','b','d','m','p','s','t','sh','ch','ck','ee','ai','oa','r','l','n'].filter(x=>!gs.includes(x))).slice(0,Math.min(4,8-gs.length));
   const tiles=shuf(gs.map((g,i)=>({g,i})).concat(extra.map(g=>({g,i:-1}))));
-  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Build this one.</p>':''}<div class="qrow"><span class="bigemo">${T.emo}</span>${spk(w,'')}<span class="dim2">Hear the word, then build it.</span></div>
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Build this one.</p>':''}<div class="qrow"><span class="bigemo">${T.emo}</span><span class="dim2">Hear the word, then build it.</span></div>${hearIt(w)}
    <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="rtiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
   setTimeout(()=>say(w,{raw:1,force:1,rate:.8}),150);
   const fbk=$('#fbk'),planks=[...mod.querySelectorAll('.plank')];
@@ -760,14 +771,14 @@ function askChain(title,opt,done){const p=P();let wrong=0,counted=false,retry=fa
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try this chain.</p>':''}<p class="dim2">Change one sound to make the new word.</p>
    <div class="chain"><div><span class="bigemo">${pr.a.emo}</span>${tileHtml(pr.a.w)}</div><span class="arrow">➜</span><div><span class="bigemo">${pr.b.emo}</span><div class="rword">${gb.map((g,i)=>i===pr.i?`<span class="gph slot" id="slot">?</span>`:`<span class="gph" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div></div></div>
    <div class="rtiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
-  if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say(`This says ${pr.a.w}. Change one sound to make ${pr.b.w}.`,{raw:1}),150);
+  if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say(`This says ${pr.a.w}. Change one sound to make ${pr.b.w}.`,{raw:1}),150);
   wireGph(mod);const fbk=$('#fbk');
   mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===pr.to;
    if(!counted){counted=true;track({cat:'read',skill:pr.sk,q:pr.b.w,answer:pr.b.w,kind:'chain'},ok,0,(performance.now()-t0)/1000,v,pr.i===0?'first sound':'aeiou'.includes(pr.to)?'vowel sound':pr.i===gb.length-1?'last sound':'blend or team')}
-   if(ok){over=true;$('#slot').textContent=v;$('#slot').classList.add('lit');say(pr.b.w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
+   if(ok){over=true;$('#slot').textContent=v;$('#slot').classList.add('lit');autoSay(pr.b.w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
    wrong++;wq++;b.disabled=true;fbk.className='fb2 no';
    if(wq>=2){over=true;$('#slot').textContent=pr.to;$('#slot').dataset.g=pr.to;fbk.innerHTML=`${esc(pr.a.w)} becomes ${esc(pr.b.w)}: ${esc(pr.from)} changes to ${esc(pr.to)}.<div class="mrow"><button class="btn go" id="tl" disabled>Try another chain</button></div>`;const rw=mod.querySelectorAll('.rword')[1];await blendShow(rw,pr.b.w);const tl=$('#tl');if(tl){tl.disabled=false;tl.onclick=()=>{retry=true;render()};tl.focus()}return}
-   fbk.textContent=`Not quite. Say ${pr.b.w} slowly. Which sound is new?`;say(`Say ${pr.b.w} slowly. Which sound is new?`,{raw:1})});
+   fbk.textContent=`Not quite. Say ${pr.b.w} slowly. Which sound is new?`;autoSay(`Say ${pr.b.w} slowly. Which sound is new?`,{raw:1})});
   const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
  render()}
 /* ---- Silly or True? short sentences made only of decodable words ---- */
@@ -785,8 +796,8 @@ function askSilly(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p));if(fi
   const fbk=$('#fbk');
   mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(tried)return;tried=true;const ok=(b.dataset.v==='1')===s1.ok;mod.querySelectorAll('.cb').forEach(x=>x.disabled=true);
    if(!ok)allFirst=false;
-   if(ok){b.classList.add('right');fbk.className='fb2';fbk.innerHTML=`<b class="yes">${s1.ok?'Yes, that\'s true!':'Ha, that\'s silly!'}</b>`;say(s1.t,{raw:1})}
-   else{fbk.className='fb2 no';fbk.innerHTML=`Let's read it together: "${esc(s1.t)}" That's ${s1.ok?'true':'silly'}!`;const ws=[...mod.querySelectorAll('.sw')];for(const w of ws){w.classList.add('lit');await sleep(450)}say(s1.t+(s1.ok?' That is true.':' That is silly.'),{raw:1});await sleep(900)}
+   if(ok){b.classList.add('right');fbk.className='fb2';fbk.innerHTML=`<b class="yes">${s1.ok?'Yes, that\'s true!':'Ha, that\'s silly!'}</b>`;autoSay(s1.t,{raw:1})}
+   else{fbk.className='fb2 no';fbk.innerHTML=`Let's read it together: "${esc(s1.t)}" That's ${s1.ok?'true':'silly'}!`;const ws=[...mod.querySelectorAll('.sw')];for(const w of ws){w.classList.add('lit');await sleep(450)}autoSay(s1.t+(s1.ok?' That is true.':' That is silly.'),{raw:1});await sleep(900)}
    await sleep(900);i++;if(i<3)return one();
    if(!counted){counted=true;track({cat:'read',skill:'r.sent',q:ss.map(x=>x.t).join(' '),answer:''},allFirst,0,(performance.now()-t0)/1000,'',allFirst?'':'other')}
    rDone(opt,done,allFirst,fbk)});
@@ -798,7 +809,7 @@ const HLOOK={the:['then','she','he'],a:['at','an','I'],is:['it','in','his'],to:[
 function askHeart(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p)),n=Math.min(HEART.length,8+fi*2),k=p.skills['r.heart'];
  let wrong=0,counted=false;const [w,tricky]=pick(HEART.slice(0,n)),ch=shuf([w].concat(HLOOK[w])),t0=performance.now();let over=false;
  const shown=w.replace(tricky,`<span class="heart">${tricky}</span>`);
- modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Heart word! Listen, then tap the word you hear.</p><div class="qrow">${spk(w,'')}<span class="dim2">Hear it again</span></div>
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Heart word! Listen, then tap the word you hear.</p>${hearIt(w)}
   <div class="ch">${ch.map(c=>`<button class="cb hw" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
  setTimeout(()=>say(`Find the word: ${w}.`,{raw:1,force:1}),150);const fbk=$('#fbk');
  mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
@@ -814,12 +825,12 @@ function askRune(title,opt,done){const p=P();if(RSEQ.indexOf(frontier(p))<RSEQ.i
  const letters=[...w];
  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2" id="rh">Magic rune! Tap between two letters to split the big word into two chunks.</p>
   <div class="rune" id="rune">${letters.map((c,i)=>`<span class="rl">${c}</span>${i<letters.length-1?`<button class="cut" data-c="${i+1}" aria-label="split here"></button>`:''}`).join('')}</div><div id="rp"></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
- if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say('Magic rune! Tap between two letters to split the big word into two chunks.',{raw:1}),150);
+ if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say('Magic rune! Tap between two letters to split the big word into two chunks.',{raw:1}),150);
  const fbk=$('#fbk');
  const toPics=()=>{stage=1;$('#rune').innerHTML=T.parts.map(x=>`<span class="chunk">${x}</span>`).join('<span class="dot">·</span>');$('#rh').textContent='Now read each chunk, then put them together. Which picture is it?';
   const set=[T].concat(shuf(RSK['r.big'].words.filter(x=>x!==w).map(x=>RW[x])).slice(0,3));$('#rp').innerHTML=`<div class="ch pics">${shuf(set).map(x=>`<button class="cb pic" data-v="${x.w}">${x.emo}</button>`).join('')}</div>`;
-  $('#rp').querySelectorAll('.cb').forEach(b=>b.onclick=()=>{if(over)return;const ok=b.dataset.v===w;if(ok){over=true;b.classList.add('right');say(T.parts.join(', ')+'. '+w,{raw:1});if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},wrong===0,0,(performance.now()-t0)/1000,w,'')}return rDone(opt,done,wrong===0,fbk)}
-   wrong++;b.disabled=true;fbk.className='fb2 no';fbk.textContent=`That's "${b.dataset.v}". Read the chunks: ${T.parts.join(' · ')}.`;say(`That's ${b.dataset.v}. Read the chunks: ${T.parts.join(', ')}.`,{raw:1})})};
+  $('#rp').querySelectorAll('.cb').forEach(b=>b.onclick=()=>{if(over)return;const ok=b.dataset.v===w;if(ok){over=true;b.classList.add('right');autoSay(T.parts.join(', ')+'. '+w,{raw:1});if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},wrong===0,0,(performance.now()-t0)/1000,w,'')}return rDone(opt,done,wrong===0,fbk)}
+   wrong++;b.disabled=true;fbk.className='fb2 no';fbk.textContent=`That's "${b.dataset.v}". Read the chunks: ${T.parts.join(' · ')}.`;autoSay(`That's ${b.dataset.v}. Read the chunks: ${T.parts.join(', ')}.`,{raw:1})})};
  mod.querySelectorAll('.cut').forEach(b=>b.onclick=()=>{if(stage)return;const c=+b.dataset.c;
   if(c===cut){fbk.className='fb2';fbk.innerHTML='<b class="yes">Good split!</b>';toPics()}
   else{wrong++;fbk.className='fb2 no';if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},false,0,(performance.now()-t0)/1000,'','split')}
@@ -890,7 +901,7 @@ const SCREENS={
   $('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#gs').onclick=()=>show('gear','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
  settings(back){const p=P(),s=p.settings;const st=Object.keys(CATS).filter(k=>p.stats[k]);
   const L=p.learn;scr.innerHTML=`<div class="panel"><h2>Learning settings for ${esc(p.name)}</h2><p class="dim2">For grown-ups. Pick what to practice. Changes save right away.</p>
-  <h3>Read-aloud</h3><div class="lrow srow2"><label><input type="checkbox" id="lra" ${L.readAloud!==false?'checked':''}> Speaker buttons read questions, hints and messages</label><label><input type="checkbox" id="lar" ${L.autoRead!==false?'checked':''}> Read each question out loud by itself</label>${window.speechSynthesis?'':'<p class="dim2">This browser has no voice, so read-aloud is off.</p>'}<button class="btn ghost" id="ltest">Test the voice</button></div>
+  <h3>Read-aloud</h3><div class="lrow srow2"><label><input type="checkbox" id="lra" ${L.readAloud!==false?'checked':''}> Speaker buttons read questions, hints and messages</label><label><input type="checkbox" id="lar" ${L.autoRead===true?'checked':''}> Read each question out loud by itself</label>${window.speechSynthesis?'':'<p class="dim2">This browser has no voice, so read-aloud is off.</p>'}<button class="btn ghost" id="ltest">Test the voice</button></div>
   <h2 style="margin-top:22px">Math</h2><div class="lrow"><label><input type="checkbox" id="lad" ${L.adaptive!==false?'checked':''}> Adapt by itself: more of what's hard, review of what's learned, an easy one after two misses. The choices below are the limits.</label></div>
   <h3>Quick start</h3><div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button class="btn" data-pre="${k}">${v.n}</button>`).join('')}</div>
   <h3>Problem types</h3><div class="cats">${Object.entries(CATS).map(([k,c])=>`<label class="tog"><input type="checkbox" id="c_${k}" ${s.cats[k]?'checked':''}><span>${c.n}<small>${c.d}</small></span></label>`).join('')}</div>
@@ -1166,16 +1177,16 @@ function startBattle(n,x,y){const p=P(),AM=Wd.area.mon,lead=AM[n-1],L=p.level,sk
  B={x,y,allies,foes,turn:0,round:1,lead,area:Wd.area};bookSeen(Wd.area,foes);scrName='battle';renderBattle();
  log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
 const alive=a=>a.filter(f=>f.hp>0);
-function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${f.hat&&hatDef(f.hat)?`<img class="px" src="${hatUrl(f.spr,f.pal,f.hat)}" alt="">`:img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span>${f.kind==='h'?`<span class="gear">${P().items.sword?itemImgE(P(),'sword',P().items.sword):''}${P().items.armor?itemImgE(P(),'armor',P().items.armor):''}</span>`:''}<div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
+function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${f.hat&&hatDef(f.hat)?`<img class="px" src="${hatUrl(f.spr,f.pal,f.hat)}" alt="">`:img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span>${f.kind==='h'?`<span class="gear">${P().items.sword?itemImgE(P(),'sword',P().items.sword):''}${P().items.armor?itemImgE(P(),'armor',P().items.armor):''}</span>`:''}${side==='f'?'<span class="psnb"></span>':''}<div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
  const crys=[[14,22],[33,14],[61,20],[80,12],[48,30]].map(([l,t],i)=>`<i class="cr" style="left:${l}%;top:${t+30}px;animation-delay:${i*.5}s"></i>`).join('');
  scr.innerHTML=`<div class="arena a-${(B.area||AREAS[0]).id}" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
  <div class="team2">${B.allies.map((f,i)=>card(f,i,'a')).join('')}</div><div class="team2 foes">${B.foes.map((f,i)=>card(f,i,'f')).join('')}</div><div class="fxl" id="fxl"></div></div>
  <div class="turn" id="turn"></div><div class="log" id="log" aria-live="polite"></div><div class="moves" id="moves"></div>`}
 function log(t){const l=$('#log');if(l)l.innerHTML=`${spk(t,'sm')} ${esc(t)}`}
 function upd(){B.allies.forEach((f,i)=>{const e=$('#a'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('ko',f.hp<=0)});
- B.foes.forEach((f,i)=>{const e=$('#f'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('dead',f.hp<=0)})}
+ B.foes.forEach((f,i)=>{const e=$('#f'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('dead',f.hp<=0);const pb=e.querySelector('.psnb');if(pb){const on=f.hp>0&&f.psn&&f.psn.t>0;pb.classList.toggle('on',!!on);pb.textContent=on?`☠ Poison ${f.psn.t}`:''}})}
 function center(el){const a=$('#arena').getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-a.left+r.width*(el.closest('.foes')?.75:.25),r.top-a.top+r.height/2]}
-const FXC={fire:['#ff5a2a','#ffb02a','#ffe27a'],sparkle:['#fff','#ffe27a','#ff9fd0'],rainbow:['#ff5a4f','#ffb02a','#ffe27a','#7be07b','#4fe3e0','#7a8cff','#d07bff'],diamond:['#4fe3e0','#d8ffff','#fff'],heal:['#7be07b','#d8ffd8','#fff'],slime:['#ff6fae','#ffc2dc'],rock:['#8a8f99','#c2c6cc'],confetti:['#ff5a4f','#ffcf3f','#4fe3e0','#7be07b','#ff6fae','#fff']};
+const FXC={fire:['#ff5a2a','#ffb02a','#ffe27a'],sparkle:['#fff','#ffe27a','#ff9fd0'],rainbow:['#ff5a4f','#ffb02a','#ffe27a','#7be07b','#4fe3e0','#7a8cff','#d07bff'],diamond:['#4fe3e0','#d8ffff','#fff'],heal:['#7be07b','#d8ffd8','#fff'],slime:['#ff6fae','#ffc2dc'],rock:['#8a8f99','#c2c6cc'],poison:['#7be04a','#3fa82a','#d8ffb0','#a8ff5a'],confetti:['#ff5a4f','#ffcf3f','#4fe3e0','#7be07b','#ff6fae','#fff']};
 function fx(el,type,num,cls=''){const L=$('#fxl');if(!L||!el)return;const [x,y]=center(el);
  if(type==='ring'){const r=document.createElement('i');r.className='ring';r.style.left=x+'px';r.style.top=y+'px';L.appendChild(r);setTimeout(()=>r.remove(),600)}
  else if(type==='slash'){for(let k=0;k<2;k++){const s=document.createElement('i');s.className='slash';s.style.left=x+'px';s.style.top=(y+k*14-7)+'px';s.style.animationDelay=k*.08+'s';L.appendChild(s);setTimeout(()=>s.remove(),600)}}
@@ -1188,7 +1199,7 @@ function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classL
  if(a.hp<=0){$('#turn').innerHTML=`<b>${esc(a.name)}</b> is knocked out! Solve a problem to help them up.`;html=`<button class="mv rv" id="rev">Revive ${esc(a.name)}!<small>Solve to bring them back with health</small></button>`}
  else{$('#turn').innerHTML=`It's <b>${esc(a.name)}</b>'s turn! Pick a move.`;
   const AT=' <span class="tag">HITS ALL</span>';
-  if(a.kind==='h')html=(p.items.sword?['sword']:[]).concat(p.moves).map(id=>{const mv=MOVES[id];if(id==='sword'){const el=enchList(p,'sword');return `<button class="mv sw" data-m="sword">${itemImgE(p,'sword',p.items.sword,'mvi')}${esc(moveName('sword'))}<small>Power ${swordDmg(p)}${el.length?' · '+el.map(x=>enm(x,enchLv(p,'sword',x.id))).join(', '):''}</small></button>`}return `<button class="mv" data-m="${id}">${esc(moveName(id))}${mv.area?AT:''}<small>${mv.heal?`Heals the whole team ${mv.heal}`:mv.area?`Power ${Math.round(dmgOf(p,mv.pw)*.65)} to every monster`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
+  if(a.kind==='h')html=heroMoves(p).map(id=>{const mv=MOVES[id];if(id==='sword'){const el=enchList(p,'sword');return `<button class="mv sw" data-m="sword">${itemImgE(p,'sword',p.items.sword,'mvi')}${esc(moveName('sword'))}<small>Power ${swordDmg(p)}${el.length?' · '+el.map(x=>enm(x,enchLv(p,'sword',x.id))).join(', '):''}</small></button>`}return `<button class="mv${mv.psn?' psnm':''}" data-m="${id}">${esc(moveName(id))}${mv.area?AT:''}<small>${mv.heal?`Heals the whole team ${mv.heal}`:mv.area?`Power ${Math.round(dmgOf(p,mv.pw)*.65)} to every monster`:`Power ${dmgOf(p,mv.pw)}`}${mv.psn?` + poison ${psnTick(p,mv)} for 3 turns`:''}</small></button>`}).join('');
   else{const t=p.team[a.i],d=petDef(t.id);html=d.mv.slice(0,t.moves).map((m,k)=>`<button class="mv" data-pm="${k}">${esc(m[0])}${m[2]?AT:''}<small>${m[2]?`Power ${Math.round(petDmg(t,m[1])*.65)} to every monster`:`Power ${petDmg(t,m[1])}`}</small></button>`).join('')}}
  $('#moves').innerHTML=html+`<button class="mv" id="run">Run away<small>Back to the cave</small></button>`;
  {const nm=[...$('#moves').querySelectorAll('.mv')].map(b=>{const c=b.cloneNode(true);c.querySelectorAll('small,.tag,img').forEach(x=>x.remove());return c.textContent.trim()});$('#turn').insertAdjacentHTML('afterbegin',spk(plain($('#turn').innerHTML)+' The moves are: '+nm.join(', ')+'.','sm')+' ')}
@@ -1199,7 +1210,7 @@ function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classL
 const lockMoves=()=>$('#moves').querySelectorAll('button').forEach(b=>b.disabled=true);
 async function revive(){lockMoves();const a=B.allies[B.turn];const first=await askP(`Help ${a.name} get back up!`,{spr:a.spr,pal:a.pal});a.hp=Math.round(a.max*(first?.6:.35));upd();fx($('#a'+B.turn),'heal','+'+a.hp,'heal');log(`${a.name} is back up! Great math!`);await sleep(900);next()}
 /* --- attack graphics --- */
-const IMPACT={fireball:'fire',bigfire:'fire',flames:'fire',star:'sparkle',starfall:'sparkle',diamond:'diamond',rainbow:'rainbow',claw:'slash',clawall:'slash',shadow:'ring',spikeball:'ring',bigspike:'ring',needles:'diamond',wave:'ring',wind:'sparkle',boom:'ring',bonk:'sparkle',spin:'ring',quake:'rock',spore:'sparkle',blob:'slime',rock:'rock',blah:'sparkle'};
+const IMPACT={fireball:'fire',bigfire:'fire',flames:'fire',star:'sparkle',starfall:'sparkle',diamond:'diamond',rainbow:'rainbow',claw:'slash',clawall:'slash',shadow:'ring',spikeball:'ring',bigspike:'ring',needles:'diamond',wave:'ring',wind:'sparkle',boom:'ring',bonk:'sparkle',spin:'ring',quake:'rock',spore:'sparkle',blob:'slime',rock:'rock',blah:'sparkle',poison:'poison',poisonall:'poison'};
 function mkpj(cls,x,y,html){const L=$('#fxl'),e=document.createElement('i');e.className='pj '+cls;e.style.transform=`translate(${x}px,${y}px)`;if(html)e.textContent=html;L.appendChild(e);return e}
 function fly(e,x0,y0,x1,y1,ms,extra=''){if(!e.animate){e.remove();return sleep(0)}return new Promise(r=>{const a=e.animate([{transform:`translate(${x0}px,${y0}px) ${extra?'rotate(0deg)':''}`},{transform:`translate(${x1}px,${y1}px) ${extra}`}],{duration:ms,easing:'ease-in'});a.onfinish=()=>{e.remove();r()};setTimeout(()=>{e.remove();r()},ms+150)})}
 function pop(e,ms,frames){if(!e.animate){e.remove();return sleep(0)}return new Promise(r=>{const a=e.animate(frames,{duration:ms,easing:'ease-out'});a.onfinish=()=>{e.remove();r()};setTimeout(()=>{e.remove();r()},ms+150)})}
@@ -1209,6 +1220,8 @@ async function attackFx(kind,fromEl,toEls){const L=$('#fxl');if(!L||!fromEl||!to
  const at=(cls,ms,frames)=>Promise.all(T.map(([x,y],i)=>sleep(i*90).then(()=>{const e=mkpj(cls,x,y);return pop(e,ms,frames(x,y))})));
  switch(kind){
   case 'fireball':case 'bigfire':case 'flames':return travel(kind==='flames'?'fireball':kind,kind==='bigfire'?520:400);
+  case 'poison':return travel('poison',440,'rotate(360deg)');
+  case 'poisonall':return travel('poison',380,'rotate(360deg)');
   case 'star':return travel('star',420,'rotate(540deg)');
   case 'diamond':return travel('diamond',360,'rotate(720deg)');
   case 'spikeball':case 'bigspike':return travel(kind,460,'rotate(900deg)');
@@ -1251,6 +1264,7 @@ async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='sp
  let msg=mv.area?`${nm} hits ALL the monsters for ${d} each!`:ko?`KNOCKOUT! ${nm} knocks out ${targets[0].name} in one hit!`:`${nm} hits ${targets[0].name} for ${d}!`;msg+=`${sup&&!ko?' SUPER HIT!':''}${first||ko?'':' (Half power, but you figured it out!)'}`;
  const w=isS&&enchLv(p,'sword','wide');if(w){alive(B.foes).filter(f=>!targets.includes(f)).forEach(f=>{f.hp-=2*w;fx($('#f'+B.foes.indexOf(f)),'ring','-'+2*w)});upd();msg+=` Wide Swing hits the others for ${2*w}!`}
  if(isS&&enchLv(p,'sword','fire'))msg+=' Fire sword burns!';
+ if(mv.psn){let pt=psnTick(p,mv);if(!first)pt=Math.ceil(pt/2);const hit=targets.filter(t=>t.hp>0);hit.forEach(t=>{t.psn={d:pt,t:3}});upd();if(hit.length)msg+=` ${mv.area?'Everyone is':hit[0].name+' is'} poisoned! ${pt} poison damage each turn for 3 turns.`}
  log(msg);await sleep(1000);next()}
 async function petMove(k){const a=B.allies[B.turn],ai=B.turn,t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
  const targets=await chooseTargets(m[2],`${d.n}'s ${m[0]}`);if(!targets)return;lockMoves();
@@ -1261,6 +1275,8 @@ async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn+
  const p=P(),hl=enchLv(p,'armor','heal'),h=B.allies[0];if(hl&&h.hp>0&&h.hp<h.max){h.hp=Math.min(h.max,h.hp+2*hl);upd();fx($('#a0'),'heal','+'+2*hl,'heal');log(`Healing armor gives ${h.name} +${2*hl} health.`)}
  showTurn()}
 async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> are attacking!';lockMoves();scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));
+ {const pz=alive(B.foes).filter(f=>f.psn&&f.psn.t>0);if(pz.length){const ko=[];pz.forEach(f=>{const fe=$('#f'+B.foes.indexOf(f));f.hp-=f.psn.d;f.psn.t--;anim(fe,'hit');fx(fe,'poison','-'+f.psn.d+' poison','psn');if(f.hp<=0)ko.push(f.name)});upd();
+  log(`${pz.length>1?`Poison hurts ${pz.length===alive(B.foes).length+ko.length?'all the':pz.length} monsters`:`Poison hurts ${pz[0].name} for ${pz[0].psn.d}`}!${ko.length?` ${ko.join(' and ')} ${ko.length>1?'are':'is'} knocked out by poison!`:''}`);await sleep(1100);if(!B)return;if(!alive(B.foes).length){await win();return}}}
  for(const f of alive(B.foes)){const targets=alive(B.allies);if(!targets.length)break;const tg=pick(targets),ti=B.allies.indexOf(tg),fe=$('#f'+B.foes.indexOf(f)),te=$('#a'+ti);
   const area=f.m.area&&targets.length>1&&Math.random()<f.m.area,hitList=area?targets:[tg];
   const dmgTo=x=>x.kind==='h'?(r=>Math.max(1,Math.ceil(r*.4),r-p.items.armor-enchLv(p,'armor','shield')))(Math.round(f.atk*(area?.6:1))):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
@@ -1280,7 +1296,7 @@ async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(
   if(left){renderWorld();return}const ar=Wd.area,was=areasOpen(p);p.stage++;p.adv.battle=null;save();Wd=null;const nu=areasOpen(p)>was?AREAS[was]:null;notice(`${img(ar.mon[4].spr,ar.mon[4].pal,'big')}<h2>${esc(ar.n)} cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>${nu?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(nu.n)}!</p>`:''}`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
-window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB,RW,RSK,graphs,chainPairs,wordSet,setCur:id=>{cur=id},read:{askPassword,askBuild,askChain,askSilly,askHeart,askRune}};/* for tests/check.js */
+window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB,RW,RSK,graphs,chainPairs,wordSet,setCur:id=>{cur=id},startBattle:n=>startBattle(n,Wd.px,Wd.py),B:()=>B,read:{askPassword,askBuild,askChain,askSilly,askHeart,askRune}};/* for tests/check.js */
 show('title');
 if(bootMsg)notice(bootMsg==='snap'?'<h2>We fixed a save problem</h2><p>The saved game on this computer was damaged, so we loaded the most recent daily backup. A copy of the damaged save was kept too.</p>':'<h2>We found a save problem</h2><p>The saved game on this computer could not be read. A copy was kept safe. Ask a grown-up to load a save file or backup code.</p>',[['OK',()=>{}]]);
 }

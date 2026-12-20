@@ -24,6 +24,7 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
     for(const m in a.adv||{})if(a.adv[m]&&!n.adv[m])bad(`${id} lost ${m} adventure`);
     (a.hatsOwned||[]).forEach(h=>{if(!(n.hatsOwned||[]).includes(h))bad(`${id} lost hat ${h}`)});(a.team||[]).forEach(t=>{const u=n.team.find(x=>x.id===t.id);if(t.hat&&u&&u.hat!==t.hat)bad(`${id} pet ${t.id} lost its hat`)});for(const k in a.book||{})num(a.book[k].beat,((n.book||{})[k]||{beat:0}).beat,`${id} book ${k}`);
     for(const sk in a.skills||{}){const o=a.skills[sk],u=(n.skills||{})[sk];if(!u||u.state!==o.state||u.log.length<o.log.length)bad(`${id} skill ${sk} changed`)}
+    if(n.learn&&n.learn.autoRead!==false&&(src.schema||0)<7)bad(`${id}: read-aloud still plays by itself (v4.1 turns it off)`);
     if(a.learn){if(!n.learn||n.learn.reading.placed!==a.learn.reading.placed||JSON.stringify(n.learn.mix)!==JSON.stringify(a.learn.mix))bad(`${id} learning settings changed`)}}}
   // open every screen for every player
   for(const id of Object.keys(src.profiles)){await pg.click(`[data-id="${id}"]`);await pg.waitForTimeout(600);
