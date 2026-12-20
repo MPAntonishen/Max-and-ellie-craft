@@ -22,13 +22,14 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
     for(const it in a.ench||{}){const e=a.ench[it];const want=typeof e.id==='string'?{[e.id]:e.lv}:e;for(const x in want)num(want[x],(n.ench[it]||{})[x]||0,`${id} ench ${it}.${x}`)}
     for(const c in a.stats||{})num(a.stats[c][1],(n.stats[c]||[0,0])[1],`${id} stats ${c}`);
     for(const m in a.adv||{})if(a.adv[m]&&!n.adv[m])bad(`${id} lost ${m} adventure`);
+    (a.hatsOwned||[]).forEach(h=>{if(!(n.hatsOwned||[]).includes(h))bad(`${id} lost hat ${h}`)});(a.team||[]).forEach(t=>{const u=n.team.find(x=>x.id===t.id);if(t.hat&&u&&u.hat!==t.hat)bad(`${id} pet ${t.id} lost its hat`)});for(const k in a.book||{})num(a.book[k].beat,((n.book||{})[k]||{beat:0}).beat,`${id} book ${k}`);
     for(const sk in a.skills||{}){const o=a.skills[sk],u=(n.skills||{})[sk];if(!u||u.state!==o.state||u.log.length<o.log.length)bad(`${id} skill ${sk} changed`)}
     if(a.learn){if(!n.learn||n.learn.reading.placed!==a.learn.reading.placed||JSON.stringify(n.learn.mix)!==JSON.stringify(a.learn.mix))bad(`${id} learning settings changed`)}}}
   // open every screen for every player
   for(const id of Object.keys(src.profiles)){await pg.click(`[data-id="${id}"]`);await pg.waitForTimeout(600);
    if(await pg.$('#modal:not(.hide)')){const t=await pg.textContent('#modal');if(/gift/i.test(t))bad(`${id}: the fresh-start gift ran again`);const later=await pg.$('#modal .btn.ghost');if(later)await later.click();else bad(`${id}: unexpected pop-up: ${t.slice(0,60)}`)}
    if(await pg.$('[data-h]')){await pg.click('[data-h="ellie"]')}
-   for(const t of ['#t3','#t4']){await pg.click(t);await pg.waitForTimeout(80);await pg.click('#bk');await pg.waitForTimeout(80)}
+   for(const t of ['#t3','#t4','#t5']){await pg.click(t);await pg.waitForTimeout(80);await pg.click('#bk');await pg.waitForTimeout(80)}
    await pg.click('#ms');await pg.waitForTimeout(80);await pg.click('#done');await pg.click('#gs');await pg.waitForTimeout(80);await pg.click('#done');
    await pg.click('#t2');await pg.waitForTimeout(80);const mb=await pg.$('#modal .btn');if(mb)await mb.click();await pg.waitForTimeout(200);
    if(await pg.$('#modal:not(.hide) .btn')){await pg.click('#modal:not(.hide) .btn')}await pg.waitForTimeout(150);const bk=await pg.$('#bk');if(bk)await bk.click();else{const g=await pg.$('#modal .btn.ghost');g&&await g.click()}

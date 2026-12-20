@@ -295,6 +295,10 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .rune{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font:900 52px/1 Nunito,system-ui,sans-serif;color:#d07bff;text-shadow:0 0 12px rgba(208,123,255,.6)}
 .rune .cut{width:26px;height:64px;border:0;background:repeating-linear-gradient(to bottom,rgba(255,207,63,.55) 0 6px,transparent 6px 12px) center/3px 100% no-repeat;border-radius:8px;cursor:pointer;position:relative}.rune .cut:hover{background:rgba(255,207,63,.35)}.rune .cut::after{content:"";position:absolute;inset:-4px -6px}
 .rune .chunk{background:#2a1f3a;border-radius:10px;padding:6px 12px;box-shadow:0 0 0 3px #6b4a9b}.rune .dot{margin:0 8px;color:var(--gold)}
+p.say{display:flex;align-items:center;gap:10px}
+.px.sil{filter:brightness(0) drop-shadow(0 0 2px #6b5a7b);opacity:.8}
+.card.mb .mbq{font-style:italic;color:#ffe27a}.card.mb.unseen b{color:var(--dim)}.card.mb.boss{box-shadow:0 0 0 3px #d07bff}
+.px.hat{width:72px;height:auto}.px.hat.big{width:120px}.card.hatc{align-items:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -506,12 +510,13 @@ const applyPreset=(st,k)=>{const p=PRESETS[k];st.cats=Object.fromEntries(Object.
 function newProfile(name,pre){const st={};applyPreset(st,pre);return fixProfile({name,settings:st})}
 function fixPet(t){const d=petDef(t.id);if(!d){t.unknown=true;return t}delete t.unknown;if(t.lv==null){t.lv=1;t.xp=0;t.moves=1;t.power=Math.max(0,(t.pw||d.pw)-d.pw)}t.xp=t.xp||0;t.moves=Math.min(3,Math.max(1,t.moves||1));t.power=t.power||0;t.on=!!t.on;return t}
 /* save schema: every step is a small migration that runs once, in order. Never delete or rename a saved field. */
-const SCHEMA=5;
+const SCHEMA=6;
 const MIGR={
  4:p=>{p.gift1=true;p.gift2=true},  /* the one-time fresh-start gift (2026-12-20) is over: never re-run it on old saves */
- 5:p=>{p.learn=p.learn||{};p.skills=p.skills||{}}  /* Learning settings and the skill tracker (v3.6) */
+ 5:p=>{p.learn=p.learn||{};p.skills=p.skills||{}},  /* Learning settings and the skill tracker (v3.6) */
+ 6:p=>{p.book=p.book||{};p.bookPaid=p.bookPaid||{};p.hatsOwned=p.hatsOwned||[]}  /* Monster Book and pet hats (v4.0) */
 };
-function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{}};
+function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{},book:{},bookPaid:{},hatsOwned:[]};
  for(const k in D)if(p[k]==null)p[k]=JSON.parse(JSON.stringify(D[k]));
  if(p.hero&&!HEROES[p.hero])p.hero=null;
  p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(!t.unknown&&t.on&&on<2)on++;else t.on=false});
@@ -533,7 +538,7 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
 /* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
-const APPVER='3.9',PRE='maxellie.craft.pre.';
+const APPVER='4.0',PRE='maxellie.craft.pre.';
 let preRaw=null;
 if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
@@ -861,7 +866,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.9</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 4.0</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Learning settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>${(()=>{const u=getUndo();return u&&u.profile&&!DB.profiles[u.id]?`<div class="addp"><button class="btn ghost" id="undorm">Bring back ${esc(u.profile.name)} (removed today)</button></div>`:''})()}</section>`;
@@ -871,14 +876,15 @@ const SCREENS={
   $('#lf').onchange=e=>loadFile(e.target.files[0]);$('#addp').onsubmit=e=>{e.preventDefault();const n=$('#np').value.trim();if(!n)return;let id=n.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.profiles[id]=newProfile(n,$('#npg').value);DB.order.push(id);save();show('title')}},
  hero(){const p=P();scr.innerHTML=`<h2>${esc(p.name)}, choose your hero!</h2><p class="dim2">You can change heroes any time at camp.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hc${p.hero===k?' on':''}" data-h="${k}">${img(k)}<b>${h.n}</b><span>${h.sub}</span><span>Special: ${h.special}</span></button>`).join('')}</div>`;
   scr.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{p.hero=b.dataset.h;save();show('camp')})},
- camp(){const p=P();const tm=p.team.filter(t=>t.on);scr.innerHTML=`<div class="panel campbar">${heroImg(p,'')}<div style="flex:1;min-width:200px"><h2 style="margin:0 0 6px">${esc(p.name)} the ${HEROES[p.hero].n}</h2><div class="dim2">Level ${p.level} · Power ${p.power} · Health ${maxHp(p)} · Moves: ${(p.items.sword?['sword']:[]).concat(p.moves).map(moveName).map(esc).join(', ')}</div><div class="bar" style="margin-top:8px" title="Experience"><i style="width:${Math.round(p.xp/need(p.level)*100)}%"></i></div><div class="dim2" style="font-size:14px">${need(p.level)-p.xp} XP to the next level. Every right answer gives XP!</div></div>${tm.length?`<div class="row" title="Battle team">${tm.map(t=>{const d=petDef(t.id);return `<div style="text-align:center">${img(d.spr,d.pal)}<div class="dim2" style="font-size:13px">Lv ${t.lv}</div></div>`}).join('')}</div>`:''}</div>
+ camp(){const p=P();const tm=p.team.filter(t=>t.on);scr.innerHTML=`<div class="panel campbar">${heroImg(p,'')}<div style="flex:1;min-width:200px"><h2 style="margin:0 0 6px">${esc(p.name)} the ${HEROES[p.hero].n}</h2><div class="dim2">Level ${p.level} · Power ${p.power} · Health ${maxHp(p)} · Moves: ${(p.items.sword?['sword']:[]).concat(p.moves).map(moveName).map(esc).join(', ')}</div><div class="bar" style="margin-top:8px" title="Experience"><i style="width:${Math.round(p.xp/need(p.level)*100)}%"></i></div><div class="dim2" style="font-size:14px">${need(p.level)-p.xp} XP to the next level. Every right answer gives XP!</div></div>${tm.length?`<div class="row" title="Battle team">${tm.map(t=>{const d=petDef(t.id);return `<div style="text-align:center">${petImg(t)}<div class="dim2" style="font-size:13px">Lv ${t.lv}</div></div>`}).join('')}</div>`:''}</div>
   <div class="tiles">
    <button class="tile" id="t1">${img('hog')}<b>Rescue Crystal</b><span>${p.adv.rescue?'<em>Adventure in progress!</em> ':''}Crystal the hedgehog is lost in the caves! Mine boulders, tiptoe past bats and fix bridges.${p.rescues?` Rescued ${p.rescues}×`:''}</span></button>
    <button class="tile" id="t2">${img('dummy')}<b>Battle Quest</b><span>${p.adv.battle?'<em>Adventure in progress!</em> ':''}Battle teams of silly monsters with your pets. Stage ${p.stage}.</span></button>
    <button class="tile" id="t3">${img('sword',{W:TIERC[2]})}<b>Workshop</b><span>Craft and enchant swords, armor and pickaxes.</span></button>
+   <button class="tile" id="t5">${img('dummy')}<b>Monster Book</b><span>Every monster you meet. ${Object.values(p.book).filter(e=>e.beat).length} beaten so far.</span></button>
    <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}${p.rareEggs?` and ${p.rareEggs} rare egg${p.rareEggs===1?'':'s'}`:''}.</span></button>
   </div><div class="row"><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Learning settings</button><button class="btn" id="gs">${GEAR}Settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
-  $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');
+  $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');$('#t5').onclick=()=>show('book');
   {let lf=0;try{lf=+localStorage.getItem('maxellie.craft.lastfile')||0}catch(e){}if(!(BK.dir&&BK.perm==='granted')&&!remindAsked&&Date.now()-lf>7*864e5&&(p.learn.reading.placed||!p.learn.reading.on)){remindAsked=1;if(!lf)try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()-6*864e5))}catch(e){}else setTimeout(()=>{if(scrName==='camp'&&!modalOpen)notice(`${img('chest',null,'big')}<h2>Backup time!</h2><p>Save a backup file of your progress. It goes to the Downloads folder.</p>`,[['Save backup file',saveFile],['Later',()=>{},'ghost']])},350)}}
   if(p.learn.reading.on&&!p.learn.reading.placed&&!scanAsked[cur]){scanAsked[cur]=1;setTimeout(()=>{if(scrName==='camp'&&!modalOpen)caveScan(()=>show('camp'))},350)}
   $('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#gs').onclick=()=>show('gear','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
@@ -934,12 +940,57 @@ const SCREENS={
  nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><h2 style="margin:0">Egg Nest</h2></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',GOLDEGG,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.rareEggs}</b> rare egg${p.rareEggs===1?'':'s'}. Rare eggs come from bosses and from battles in Stage 3 and up. Five special pets hide inside! (${p.team.filter(t=>(petDef(t.id)||{}).rare).length} of ${RARE_PETS.length} found)</p><button class="btn go" id="warmr" ${p.rareEggs?'':'disabled'}>Warm a rare egg</button></div></div>
-  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${myTeam(p).length?p.team.map((t,i)=>{const d=petDef(t.id);if(!d)return '';return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
+  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${myTeam(p).length?p.team.map((t,i)=>{const d=petDef(t.id);if(!d)return '';return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${petImg(t)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
+  scr.insertAdjacentHTML('beforeend',hatShop());wireHats();
   $('#bk').onclick=()=>show('camp');
   scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const ons=p.team.filter(x=>x.on);return notice(`${img(petDef(t.id).spr,petDef(t.id).pal,'big')}<h2>Who should rest?</h2><p>Your team has 2 pets. Pick one to rest so ${esc(petDef(t.id).n)} can join.</p>`,ons.map(x=>[`Rest ${petDef(x.id).n}`,()=>{x.on=false;t.on=true;save();show('nest')}]).concat([['Cancel',()=>show('nest'),'ghost']]))}t.on=!t.on;save();show('nest')});
   $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
   $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
 };
+/* ---------- pet hats ---------- */
+const HATS=[
+ {id:'party',n:'Party Hat',cost:30,p:{Y:'#ffd23f',P:'#ff6fae',B:'#4fe3e0'},d:["..Y...","..PP..",".PBPP.","PPPPPP"]},
+ {id:'bow',n:'Big Bow',cost:30,p:{R:'#ff4f8f',r:'#ffb0cf'},d:["RR..RR","RrRRrR","RR..RR"]},
+ {id:'flower',n:'Flower',cost:45,p:{W:'#ffffff',Y:'#ffd23f',G:'#3fb37f'},d:[".W.W..","WYYW..",".W.W..","..G..."]},
+ {id:'tophat',n:'Top Hat',cost:60,p:{K:'#2a2131',R:'#e04848'},d:[".KKKK.",".KKKK.",".RRRR.","KKKKKK"]},
+ {id:'crown',n:'Crown',cost:90,p:{Y:'#ffcf3f',R:'#e04848',B:'#4fe3e0'},d:["Y.Y.Y.","YYYYY.","YRYBY."]},
+ {id:'wizard',n:'Wizard Hat',cost:120,p:{B:'#5a4fd1',Y:'#ffe27a'},d:["...B..","..BY..",".BBBB.","BYBBYB","BBBBBB"]},
+ {id:'rainbow',n:'Rainbow Cap',cost:160,p:{R:'#ff5a4f',O:'#ffb02a',Y:'#ffe27a',G:'#7be07b',B:'#4fe3e0'},d:[".ROYG.","ROYGBB","......BB"]}];
+Object.values(HATS).forEach(h=>{const w=Math.max(...h.d.map(r=>r.length));h.d=h.d.map(r=>r.padEnd(w,'.'))});
+const hatDef=id=>HATS.find(h=>h.id===id);
+/* where the top of each pet's head is: [center x, top row] on its 12-pixel sprite */
+const HEAD={dragon:[7.5,1],unicorn:[7.5,2],kitty:[5.5,1],hog:[6,2],bat:[6,0],jelly:[6,0],mush:[6,0]};
+const hcache={};
+function hatCanvas(sprN,pal,hatId){const key=sprN+JSON.stringify(pal||{})+hatId;if(hcache[key])return hcache[key];const base=spr(sprN,pal),h=hatDef(hatId);if(!h)return base;
+ const hh=h.d.length,hw=h.d[0].length,[cx,top]=HEAD[sprN]||[6,0],up=Math.max(0,hh-top),c=document.createElement('canvas');c.width=base.width;c.height=base.height+up;const x=c.getContext('2d');x.drawImage(base,0,up);
+ const ox=Math.round(cx-hw/2),oy=up+top-hh+1;h.d.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch!=='.'&&h.p[ch]){x.fillStyle=h.p[ch];x.fillRect(ox+i,oy+y,1,1)}}));return hcache[key]=c}
+const hatUrl=(s,p,hat)=>{const c=hatCanvas(s,p,hat);return c._u||(c._u=c.toDataURL())};
+/* a pet's picture, wearing its hat if it has one */
+const petImg=(t,cls='')=>{const d=petDef(t.id);if(!d)return '';return t.hat&&hatDef(t.hat)?`<img class="px ${cls}" src="${hatUrl(d.spr,d.pal,t.hat)}" alt="">`:img(d.spr,d.pal,cls)};
+const hatImg=(id,cls='')=>{const h=hatDef(id),c=document.createElement('canvas');c.width=h.d[0].length;c.height=h.d.length;const x=c.getContext('2d');h.d.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch!=='.'&&h.p[ch]){x.fillStyle=h.p[ch];x.fillRect(i,y,1,1)}}));return `<img class="px hat ${cls}" src="${c.toDataURL()}" alt="">`};
+function hatShop(){const p=P(),pets=myTeam(p);
+ const card=h=>{const own=p.hatsOwned.includes(h.id),wearing=pets.filter(t=>t.hat===h.id);
+  return `<div class="card hatc">${hatImg(h.id)}<b>${h.n}</b>${own?`<span class="dim2">${wearing.length?'Worn by '+wearing.map(t=>petDef(t.id).n).join(', '):'In your hat box'}</span><button class="btn cy" data-wear="${h.id}" ${pets.length?'':'disabled'}>Put it on a pet</button>`
+   :`<button class="btn go" data-hat="${h.id}" ${p.gems<h.cost?'disabled':''}>Sew it · ${h.cost} gems${p.gems<h.cost?`<small>Need ${h.cost-p.gems} more gems</small>`:''}</button>`}</div>`};
+ return `<h3>Hat Shop</h3><p class="dim2">Sew hats for your pets with gems and a problem. Every pet can wear any hat you own.</p><div class="cards">${HATS.map(card).join('')}</div>`}
+function wireHats(){const p=P();
+ scr.querySelectorAll('[data-hat]').forEach(b=>b.onclick=()=>{const h=hatDef(b.dataset.hat);ask(`Sew the ${h.n}! Solve to finish it.`,{cancel:1,kind:'craft'},ok=>{if(ok===null)return show('nest');p.gems-=h.cost;p.hatsOwned.push(h.id);save();notice(`${hatImg(h.id,'big')}<h2>You made a ${h.n}!</h2><p>Put it on a pet to see it in battles.</p>`,[['Awesome',()=>show('nest')]])})});
+ scr.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{const id=b.dataset.wear,h=hatDef(id),pets=myTeam(p);
+  notice(`${hatImg(id,'big')}<h2>Who wears the ${h.n}?</h2><div class="cards">${pets.map(t=>`<button class="card" data-pw="${p.team.indexOf(t)}" style="border:0">${petImg(Object.assign({},t,{hat:id}))}<b>${petDef(t.id).n}</b>${t.hat===id?'<span class="dim2">Wearing it now. Tap to take it off.</span>':''}</button>`).join('')}</div>`,[['Done',()=>show('nest'),'ghost']]);
+  mod.querySelectorAll('[data-pw]').forEach(c=>c.onclick=()=>{const t=p.team[+c.dataset.pw];t.hat=t.hat===id?null:id;save();closeModal();show('nest')})})}
+/* ---------- Monster Book ---------- */
+const monKey=(area,i)=>area.id+':'+i;
+function bookSeen(area,foes){const p=P();foes.forEach(f=>{const i=area.mon.indexOf(f.m);if(i<0)return;const k=monKey(area,i);p.book[k]=p.book[k]||{seen:0,beat:0};p.book[k].seen++});save()}
+function bookBeat(area,foes){const p=P();let msg='';foes.forEach(f=>{const i=area.mon.indexOf(f.m);if(i<0)return;const k=monKey(area,i);p.book[k]=p.book[k]||{seen:1,beat:0};p.book[k].beat++});
+ if(!p.bookPaid[area.id]&&area.mon.every((m,i)=>(p.book[monKey(area,i)]||{}).beat)){p.bookPaid[area.id]=1;p.gems+=25;msg=`Monster Book page done: every ${area.n} monster beaten! +25 gems`}save();return msg}
+SCREENS.book=function(){const p=P();let total=0,got=0;
+ const pages=AREAS.map((a,ai)=>{const open=ai<areasOpen(p);const cards=a.mon.map((m,i)=>{total++;const e=p.book[monKey(a,i)];if(e&&e.beat)got++;
+   if(!e)return `<div class="card mb unseen">${img(m.spr,m.pal,'sil')}<b>???</b><span class="dim2">${open?'Not found yet':'Locked area'}</span></div>`;
+   return `<div class="card mb${m.boss?' boss':''}">${img(m.spr,m.pal)}<b>${esc(m.n)}</b>${m.boss?'<span class="tag">BOSS</span>':''}<span class="mbq">"${esc(m.say)}"</span>${m.by?`<span class="dim2">Made up by ${esc(m.by)}!</span>`:''}<span class="dim2">Seen ${e.seen} · Beaten ${e.beat}</span></div>`}).join('');
+  return `<h3>${esc(a.n)}${p.bookPaid[a.id]?' <span style="color:var(--gold)">★ Page done</span>':''}</h3><div class="cards">${cards}</div>`}).join('');
+ scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><h2 style="margin:0">Monster Book</h2></div><p class="dim2 say">Every monster you meet goes in your book. Beat every monster in an area to finish its page and get 25 gems! You have beaten ${got} of ${total}.</p>${pages}`;
+ $('#bk').onclick=()=>show('camp')};
+
 function hatch(rare){const p=P();if(rare)p.rareEggs--;else p.eggs--;const pool=rare?RARE_PETS:PETS,left=pool.filter(d=>!p.team.some(t=>t.id===d.id));let d,msg;
  if(left.length){d=pick(left);p.team.push(fixPet({id:d.id,on:p.team.filter(t=>t.on).length<2}));msg=`Meet <b>${d.n}</b>! Their first move is ${d.mv[0][0]}.`}
  else{const mine=p.team.filter(t=>pool.some(d=>d.id===t.id)),t=pick(mine.length?mine:myTeam(p));t.power++;d=petDef(t.id);msg=`It was a power snack! <b>${d.n}</b> got stronger (Power ${t.power}).`}
@@ -1109,13 +1160,13 @@ let B=null;
 const STAL=(()=>{let s='0 0,100% 0,100% 30%';for(let i=19;i>=1;i--){const x=i*5;s+=`,${x+2.5}% ${i%3?30:70}%,${x}% ${i%2?20:45}%`}return `polygon(${s},0 40%)`})();
 function startBattle(n,x,y){const p=P(),AM=Wd.area.mon,lead=AM[n-1],L=p.level,sk=1+.15*(p.stage-1);Wd.busy=true;saveAdv();
  const team=p.team.map((t,i)=>[t,i]).filter(([t])=>t.on).slice(0,2);
- const allies=[{kind:'h',name:p.name,spr:p.hero,hp:maxHp(p),max:maxHp(p)}].concat(team.map(([t,i])=>{const d=petDef(t.id);return{kind:'p',i,name:d.n,spr:d.spr,pal:d.pal,hp:petHp(t),max:petHp(t)}}));
+ const allies=[{kind:'h',name:p.name,spr:p.hero,hp:maxHp(p),max:maxHp(p)}].concat(team.map(([t,i])=>{const d=petDef(t.id);return{kind:'p',i,name:d.n,spr:d.spr,pal:d.pal,hat:t.hat,hp:petHp(t),max:petHp(t)}}));
  const mk=(m,role)=>{const ML=1+(L-1)*.85,hp=Math.round((14+ML*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+ML*.9)*sk+(m.boss?2:0)),boss:m.boss}};
  const foes=[mk(lead,lead.boss?1.8:1)];for(let i=1;i<allies.length;i++)foes.push(mk(AM[R(0,3)],.8));
- B={x,y,allies,foes,turn:0,round:1,lead,area:Wd.area};scrName='battle';renderBattle();
+ B={x,y,allies,foes,turn:0,round:1,lead,area:Wd.area};bookSeen(Wd.area,foes);scrName='battle';renderBattle();
  log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
 const alive=a=>a.filter(f=>f.hp>0);
-function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span>${f.kind==='h'?`<span class="gear">${P().items.sword?itemImgE(P(),'sword',P().items.sword):''}${P().items.armor?itemImgE(P(),'armor',P().items.armor):''}</span>`:''}<div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
+function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':''}${f.hp<=0?(side==='f'?' dead':' ko'):''}" id="${side}${i}">${f.hat&&hatDef(f.hat)?`<img class="px" src="${hatUrl(f.spr,f.pal,f.hat)}" alt="">`:img(f.spr,f.pal)}<div class="info">${esc(f.name)}<span>${f.kind==='p'?'Lv '+P().team[f.i].lv:f.kind==='h'?'Lv '+P().level:''}</span>${f.kind==='h'?`<span class="gear">${P().items.sword?itemImgE(P(),'sword',P().items.sword):''}${P().items.armor?itemImgE(P(),'armor',P().items.armor):''}</span>`:''}<div class="bar ${side==='a'?'hp':'mhp'}"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><span class="hpn">${Math.max(0,f.hp)} / ${f.max}</span></div></div>`;
  const crys=[[14,22],[33,14],[61,20],[80,12],[48,30]].map(([l,t],i)=>`<i class="cr" style="left:${l}%;top:${t+30}px;animation-delay:${i*.5}s"></i>`).join('');
  scr.innerHTML=`<div class="arena a-${(B.area||AREAS[0]).id}" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
  <div class="team2">${B.allies.map((f,i)=>card(f,i,'a')).join('')}</div><div class="team2 foes">${B.foes.map((f,i)=>card(f,i,'f')).join('')}</div><div class="fxl" id="fxl"></div></div>
@@ -1223,9 +1274,9 @@ async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> 
 async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(4,8)+p.stage*4+B.foes.length*2+(lead.boss?15:0)+2*AREAS.indexOf(B.area||AREAS[0]),egg=lead.boss||Math.random()<.3+eggBonus(p),rare=egg&&(lead.boss||(p.stage>=3&&Math.random()<.2));
  const L=$('#fxl');if(L){const bn=document.createElement('div');bn.className='banner';bn.textContent='VICTORY!';L.appendChild(bn);const a=$('#arena');for(let k=0;k<5;k++)setTimeout(()=>{const e=document.createElement('i');e.style.cssText=`position:absolute;left:${10+Math.random()*80}%;top:${20+Math.random()*50}%;width:1px;height:1px`;a.appendChild(e);fx(e,'confetti');setTimeout(()=>e.remove(),900)},k*180)}
  $('#moves').innerHTML='';$('#turn').innerHTML='<b>You won!</b>';
- p.gems+=n;if(rare)p.rareEggs++;else if(egg)p.eggs++;Wd.g[B.y][B.x]='.';B=null;Wd.busy=false;saveAdv();hud();await sleep(1500);
+ p.gems+=n;if(rare)p.rareEggs++;else if(egg)p.eggs++;const bookMsg=bookBeat(B.area||Wd.area,B.foes);Wd.g[B.y][B.x]='.';B=null;Wd.busy=false;saveAdv();hud();await sleep(1500);
  const left=countMon();
- notice(`${img(lead.spr,lead.pal,'big')}<h2>You beat ${esc(lead.boss?lead.n:'the monster gang')}!</h2><p>Your team wins <b>${n} gems</b>${rare?' and a shiny <b>RARE egg</b>':egg?' and a <b>creature egg</b>':''}!</p>`,[[left?'Keep exploring':'Finish stage',()=>{
+ notice(`${img(lead.spr,lead.pal,'big')}<h2>You beat ${esc(lead.boss?lead.n:'the monster gang')}!</h2><p>Your team wins <b>${n} gems</b>${rare?' and a shiny <b>RARE egg</b>':egg?' and a <b>creature egg</b>':''}!</p>${bookMsg?`<p style="color:var(--gold);font-weight:900">${esc(bookMsg)}</p>`:''}`,[[left?'Keep exploring':'Finish stage',()=>{
   if(left){renderWorld();return}const ar=Wd.area,was=areasOpen(p);p.stage++;p.adv.battle=null;save();Wd=null;const nu=areasOpen(p)>was?AREAS[was]:null;notice(`${img(ar.mon[4].spr,ar.mon[4].pal,'big')}<h2>${esc(ar.n)} cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>${nu?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(nu.n)}!</p>`:''}`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
