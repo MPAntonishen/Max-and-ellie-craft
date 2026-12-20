@@ -257,6 +257,44 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .ench .btn{min-height:60px}
 #modal .mrow .btn{min-width:150px;min-height:60px;font-size:19px}
 @media (max-width:600px){.stat{grid-template-columns:1fr 1fr}.stat .bar{grid-column:span 2;order:3}.arena{padding:50px 8px 20px;gap:6px}.ft{padding:4px 6px;gap:6px}.ft .info{font-size:12px}}
+#modal .yes2{color:var(--gold);font-weight:900;margin:0 0 6px}
+.hintbtn.hide{display:none}
+.wbody .cvwrap{width:min(100%,calc((100vh - 330px)*1.5));margin:0 auto}
+@media (min-width:900px){.wbody{display:flex;align-items:center;justify-content:center;gap:20px}.wbody .cvwrap{flex:0 1 auto;width:min(calc(100% - 290px),calc((100vh - 190px)*1.5));margin:0}.wbody .side{flex:0 0 270px}.wbody .pad{margin-top:0}}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#3d7bd9;color:#fff;cursor:pointer;box-shadow:0 0 0 3px var(--edge),inset 0 -3px 0 rgba(0,0,0,.35);vertical-align:middle;flex:0 0 auto;position:relative}
+.spk:hover{background:#5a95ee;box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(79,227,224,.6)}
+.spk:active{transform:translateY(2px)}
+.spk::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.spk.sm{width:36px;height:36px}.spk.sm svg{width:18px;height:18px}
+.mc>.spk.top{position:absolute;top:12px;right:12px}
+.card{position:relative}.tile>.spk,.card>.spk{position:absolute;top:8px;right:8px}
+.hints li .spk{margin-left:8px}
+.qrow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.chip.say{cursor:pointer;border:0;font:inherit;color:inherit}
+.lrow{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.lrow label{display:flex;align-items:center;gap:10px}
+.skill{display:grid;grid-template-columns:minmax(150px,1.3fr) 110px 2fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #3a2f45}
+.skill .st{font-size:13px;font-weight:900;padding:3px 8px;border-radius:999px;text-align:center}
+.st.strong{background:#2f6b3a;color:#d8ffd8}.st.practicing{background:#2f5a8a;color:#d8f0ff}.st.learning{background:#6b5a2a;color:#fff0c0}.st.help{background:#8a2f4a;color:#ffd8e4}
+@media (max-width:600px){.skill{grid-template-columns:1fr 100px}.skill .why{grid-column:span 2}}
+.rword{display:flex;justify-content:center;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+.gph{font:900 54px/1 Nunito,system-ui,sans-serif;letter-spacing:1px;padding:6px 10px 10px;border-radius:10px;background:#1c1522;box-shadow:0 0 0 3px #4a3c50;cursor:pointer;min-width:44px;text-align:center;color:#fff;transition:background .15s,transform .15s}
+.gph:hover{box-shadow:0 0 0 3px var(--gold)}.gph.sil{color:#9a8fa8;font-style:italic}.gph.lit{background:#3d7bd9;transform:translateY(-4px)}
+.ch.pics{grid-template-columns:repeat(4,1fr)}.cb.pic{font-size:58px;min-height:104px;line-height:1}
+@media (max-width:600px){.ch.pics{grid-template-columns:repeat(2,1fr)}}
+.bigemo{font-size:72px;line-height:1}
+.planks{display:flex;justify-content:center;gap:6px;margin:14px 0;flex-wrap:wrap}
+.plank{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:70px;border-radius:8px;border:3px dashed #6b5a7b;font:900 44px/1 Nunito,system-ui,sans-serif;color:#fff}
+.plank.on{border:3px solid #a8743f;background:#8a5a2b}
+.rtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.cb.tile2{min-width:76px;font-size:36px;text-transform:none}.cb.tile2.used{opacity:.35}
+.cb.tile2.shake{animation:wob .35s}@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.chain{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0}.chain>div{text-align:center}.chain .rword{margin:6px 0}.chain .arrow{font-size:40px;color:var(--gold)}
+.gph.slot{border:3px dashed var(--gold);color:var(--gold)}
+.scroll{background:#f3e2b8;color:#3a2a12;border-radius:10px;padding:18px 22px;font:900 40px/1.3 Nunito,system-ui,sans-serif;margin:10px auto 16px;max-width:620px;box-shadow:inset 0 0 0 4px #c9a66b}
+.sw{border-radius:6px;padding:0 4px;transition:background .15s}.sw.lit{background:#ffcf3f}
+.cb.hw{font-size:38px;text-transform:none}.heart{color:#ff6fae;text-decoration:underline wavy #ff6fae}
+.rune{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font:900 52px/1 Nunito,system-ui,sans-serif;color:#d07bff;text-shadow:0 0 12px rgba(208,123,255,.6)}
+.rune .cut{width:26px;height:64px;border:0;background:repeating-linear-gradient(to bottom,rgba(255,207,63,.55) 0 6px,transparent 6px 12px) center/3px 100% no-repeat;border-radius:8px;cursor:pointer;position:relative}.rune .cut:hover{background:rgba(255,207,63,.35)}.rune .cut::after{content:"";position:absolute;inset:-4px -6px}
+.rune .chunk{background:#2a1f3a;border-radius:10px;padding:6px 12px;box-shadow:0 0 0 3px #6b4a9b}.rune .dot{margin:0 8px;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -272,6 +310,23 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---------- read-aloud (Mac voice through speechSynthesis; works offline) ---------- */
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+let VOICE=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/^(Samantha|Ava|Allison|Susan)/.test(v.name)&&/^en/.test(v.lang))||vs.find(v=>v.lang==='en-US'&&v.localService)||vs.find(v=>/^en-US/.test(v.lang))||vs.find(v=>/^en/.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const FRW={2:['half','halves'],3:['third','thirds'],4:['fourth','fourths'],5:['fifth','fifths'],6:['sixth','sixths'],8:['eighth','eighths'],9:['ninth','ninths']};
+function spoken(t){return String(t).replace(/\b(\d+)\/(\d+)\b/g,(m,a,b)=>FRW[b]?`${a} ${FRW[b][+a===1?0:1]}`:`${a} over ${b}`)
+ .replace(/\b(\d{1,2}):00\b/g,"$1 o'clock").replace(/\b(\d{1,2}):0(\d)\b/g,'$1 oh $2')
+ .replace(/\?\s*=/g,'what equals').replace(/=\s*\?/g,'equals what').replace(/\+ \?/g,'plus what').replace(/−/g,' minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/=/g,' equals ').replace(/\+/g,' plus ')}
+const speakOn=()=>{try{const p=cur&&P();return !!window.speechSynthesis&&(!p||!p.learn||p.learn.readAloud!==false)}catch(e){return false}};
+function say(t,o={}){if(!window.speechSynthesis||(!speakOn()&&!o.force))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(o.raw?t:spoken(t));if(VOICE)u.voice=VOICE;u.lang='en-US';u.rate=o.rate||.88;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+/* a speaker button; the text it reads goes in data-say */
+const spk=(t,cls='')=>speakOn()?`<span class="spk ${cls}" role="button" tabindex="0" aria-label="Read it to me" title="Read it to me" data-say="${esc(t)}">${SPK}</span>`:'';
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('button,.spk,small.nosay').forEach(x=>x.remove());return d.textContent.replace(/\s+/g,' ').trim()};
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(b.dataset.say,{raw:b.dataset.raw==='1'})},true);
+addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.spk[data-say]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();say(b.dataset.say)}},true);
 
 /* ---------- pixel sprites ---------- */
 const SPR={
@@ -349,7 +404,7 @@ const AREAS=[
   bg:'#040a10',floor:['#28303a',['#323c48','#1f262e','#3a4655','#5a7080']],wall:['#56606b',['#646f7b','#4a535d'],'#3f4750','#8a96a3'],ore:['#7ff0ff','#ffffff'],glowOre:1,liq:['#3f8fbf','#5aa8d8','#d0f0ff'],amb:'glints',vig:'4,10,16',decor:['#bff8ff','#ffffff']}];
 const areaOf=id=>AREAS.find(a=>a.id===id)||AREAS[0];
 const areasOpen=p=>Math.min(AREAS.length,1+Math.max(0,(p.stage||1)-1)+(p.rescues||0));
-function areaMap(mode,a){const i=AREAS.indexOf(a);let m=MAPS[mode].slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0)m=addPools(m,i);return m}
+function areaMap(mode,a,mi=0){const i=AREAS.indexOf(a);let m=(MAPSET[mode][mi]||MAPSET[mode][0]).slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0)m=addPools(m,i);return m}
 function addPools(m,seed){const g=m.map(r=>[...r]),H=g.length,W=g[0].length;let sx,sy;g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){sx=x;sy=y}}));
  const ok=()=>{const seen=new Set([sx+','+sy]),q=[[sx,sy]];while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||'#t~'.includes(c)||seen.has(k))continue;seen.add(k);q.push([X,Y])}}
   return g.every((r,y)=>r.every((c,x)=>'#t~'.includes(c)||seen.has(x+','+y)))};
@@ -392,7 +447,7 @@ const gems=(n,cross=0)=>'<span class="gems">'+Array.from({length:n},(_,i)=>`<i c
 const OP=s=>`<b class="op">${s}</b>`;
 const fmtT=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
 function clock(h,m){const ha=((h%12)+m/60)*30,ma=m*6,rad=a=>a*Math.PI/180;const hand=(a,l,w,c)=>`<line x1="60" y1="60" x2="${(60+l*Math.sin(rad(a))).toFixed(1)}" y2="${(60-l*Math.cos(rad(a))).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;let n='';for(let i=1;i<=12;i++)n+=`<text x="${(60+44*Math.sin(rad(i*30))).toFixed(1)}" y="${(65-44*Math.cos(rad(i*30))).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#2a2131" font-family="Nunito,sans-serif">${i}</text>`;return `<svg viewBox="0 0 120 120" width="170" height="170"><circle cx="60" cy="60" r="56" fill="#fff8e6" stroke="#ffcf3f" stroke-width="6"/>${n}${hand(ha,26,7,'#2a2131')}${hand(ma,42,4,'#e8579a')}<circle cx="60" cy="60" r="4" fill="#2a2131"/></svg>`}
-function poly(s){const pts=Array.from({length:s},(_,i)=>{const a=i*2*Math.PI/s-Math.PI/2;return `${(60+48*Math.cos(a)).toFixed(1)},${(60+48*Math.sin(a)).toFixed(1)}`}).join(' ');return `<svg viewBox="0 0 120 120" width="150" height="150"><polygon points="${pts}" fill="#4fe3e0" stroke="#ffcf3f" stroke-width="5" stroke-linejoin="round"/></svg>`}
+function poly(s){const pts=Array.from({length:s},(_,i)=>{const a=i*2*Math.PI/s-Math.PI/2+(s===4?Math.PI/4:0);return `${(60+48*Math.cos(a)).toFixed(1)},${(60+48*Math.sin(a)).toFixed(1)}`}).join(' ');return `<svg viewBox="0 0 120 120" width="150" height="150"><polygon points="${pts}" fill="#4fe3e0" stroke="#ffcf3f" stroke-width="5" stroke-linejoin="round"/></svg>`}
 const fbar=(n,d)=>`<span class="fb">${Array.from({length:d},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
 const SHAPES={3:'triangle',4:'square',5:'pentagon',6:'hexagon',8:'octagon'};
 function fill(set,make,n=4){let g=0;while(set.size<n&&g++<60)set.add(make());return shuf([...set])}
@@ -411,13 +466,13 @@ const CATS={
  missing:{n:'Missing numbers',d:'4 + ? = 10',make(s){const c=R(3,s.max),a=R(1,c-1);return{q:`${a} + ? = ${c}`,answer:c-a,vis:s.pics&&c<=20?gems(a)+OP('+ ? =')+gems(c):'',steps:c<=20?[`You start with ${a}. You need to get to ${c}.`,`Count up from ${a}, putting up one finger for each number, until you say ${c}.`,`How many fingers are up? That's the missing number!`]:[`Think: what do I add to ${a} to make ${c}?`,`It's the same as ${c} − ${a}.`,`Subtract ones first, then tens. What do you get?`]}}},
  compare:{n:'Comparing numbers',d:'Which is bigger?',make(s){const a=R(0,s.max);let b=R(0,s.max);while(b===a)b=R(0,s.max);return{q:'Which number is bigger?',answer:Math.max(a,b),choices:[a,b].map(String),force:1,vis:s.pics&&Math.max(a,b)<=20?`<div>${gems(a)}</div>${OP('or')}<div>${gems(b)}</div>`:'',steps:Math.max(a,b)<=20?[`Say the two numbers out loud: ${a} and ${b}.`,`Count from 1. Which number do you say later?`,`The number you say later is the bigger one!`]:[`Count the digits. More digits means a bigger number.`,`Same number of digits? Compare the first digit on the left.`,`If those match, compare the next digit. Which is bigger?`]}}},
  place:{n:'Tens and ones',d:'Place value',make(s){if(s.max>=1000&&Math.random()<.5){const n=R(100,999),pl=pick(['hundreds','tens','ones']),dg={hundreds:Math.floor(n/100),tens:Math.floor(n/10)%10,ones:n%10}[pl];return{q:`What digit is in the ${pl} place of ${n}?`,answer:dg,steps:[`A 3-digit number has hundreds, tens and ones.`,`From left to right: hundreds, then tens, then ones.`,`Point to the ${pl} spot in ${n}. What digit is there?`]}}const n=R(11,99),t=Math.floor(n/10),o=n%10,v=s.pics?`<span class="pv">${'<i class="rod"></i>'.repeat(t)}${'<i class="one"></i>'.repeat(o)}</span>`:'';return Math.random()<.5?{q:`How many tens are in ${n}?`,answer:t,vis:v,steps:[`${n} has two digits.`,`The left digit is the tens. The right digit is the ones.`,s.pics?`Count the tall yellow sticks. Each one is a ten!`:`What is the left digit of ${n}?`]}:{q:`${t} tens and ${o} ones make what number?`,answer:n,vis:v,steps:[`Each ten is a stick of 10.`,`Count the tens by 10s: 10${t>2?', 20':''}... Stop after ${t} tens.`,`Now count on ${o} more ones. What number did you reach?`]}}},
- mult:{n:'Multiplication',d:'4 × 6',make(s){const T=s.times,a=R(1,T),b=R(2,T);return{q:`${a} × ${b} = ?`,answer:a*b,vis:s.pics&&a*b<=50?`<span class="arr" style="--c:${b}">${'<i></i>'.repeat(a*b)}</span>`:'',steps:a===1?[`${a} × ${b} means 1 group of ${b}.`,`One group of something is just that thing!`,`So what is 1 × ${b}?`]:[`${a} × ${b} means ${a} groups of ${b}.`,`Skip count by ${b}, one jump for each group: ${b}${a>2?', '+2*b:''}...`,`Keep jumping until you've made ${a} jumps. Where did you land?`]}}},
+ mult:{n:'Multiplication',d:'4 × 6',make(s){const T=s.times,[a,b]=s._fact?shuf(s._fact.slice()):[R(1,T),R(2,T)];return{q:`${a} × ${b} = ?`,answer:a*b,vis:s.pics&&a*b<=50?`<span class="arr" style="--c:${b}">${'<i></i>'.repeat(a*b)}</span>`:'',steps:a===1?[`${a} × ${b} means 1 group of ${b}.`,`One group of something is just that thing!`,`So what is 1 × ${b}?`]:[`${a} × ${b} means ${a} groups of ${b}.`,`Skip count by ${b}, one jump for each group: ${b}${a>2?', '+2*b:''}...`,`Keep jumping until you've made ${a} jumps. Where did you land?`]}}},
  div:{n:'Division',d:'24 ÷ 6',make(s){const b=R(2,s.times),a=R(1,s.times),n=a*b;return{q:`${n} ÷ ${b} = ?`,answer:a,steps:[`${n} ÷ ${b} asks: how many groups of ${b} fit into ${n}?`,`Skip count by ${b} and keep track of your jumps: ${b}, ${2*b}...`,`Stop when you reach ${n}. How many jumps did you make?`]}}},
  story:{n:'Story problems',d:'Word problems',make(s,H){const ops=['add','sub'];if(s.cats.mult)ops.push('mult','mult');if(s.cats.div)ops.push('div');const op=pick(ops),sm=s.max<=20;let a,b,q,ans,steps,vis='';
-  if(op==='add'){a=sm?R(2,9):R(12,Math.min(s.max,99));b=sm?R(1,9):R(5,Math.min(s.max,99));ans=a+b;
+  if(op==='add'){const hi=Math.min(9,s.max-1);a=sm?R(2,Math.max(2,hi)):R(12,Math.min(s.max,99));b=sm?R(1,Math.max(1,Math.min(9,s.max-a))):R(5,Math.min(s.max,99));ans=a+b;
    q=sm?pick([`${H} has ${a} gems. ${H} finds ${b} more. How many gems now?`,`${a} bats sleep. ${b} more bats come. How many bats now?`,`Crystal eats ${a} berries. Then she eats ${b} more. How many did she eat?`]):pick([`${H} found ${a} gems, then found ${b} more. How many gems does ${H} have now?`,`${a} bats are sleeping. Then ${b} more bats fly in. How many bats are there now?`,`Crystal the hedgehog ate ${a} berries for breakfast and ${b} berries for lunch. How many berries did she eat in all?`]);
    steps=[`Find the two numbers in the story: ${a} and ${b}.`,`We are getting MORE, so we add.`,`What is ${a} + ${b}?${sm&&s.pics?' Count all the gems!':''}`];if(s.pics&&sm)vis=gems(a)+OP('+')+gems(b)}
-  else if(op==='sub'){a=sm?R(5,18):R(30,Math.min(s.max,200));b=R(1,a-1);if(sm)b=R(1,Math.min(9,a-1));ans=a-b;
+  else if(op==='sub'){a=sm?R(5,Math.min(18,s.max)):R(30,Math.min(s.max,200));b=R(1,a-1);if(sm)b=R(1,Math.min(9,a-1));ans=a-b;
    q=sm?pick([`${H} has ${a} gems. ${H} uses ${b}. How many are left?`,`There are ${a} eggs. ${b} eggs hatch. How many eggs are left?`,`${a} bats sleep. ${b} fly away. How many bats are left?`]):pick([`${H} had ${a} gems and used ${b} to craft a pickaxe. How many gems are left?`,`There were ${a} mushrooms. A silly monster ate ${b} of them. How many mushrooms are left?`,`${a} torches lit the cave. ${b} blew out. How many are still lit?`]);
    steps=[`Find the two numbers in the story: ${a} and ${b}.`,`Some go AWAY, so we take away.`,`What is ${a} − ${b}?${sm&&s.pics?' Count the gems that are not crossed out!':''}`];if(s.pics&&sm)vis=gems(a,b)}
   else if(op==='mult'){a=R(2,s.times);b=R(2,Math.min(10,s.times));ans=a*b;q=pick([`${H} opened ${a} chests. Each chest had ${b} gems. How many gems in all?`,`There are ${a} rows of torches with ${b} torches in each row. How many torches?`]);steps=[`Find the numbers: ${a} groups, with ${b} in each group.`,`The same number in every group means we multiply.`,`What is ${a} × ${b}? Skip count by ${b}!`]}
@@ -425,11 +480,21 @@ const CATS={
   return{q,answer:ans,vis,steps,long:1}}},
  shapes:{n:'Shapes',d:'Count the sides',make(s){const n=pick([3,4,5,6,8]);if(s.max>20&&Math.random()<.5)return{q:'What is this shape called?',answer:SHAPES[n],choices:shuf(Object.values(SHAPES).filter(x=>x!==SHAPES[n])).slice(0,3).concat(SHAPES[n]).sort(()=>Math.random()-.5),force:1,vis:poly(n),steps:[`First count the straight sides.`,`Triangle = 3, square = 4, pentagon = 5.`,`Hexagon = 6, octagon = 8. Which one matches?`]};return{q:'How many sides does this shape have?',answer:n,vis:poly(n),steps:[`Put your finger on one corner of the shape.`,`Slide along each straight side and count: 1, 2, 3...`,`Stop when you get back to where you started. How many sides?`]}}},
  time:{n:'Telling time',d:'Read the clock',make(s){const mins=s.max<=20?[0,30]:s.max<=100?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];const h=R(1,12),m=pick(mins),a=fmtT(h,m);return{q:'What time does the clock show?',answer:a,force:1,vis:clock(h,m),choices:fill(new Set([a,fmtT(h===1?12:h-1,m),fmtT(h,(m+30)%60)]),()=>fmtT(R(1,12),pick(mins))),steps:[`Find the short dark hand. It points to the hour.${m>=30?' If it is between two numbers, use the smaller one.':''}`,`Find the long pink hand. It shows the minutes.`,m===0?'Long hand straight up at 12 means :00.':m===30?'Long hand straight down at 6 means :30.':'For the long hand, count by 5s from the 12 to where it points.']}}},
- frac:{n:'Fractions',d:'Parts of a whole',make(s){const ds=s.max<=100?[2,3,4]:[2,3,4,6,8];if(s.max>=1000&&Math.random()<.35){let d1=pick(ds),d2=pick(ds);while(d2===d1)d2=pick(ds);return{q:'Which fraction is bigger?',answer:`1/${Math.min(d1,d2)}`,choices:[`1/${d1}`,`1/${d2}`],force:1,vis:`<div>${fbar(1,d1)}</div><div>${fbar(1,d2)}</div>`,steps:[`Look at the two bars. Each has one pink piece.`,`Which pink piece is longer?`,`Fewer pieces means each piece is bigger!`]}}const d=pick(ds),n=R(1,d-1),a=`${n}/${d}`;return{q:'What fraction of the bar is colored?',answer:a,force:1,vis:fbar(n,d),choices:fill(new Set([a,`${d-n}/${d}`,`${n}/${d+1}`]),()=>{const y=pick([2,3,4,5,6,8]);return `${R(1,y-1)}/${y}`}),steps:[`Count the pink parts. That's the TOP number.`,`Count ALL the parts. That's the BOTTOM number.`,`Put them together: pink parts / all parts.`]}}},
+ frac:{n:'Fractions',d:'Parts of a whole',make(s){const ds=s.max<=100?[2,3,4]:[2,3,4,6,8];if(s.max>=1000&&Math.random()<.35){let d1=pick(ds),d2=pick(ds);while(d2===d1)d2=pick(ds);return{q:'Which fraction is bigger?',answer:`1/${Math.min(d1,d2)}`,choices:[`1/${d1}`,`1/${d2}`],force:1,vis:`<div>${fbar(1,d1)}</div><div>${fbar(1,d2)}</div>`,steps:[`Look at the two bars. Each has one pink piece.`,`Which pink piece is longer?`,`Fewer pieces means each piece is bigger!`]}}const d=pick(ds),n=R(1,d-1),a=`${n}/${d}`;const fv=x=>{const [t,b]=x.split('/').map(Number);return t/b},cs=[a],addc=x=>{if(!cs.some(c=>Math.abs(fv(c)-fv(x))<1e-9))cs.push(x)};[`${d-n}/${d}`,`${n}/${d+1}`].forEach(addc);let g=0;while(cs.length<4&&g++<80){const y=pick([2,3,4,5,6,8]);addc(`${R(1,y-1)}/${y}`)}return{q:'What fraction of the bar is colored?',answer:a,force:1,vis:fbar(n,d),choices:shuf(cs),steps:[`Count the pink parts. That's the TOP number.`,`Count ALL the parts. That's the BOTTOM number.`,`Put them together: pink parts / all parts.`]}}},
  area:{n:'Area and perimeter',d:'Squares and sides',make(s){const w=R(2,6),h=R(2,5),v=`<span class="grid" style="--c:${w}">${'<i></i>'.repeat(w*h)}</span>`;return Math.random()<.6?{q:'What is the area? (How many squares?)',answer:w*h,vis:v,steps:[`Count the squares in the top row.`,`Count how many rows there are.`,`Multiply: rows × squares in a row. (Or count them all!)`]}:{q:`What is the perimeter? The sides are ${w} and ${h} long.`,answer:2*(w+h),vis:v,steps:[`Perimeter means the distance all the way around.`,`The top and bottom are ${w} each. The two sides are ${h} each.`,`Add all four sides: ${w} + ${h} + ${w} + ${h}.`]}}}
 };
 function numChoices(ans){const n=+ans,set=new Set([n]),ds=shuf(n>=20?[1,2,10,-1,-2,-10,5,-5]:[1,2,-1,-2,3,-3,4]);for(const d of ds){if(set.size>=4)break;if(n+d>=0)set.add(n+d)}return shuf([...set]).map(String)}
-function gen(s,H){const ks=Object.keys(CATS).filter(k=>s.cats[k]);const k=ks.length?pick(ks):'add';const p=CATS[k].make(s,H);p.cat=k;p.answer=String(p.answer);if(!p.choices)p.choices=numChoices(p.answer);p.choices=p.choices.map(String);return p}
+let missRun=0;
+/* adaptive picking: more of what's shaky, some review, an easy win after two misses in a row; the grown-up settings stay the limits */
+function catWeight(p,k){const ks=Object.keys(p.skills).filter(id=>id==='m.'+k||id.startsWith('m.'+k+'.'));if(!ks.length)return 2;const W={help:3,learning:2.5,practicing:1.2,strong:.5};
+ return ks.reduce((t,id)=>{const v=skillView(p.skills[id]);return t+(v.due?2:W[v.cls])},0)/ks.length}
+function adapt(s,ks){const p=cur&&P();if(!p||!p.learn||p.learn.adaptive===false||!ks.length)return {k:ks.length?pick(ks):'add',s};
+ let k;if(missRun>=2){k=ks.slice().sort((a,b)=>catWeight(p,a)-catWeight(p,b))[0]}else{const ws=ks.map(x=>catWeight(p,x)),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot;k=ks[ks.length-1];for(let i=0;i<ks.length;i++){r-=ws[i];if(r<=0){k=ks[i];break}}}
+ let s2=s;const B=[10,20,100,1000];
+ if(['add','sub','missing'].includes(k)){const bi=B.indexOf(s.max),id=`m.${k}.${s.max}`,sk=p.skills[id];if(bi>0&&(missRun>=2||(sk&&skillView(sk).cls==='help'&&Math.random()<.35)))s2=Object.assign({},s,{max:B[bi-1]})}
+ if(k==='mult'){const miss=[];Object.keys(p.skills).filter(id=>id.startsWith('m.mult.')).forEach(id=>Object.keys(p.skills[id].miss||{}).forEach(f=>{const [a,b]=f.split('×').map(Number);if(b<=s.times)miss.push([a,b])}));if(miss.length&&Math.random()<.4&&missRun<2)s2=Object.assign({},s,{_fact:pick(miss)})}
+ return {k,s:s2}}
+function gen(s,H,force){const ks=Object.keys(CATS).filter(k=>s.cats[k]);let k;if(force&&CATS[force])k=force;else{const a=adapt(s,ks);k=a.k;s=a.s}const p=CATS[k].make(s,H);p.cat=k;p.answer=String(p.answer);if(!p.choices)p.choices=numChoices(p.answer);p.choices=p.choices.map(String);return p}
 
 /* ---------- save data (v2, migrates v1) ---------- */
 const PRESETS={
@@ -439,34 +504,86 @@ const PRESETS={
  g4:{n:'4th grade',cats:['mult','div','missing','place','story','frac','area'],max:1000,times:12,style:'type',pics:false}};
 const applyPreset=(st,k)=>{const p=PRESETS[k];st.cats=Object.fromEntries(Object.keys(CATS).map(c=>[c,p.cats.includes(c)]));st.max=p.max;st.times=p.times;st.style=p.style;st.pics=p.pics};
 function newProfile(name,pre){const st={};applyPreset(st,pre);return fixProfile({name,settings:st})}
-function fixPet(t){const d=petDef(t.id)||PETS[0];t.id=d.id;if(t.lv==null){t.lv=1;t.xp=0;t.moves=1;t.power=Math.max(0,(t.pw||d.pw)-d.pw)}t.xp=t.xp||0;t.moves=Math.min(3,Math.max(1,t.moves||1));t.power=t.power||0;t.on=!!t.on;return t}
+function fixPet(t){const d=petDef(t.id);if(!d){t.unknown=true;return t}delete t.unknown;if(t.lv==null){t.lv=1;t.xp=0;t.moves=1;t.power=Math.max(0,(t.pw||d.pw)-d.pw)}t.xp=t.xp||0;t.moves=Math.min(3,Math.max(1,t.moves||1));t.power=t.power||0;t.on=!!t.on;return t}
+/* save schema: every step is a small migration that runs once, in order. Never delete or rename a saved field. */
+const SCHEMA=5;
+const MIGR={
+ 4:p=>{p.gift1=true;p.gift2=true},  /* the one-time fresh-start gift (2026-12-20) is over: never re-run it on old saves */
+ 5:p=>{p.learn=p.learn||{};p.skills=p.skills||{}}  /* Learning settings and the skill tracker (v3.6) */
+};
 function fixProfile(p){const D={hero:null,gems:0,eggs:0,rareEggs:0,level:1,xp:0,power:0,hpBonus:0,moves:['bonk'],team:[],items:{sword:0,armor:0,pick:0},rescues:0,stage:1,stats:{},ench:{},adv:{}};
  for(const k in D)if(p[k]==null)p[k]=JSON.parse(JSON.stringify(D[k]));
- p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(t.on&&on<2)on++;else t.on=false});
- if(!p.settings)applyPreset(p.settings={},'g1');Object.keys(CATS).forEach(k=>{if(p.settings.cats[k]==null)p.settings.cats[k]=false});p.ver=3;return p}
-const KEY='maxellie.craft.v2',OLD='maxellie.craft.v1';
-let DB=null;
-try{const s=localStorage.getItem(KEY);if(s)DB=JSON.parse(s)}catch(e){}
-if(!DB){try{const o=localStorage.getItem(OLD);if(o)DB=JSON.parse(o)}catch(e){}}
-if(!DB||!DB.order||!DB.order.length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
-DB.order=DB.order.filter(id=>DB.profiles[id]);Object.values(DB.profiles).forEach(fixProfile);DB.ver=2;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};save();
+ if(p.hero&&!HEROES[p.hero])p.hero=null;
+ p.items=Object.assign({sword:0,armor:0,pick:0},p.items);for(const k in p.ench){const e=p.ench[k];if(e&&typeof e.id==='string')p.ench[k]={[e.id]:e.lv||1};else if(!e||typeof e!=='object')delete p.ench[k]}p.team=p.team.map(fixPet);let on=0;p.team.forEach(t=>{if(!t.unknown&&t.on&&on<2)on++;else t.on=false});
+ if(!p.settings||typeof p.settings!=='object')applyPreset(p.settings={},'g1');const sd={};applyPreset(sd,'g1');for(const k of ['max','times','style','pics'])if(p.settings[k]==null)p.settings[k]=sd[k];if(!p.settings.cats||typeof p.settings.cats!=='object')p.settings.cats=sd.cats;Object.keys(CATS).forEach(k=>{if(p.settings.cats[k]==null)p.settings.cats[k]=false});
+ let v=p.schema||3;while(v<SCHEMA){v++;MIGR[v]&&MIGR[v](p)}p.schema=SCHEMA;
+ p.learn=Object.assign({readAloud:true,autoRead:true,adaptive:true,mix:null,reading:{on:true,placed:false,level:null}},p.learn||{});if(!p.skills||typeof p.skills!=='object')p.skills={};p.ver=3;return p}
+const myTeam=p=>p.team.filter(t=>!t.unknown);
+const KEY='maxellie.craft.v2',OLD='maxellie.craft.v1',SNAP='maxellie.craft.snap.',UNDO='maxellie.craft.undo';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let DB=null,bootMsg='';
+function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+ if(raw){try{const d=JSON.parse(raw);if(d&&d.profiles&&typeof d.profiles==='object')return d;throw 0}catch(e){
+  /* never throw away a save we can't read: park it under a rescue key first */
+  try{localStorage.setItem('maxellie.craft.broken.'+Date.now(),raw)}catch(e2){}
+  bootMsg='broken';
+  for(const k of snapKeys()){try{const d=JSON.parse(localStorage.getItem(k));if(d&&d.profiles){bootMsg='snap';return d}}catch(e3){}}}}
+ try{const o=localStorage.getItem(OLD);if(o){const d=JSON.parse(o);if(d&&d.profiles)return d}}catch(e){}
+ return null}
+function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
+DB=readDB();
+/* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
+const APPVER='3.9',PRE='maxellie.craft.pre.';
+let preRaw=null;
+if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
+DB.order=(DB.order||[]).filter(id=>DB.profiles[id]);Object.keys(DB.profiles).forEach(id=>{if(!DB.order.includes(id))DB.order.push(id)});
+Object.values(DB.profiles).forEach(fixProfile);DB.ver=2;DB.schema=SCHEMA;DB.appVer=APPVER;
+let saveStamp=Date.now();
+let stale=false;
+const save=()=>{if(stale)return;try{saveStamp=Date.now();DB.stamp=saveStamp;const j=JSON.stringify(DB);localStorage.setItem(KEY,j);
+ /* one snapshot per day, keep the newest 3 */
+ const k=SNAP+today();if(!localStorage.getItem(k)){localStorage.setItem(k,j);snapKeys().slice(7).forEach(x=>localStorage.removeItem(x))}}catch(e){}autoFile()};
+/* two tabs: the other tab's save wins, and this tab stops saving so it can't overwrite it */
+addEventListener('storage',e=>{if(e.key!==KEY||stale)return;stale=true;try{const m=document.querySelector('#modal');m.innerHTML='<div class="mc"><h2>The game is open in another tab</h2><p>Progress was saved in another tab or window. Load the newest progress here so nothing gets lost.</p><div class="mrow"><button class="btn go" id="stl">Load newest progress</button></div></div>';m.classList.remove('hide');modalOpen=true;document.querySelector('#stl').onclick=()=>location.reload()}catch(x){location.reload()}});
+/* ---------- backup files in a folder on the Mac (Chrome's File System Access) ---------- */
+const BK={dir:null,perm:'none',last:{}};
+const idb=(fn)=>new Promise((res,rej)=>{try{const r=indexedDB.open('maxellie.craft',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{const db=r.result,tx=db.transaction('kv','readwrite'),st=tx.objectStore('kv');const q=fn(st);tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const hasFS=()=>!!window.showDirectoryPicker;
+async function bkLoad(){if(!hasFS())return;try{BK.dir=await idb(st=>st.get('dir'));if(BK.dir)BK.perm=await BK.dir.queryPermission({mode:'readwrite'})}catch(e){}}
+async function bkAsk(){/* needs a click; Chrome offers "Allow on every visit" */if(!BK.dir||BK.perm==='granted')return;try{BK.perm=await BK.dir.requestPermission({mode:'readwrite'});if(BK.perm==='granted')autoFile(true)}catch(e){}}
+async function bkPick(){if(!hasFS())return false;try{const d=await showDirectoryPicker({id:'mec-backups',mode:'readwrite',startIn:'documents'});await idb(st=>st.put(d,'dir'));BK.dir=d;BK.perm='granted';await autoFile(true);return true}catch(e){return false}}
+const fileJSON=p=>JSON.stringify({app:'MaxEllieCraft',ver:2,schema:SCHEMA,appVer:APPVER,saved:new Date().toString(),profile:p},null,1);
+let bkTimer=0;
+function autoFile(now){if(!BK.dir||BK.perm!=='granted')return;clearTimeout(bkTimer);bkTimer=setTimeout(writeBackups,now?0:4000)}
+async function writeBackups(){if(!BK.dir||BK.perm!=='granted')return;const d=today();
+ if(preRaw){try{for(const p of Object.values(preRaw.db.profiles||{})){const f=await BK.dir.getFileHandle(`${p.name} backup before update ${APPVER} (was ${preRaw.from}) ${d}.json`,{create:true}),w=await f.createWritable();await w.write(JSON.stringify({app:'MaxEllieCraft',ver:2,saved:new Date().toString(),profile:p},null,1));await w.close()}preRaw=null}catch(e){}}
+ for(const id of DB.order){const p=DB.profiles[id];if(!p)continue;const j=fileJSON(p);if(BK.last[id]===j)continue;
+  try{const f=await BK.dir.getFileHandle(`${p.name} backup ${d}.json`,{create:true}),w=await f.createWritable();await w.write(j);await w.close();BK.last[id]=j}catch(e){BK.perm='error';return}}
+ try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()))}catch(e){}}
+bkLoad().then(()=>{if(BK.perm==='granted'){autoFile(true);/* first backup file of a new version, before anything changes */}});
+addEventListener('pointerdown',()=>{if(BK.dir&&BK.perm==='prompt')bkAsk()},{capture:true});
+save();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+/* undo for restores and loads: keeps the replaced player for a day */
+function keepUndo(id){try{localStorage.setItem(UNDO,JSON.stringify({id,at:Date.now(),profile:DB.profiles[id]||null,inOrder:DB.order.includes(id)}))}catch(e){}}
+function getUndo(){try{const u=JSON.parse(localStorage.getItem(UNDO));if(u&&Date.now()-u.at<864e5)return u}catch(e){}return null}
 let cur=null;const P=()=>DB.profiles[cur];
 const need=l=>40+l*20+(l>10?(l-10)*15:0),petNeed=l=>30+l*15;
 const maxHp=p=>30+p.level*5+p.items.armor*10+p.hpBonus,petHp=t=>18+t.lv*5;
 const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25));
 const swordPw=p=>6+4*p.items.sword,swordDmg=p=>dmgOf(p,swordPw(p))+2*enchLv(p,'sword','fire');
-const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.08));
+const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.12));
 const moveName=id=>id==='special'?HEROES[P().hero].special:id==='sword'?`${TIERS[P().items.sword-1]||''} Sword Strike`.trim():MOVES[id].n;
 const heroImg=(p,cls)=>p.hero?img(p.hero,null,cls):`<span class="ini">${esc(p.name[0]||'?')}</span>`;
 const eggBonus=p=>.1*enchLv(p,'pick','eggs');
 
-function hud(){const p=cur&&P();$('#hud').innerHTML=p?`<span class="chip">${heroImg(p,'')}${esc(p.name)} · Lv ${p.level}</span><span class="chip">${img('gem')}${p.gems}</span><span class="chip">${img('egg')}${p.eggs}</span>`:''}
+function hud(){const p=cur&&P();$('#hud').innerHTML=p?`<span class="chip">${heroImg(p,'')}${esc(p.name)} · Lv ${p.level}</span><span class="chip">${img('gem')}${p.gems}</span><span class="chip">${img('egg')}${p.eggs}</span><button class="chip say" id="rdt" aria-pressed="${p.learn.readAloud!==false}" title="Read-aloud on or off">${SPK}${p.learn.readAloud!==false?'On':'Off'}</button>`:'';const r=$('#rdt');if(r)r.onclick=()=>{const q=P().learn;q.readAloud=q.readAloud===false;save();hush();if(SCREENS[scrName])show(scrName,...lastArgs);else hud()}}
 
 /* ---------- modal + asking ---------- */
 let modalOpen=false,LQ=[];
-function modal(html){mod.innerHTML=`<div class="mc">${html}</div>`;mod.classList.remove('hide');modalOpen=true;setTimeout(()=>{const f=mod.querySelector('input,.cb,.btn');f&&f.focus()},30)}
-function closeModal(){mod.classList.add('hide');mod.innerHTML='';modalOpen=false}
+function modal(html,o={}){const t=o.say!=null?o.say:plain(html);mod.innerHTML=`<div class="mc">${t?spk(t,'top'):''}${html}</div>`;mod.classList.remove('hide');modalOpen=true;setTimeout(()=>{const f=mod.querySelector('input,.cb,.btn');f&&f.focus()},30)}
+function closeModal(){hush();mod.classList.add('hide');mod.innerHTML='';modalOpen=false}
 function addXP(n){const p=P();p.xp+=n;while(p.xp>=need(p.level)){p.xp-=need(p.level);p.level++;LQ.push({k:'h',lv:p.level})}save();hud()}
 function addPetXP(i,n){const t=P().team[i];if(!t)return;t.xp+=n;while(t.xp>=petNeed(t.lv)){t.xp-=petNeed(t.lv);t.lv++;LQ.push({k:'p',i,lv:t.lv})}save()}
 function afterLv(then){const e=LQ.shift();if(!e)return then();const p=P();
@@ -480,51 +597,277 @@ function afterLv(then){const e=LQ.shift();if(!e)return then();const p=P();
   if(nm)$('#l1').onclick=()=>{t.moves++;save();closeModal();afterLv(then)};
   $('#l2').onclick=()=>{t.power++;save();closeModal();afterLv(then)}}}
 function stat(cat,ok){const s=P().stats;s[cat]=s[cat]||[0,0];s[cat][1]++;if(ok)s[cat][0]++;save()}
+/* ---------- skill tracker: last 20 answers per skill, a state, and review dates ---------- */
+const dayN=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const REVIEW=[1,3,7,14];
+function skillOf(q){if(q.skill)return q.skill;const c=q.cat,n=(String(q.q).match(/\d+/g)||[]).map(Number),top=Math.max(0,...n,+q.answer||0);
+ if(c==='add'||c==='sub'||c==='missing'||c==='compare')return `m.${c}.${top<=10?10:top<=20?20:top<=100?100:1000}`;
+ if(c==='mult'&&n.length>=2)return `m.mult.${Math.max(n[0],n[1])}`;
+ if(c==='div'&&n.length>=2)return `m.div.${n[1]}`;
+ return 'm.'+c}
+function factOf(q){const n=(String(q.q).match(/\d+/g)||[]).map(Number);if(q.cat==='mult'&&n.length>=2)return `${Math.min(n[0],n[1])}×${Math.max(n[0],n[1])}`;if(q.cat==='div'&&n.length>=2)return `${n[0]}÷${n[1]}`;if((q.cat==='add'||q.cat==='sub')&&n.length>=2&&+q.answer<=20)return q.q.replace(' = ?','');return null}
+function errOf(q,v){if(q.err&&q.err[v])return q.err[v];const a=+q.answer,b=+v;if(isNaN(a)||isNaN(b))return 'other';const d=Math.abs(a-b);
+ if(d===1)return 'off by one';if(d===10||d===100)return 'place value slip';if(q.cat==='mult'){const n=(String(q.q).match(/\d+/g)||[]).map(Number);if(n.some(k=>k>1&&b%k===0))return 'skip counting slip'}if(q.cat==='sub'&&n2(q)&&b===n2(q)[0]+n2(q)[1])return 'added instead of subtracting';return 'other'}
+const n2=q=>{const n=(String(q.q).match(/\d+/g)||[]).map(Number);return n.length>=2?n:null};
+const ERRN={'off by one':'Off by one (often counts the start number)','place value slip':'Mixes up tens and ones','skip counting slip':'Slips when skip counting','added instead of subtracting':'Adds when it should take away','other':'Other mistakes'};
+function track(q,ok,hints,secs,v,e6){const p=P(),id=skillOf(q),cat=q.cat;let k=p.skills[id];
+ if(!k){const old=p.stats[cat];k=p.skills[id]={log:[],state:old&&old[1]>=10&&old[0]/old[1]>=.85?'practicing':'learning'}}
+ const err=ok?'':(e6||errOf(q,v));missRun=ok?0:missRun+1;k.log.push([ok?1:0,hints||0,Math.round(secs),dayN(),err]);if(k.log.length>20)k.log.shift();
+ const f=factOf(q);if(f){k.miss=k.miss||{};if(!ok)k.miss[f]=(k.miss[f]||0)+2;else if(k.miss[f]){k.miss[f]--;if(k.miss[f]<=0)delete k.miss[f]}}
+ const L=k.log,last=n=>L.slice(-n),firsts=n=>last(n).filter(x=>x[0]).length,days=n=>new Set(last(n).map(x=>x[3])).size,t=dayN();
+ if(k.state==='learning'){if(L.length>=10&&firsts(10)>=8&&days(10)>=2)k.state='practicing'}
+ else if(k.state==='practicing'){if(L.length>=5&&firsts(5)<=2)k.state='learning';else if(L.length>=15&&firsts(15)>=13&&days(15)>=3){k.state='strong';k.step=0;k.due=t+REVIEW[0]}}
+ else if(k.state==='strong'&&t>=(k.due||0)){if(ok){k.step=Math.min(REVIEW.length-1,(k.step||0)+1);k.due=t+REVIEW[k.step]}else{k.state='practicing';delete k.due}}
+ save()}
+const SKN=id=>{const [d,c,x]=id.split('.');if(d==='m'){const nm={add:'Adding',sub:'Taking away',missing:'Missing numbers',compare:'Comparing numbers'}[c];if(nm)return `${nm} within ${x}`;if(c==='mult')return `${x} times table`;if(c==='div')return `Dividing by ${x}`;return CATS[c]?CATS[c].n:id}return (window.RSK&&RSK[id]&&RSK[id].n)||({'r.sent':'Reading sentences','r.heart':'Heart words (said, was, the)'})[id]||id};
+function progressHtml(p){const ids=Object.keys(p.skills).filter(id=>p.skills[id].log.length);
+ const order={help:0,learning:1,practicing:2,strong:3};
+ const rows=ids.map(id=>({id,k:p.skills[id],v:skillView(p.skills[id])})).sort((a,b)=>a.id[0]!==b.id[0]?(a.id<b.id?-1:1):order[a.v.cls]-order[b.v.cls]);
+ const errs={};ids.forEach(id=>p.skills[id].log.forEach(x=>{if(x[4])errs[x[4]]=(errs[x[4]]||0)+1}));const top=Object.entries(errs).filter(([e])=>e!=='other').sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const miss=[];ids.forEach(id=>{const m=p.skills[id].miss||{};Object.entries(m).forEach(([f,c])=>miss.push([f,c]))});miss.sort((a,b)=>b[1]-a[1]);
+ const old=Object.keys(CATS).filter(k=>p.stats[k]);
+ const sec=(title,list)=>list.length?`<h3>${title}</h3>${list.map(r=>`<div class="skill"><span>${esc(SKN(r.id))}</span><span class="st ${r.v.cls}">${r.v.label}</span><span class="why dim2">${r.v.r} of last ${r.v.n} right on the first try${r.v.due?' · review due':''}</span></div>`).join('')}`:'';
+ return (rows.length?sec('Reading skills',rows.filter(r=>r.id[0]==='r'))+sec('Math skills',rows.filter(r=>r.id[0]==='m')):'<p class="dim2">Skills show up here as '+esc(p.name)+' plays.</p>')
+  +(top.length?`<h3>Mistakes to watch</h3><ul>${top.map(([e,c])=>`<li>${esc(ERRN[e]||e)} <span class="dim2">(${c} times lately)</span></li>`).join('')}</ul>`:'')
+  +(miss.length?`<h3>Facts to practice</h3><p>${miss.slice(0,8).map(x=>esc(x[0])).join(' · ')}</p>`:'')
+  +(old.length?`<h3>All-time first tries</h3>${old.map(k=>{const [r,t]=p.stats[k];return `<div class="stat"><span>${CATS[k].n}</span><div class="bar"><i style="width:${Math.round(r/t*100)}%"></i></div><span>${r} of ${t}</span></div>`}).join('')}`:'')}
+function skillView(k){const L=k.log,n=Math.min(10,L.length),r=L.slice(-n).filter(x=>x[0]).length,help=k.state==='learning'&&n>=5&&r/n<.6;
+ return {label:help?'Needs help':{learning:'Learning',practicing:'Practicing',strong:'Strong'}[k.state],cls:help?'help':k.state,r,n,due:k.state==='strong'&&k.due<=dayN()}}
+
 const norm=v=>String(v).trim().toLowerCase().replace(/\s+/g,'');
-function ask(title,opt,done){const p=P(),q=gen(p.settings,p.name),choice=p.settings.style==='choice'||q.force;let wrong=0,counted=false,over=false,shown=0;
- modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><div class="q${q.long?' long':''}">${esc(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
- ${choice?`<div class="ch">${q.choices.map(c=>`<button class="cb" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:`<form class="af" id="af"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn go">Check</button></form>`}
- <div class="fb2" id="fbk" aria-live="polite"></div><button class="hintbtn" id="hb">Need a hint?</button><ol class="hints" id="hints" aria-live="polite"></ol>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`);
+function ask(title,opt,done){if(readingTurn(opt))return askReading(title,opt,done);const p=P();let q=null,choice,wrong=0,wq=0,counted=false,over=false,shown=0,retry=false;
+ let t0=0;const render=()=>{q=retry?gen(p.settings,p.name,q.cat):gen(p.settings,p.name);choice=p.settings.style==='choice'||q.force;wq=0;shown=0;t0=performance.now();const wordy=q.choices.some(c=>/[a-z]{2}/i.test(c));
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try one like it.</p>':''}<div class="qrow"><div class="q${q.long?' long':''}">${esc(q.q)}</div>${spk(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
+ ${choice?`<div class="ch">${q.choices.map(c=>`<button class="cb" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${wordy?`<div class="qrow" style="margin-top:8px">${spk('The choices are: '+q.choices.join(', '),'sm')}<span class="dim2">Hear the choices</span></div>`:''}`:`<form class="af" id="af"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn go">Check</button></form>`}
+ <div class="fb2" id="fbk" aria-live="polite"></div><button class="hintbtn" id="hb">Need a hint?</button><ol class="hints" id="hints" aria-live="polite"></ol>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+ if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say((retry?'Your turn! Try one like it. ':title+(/[.!?]$/.test(title)?' ':'. '))+q.q),120);
  const fbk=$('#fbk'),hb=$('#hb'),hl=$('#hints');
- const more=()=>{if(shown>=q.steps.length)return;const li=document.createElement('li');li.dataset.n=shown+1;li.textContent=q.steps[shown];hl.appendChild(li);shown++;hb.textContent=shown<q.steps.length?'Next hint':'You can do it!';if(shown>=q.steps.length)hb.disabled=true};
- hb.onclick=more;
- const check=(v,btn)=>{if(over)return;const ok=norm(v)===norm(q.answer);if(!counted){counted=true;stat(q.cat,ok)}
+ const more=o=>{if(shown>=q.steps.length)return;const li=document.createElement('li');li.dataset.n=shown+1;li.innerHTML=esc(q.steps[shown])+spk(q.steps[shown],'sm');hl.appendChild(li);if(o&&o.speak&&p.learn.autoRead!==false)say(q.steps[shown]);shown++;hb.textContent=shown<q.steps.length?'Next hint':'You can do it!';if(shown>=q.steps.length)hb.disabled=true};
+ hb.onclick=()=>more({speak:1});
+ /* after too many wrong taps, guessing stops paying: show the worked steps, then a fresh problem of the same kind */
+ const worked=()=>{over=true;while(shown<q.steps.length)more();hb.classList.add('hide');mod.querySelectorAll('.cb').forEach(b=>{b.disabled=true;if(norm(b.dataset.v)===norm(q.answer))b.classList.add('right')});
+  fbk.className='fb2';fbk.innerHTML=`Let's work it out together. Read the steps below. The answer is <b>${esc(q.answer)}</b>.<div class="mrow"><button class="btn go" id="tl">Try one like it</button></div>`;
+  $('#tl').onclick=()=>{retry=true;over=false;render()};$('#tl').focus();if(p.learn.autoRead!==false)say(`Let's work it out together. The answer is ${q.answer}.`)};
+ const check=(v,btn)=>{if(over)return;const ok=norm(v)===norm(q.answer);if(!counted){counted=true;stat(q.cat,ok);track(q,ok,shown,(performance.now()-t0)/1000,v)}
   if(ok){over=true;fbk.className='fb2';fbk.innerHTML='<b class="yes">Yes! Great job!</b>';mod.querySelectorAll('button,input').forEach(b=>b.disabled=true);btn&&btn.classList.add('right');const xp=wrong?4:10;addXP(xp);if(opt.pet!=null)addPetXP(opt.pet,xp);setTimeout(()=>{closeModal();afterLv(()=>done(wrong===0))},900)}
-  else{wrong++;if(btn)btn.disabled=true;fbk.className='fb2 no';
-   if(wrong>=4&&!choice){fbk.innerHTML=`The answer is <b>${esc(q.answer)}</b>. Type it in to keep going!`}
-   else{fbk.textContent=wrong===1?'Not quite! Here is a hint:':'Try again! Here is another hint:';more();hb.classList.remove('pulse');void hb.offsetWidth;hb.classList.add('pulse')}
+  else{wrong++;wq++;if(btn)btn.disabled=true;fbk.className='fb2 no';
+   if(choice&&wq>=Math.min(2,q.choices.length-1))return worked();
+   if(wq>=4&&!choice){fbk.innerHTML=`The answer is <b>${esc(q.answer)}</b>. Type it in to keep going!`}
+   else{fbk.textContent=wq===1?'Not quite! Here is a hint:':'Try again! Here is another hint:';more({speak:1});hb.classList.remove('pulse');void hb.offsetWidth;hb.classList.add('pulse')}
    const i=$('#ans');if(i){i.value='';i.focus()}}};
  mod.querySelectorAll('.cb').forEach(b=>b.onclick=()=>check(b.dataset.v,b));
  const f=$('#af');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#ans').value;if(v.trim())check(v)};
- const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}}
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
 const askP=(title,opt)=>new Promise(r=>ask(title,opt,r));
 function notice(html,btns){modal(html+`<div class="mrow">${btns.map((b,i)=>`<button class="btn ${b[2]||'go'}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`);mod.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeModal();btns[b.dataset.i][1]()})}
 
+/* ---------- reading challenges (decoding practice) ----------
+   Rules: the word is read, not guessed (pictures in a set differ by one sound); audio helps only after a try;
+   reading and spelling both count; only patterns already reached; short and mixed into play. */
+const RSK={
+ 'r.cvc.a':{n:'Short a words',ex:'cat',w:'cat🐱 hat🎩 map🗺️ bag👜 cap🧢 rat🐀 pan🍳 van🚐 bat🦇 can🥫 ram🐏'},
+ 'r.cvc.i':{n:'Short i words',ex:'pig',w:'pig🐷 pin📌 lip👄 six6️⃣ zip🤐 bin🗑️ dig⛏️'},
+ 'r.cvc.o':{n:'Short o words',ex:'dog',w:'dog🐶 pot🍲 mop🧹 log🪵 fox🦊 box📦 cop👮 dot⚫'},
+ 'r.cvc.u':{n:'Short u words',ex:'bug',w:'bug🐛 cup☕ sun☀️ bus🚌 hug🤗 nut🥜 tub🛁 hut🛖 run🏃'},
+ 'r.cvc.e':{n:'Short e words',ex:'bed',w:'bed🛏️ hen🐔 pen🖊️ net🥅 leg🦵 jet✈️ red🔴 ten🔟 web🕸️ egg🥚'},
+ 'r.dig':{n:'sh, ch, th and ck',ex:'ship',w:'ship🚢 shop🏪 fish🐟 dish🍽️ chick🐥 bath🛀 duck🦆 sock🧦 lock🔒 shell🐚 cash💵 rock🪨'},
+ 'r.blend':{n:'Blends like st, fl, nd',ex:'frog',w:'frog🐸 flag🚩 crab🦀 drum🥁 swim🏊 clap👏 sled🛷 hand✋ tent⛺ milk🥛 truck🚚 clock🕰️ plant🌱 skunk🦨'},
+ 'r.vce':{n:'Silent e words',ex:'cake',w:'cake🎂 lake🏞️ bike🚲 kite🪁 rope🪢 cube🧊 game🎮 bone🦴 home🏠 nose👃 five5️⃣ pine🌲 snake🐍 skate⛸️ smile😃 cone🍦'},
+ 'r.vt':{n:'Vowel teams like ai, ee, oa',ex:'rain',w:'rain🌧️ feet🦶 boat⛵ coat🧥 tree🌳 leaf🍃 snow❄️ bee🐝 sheep🐑 train🚆 road🛣️ goat🐐 queen👸 sleep😴 paint🎨 snail🐌 soap🧼 peach🍑 tea🍵'},
+ 'r.rc':{n:'Bossy r: ar, or, ir, ur',ex:'car',w:'car🚗 star⭐ bird🐦 girl👧 fork🍴 corn🌽 horn📯 shark🦈 yarn🧶 scarf🧣 shirt👕 storm⛈️ horse🐴 arm💪'},
+ 'r.dip':{n:'ow, oi, oy, oo, ou',ex:'cow',w:'cow🐄 owl🦉 coin🪙 boy👦 moon🌙 book📖 cloud☁️ toy🧸 mouse🐭 crown👑 spoon🥄 boot👢 hook🪝'},
+ 'r.big':{n:'Big words in chunks',ex:'sunset',w:'sun|set🌅 pic|nic🧺 kit|ten🐈 bas|ket🛒 pump|kin🎃 mag|net🧲 hel|met⛑️ in|sect🐜 muf|fin🧁 ro|bot🤖 lem|on🍋 plan|et🪐 rock|et🚀 pen|cil✏️ but|ton🔘 drag|on🐉 pop|corn🍿 sand|wich🥪 hot|dog🌭 snow|man☃️ rain|bow🌈 foot|ball🏈 cac|tus🌵 pen|guin🐧 ti|ger🐯 ze|bra🦓 spi|der🕷️ mon|ster👾'}};
+const RSEQ=Object.keys(RSK);
+const RW={};/* word -> {w, emo, sk, parts} */
+RSEQ.forEach(sk=>{RSK[sk].words=RSK[sk].w.split(' ').map(t=>{const m=t.match(/^([a-z|]+)(.+)$/);const parts=m[1].split('|'),w=parts.join('');RW[w]={w,emo:m[2],sk,parts};return w})});
+window.RSK=RSK;
+/* letter groups, longest first, and a key word for each (the Mac voice can't say a bare sound, so it says "sh, as in ship") */
+const GR=['tch','sh','ch','th','wh','ck','ng','qu','ai','ay','ee','ea','oa','ow','ou','oi','oy','oo','ar','or','ir','ur','er'];
+const KEYW={a:'apple',b:'ball',c:'cat',d:'dog',e:'egg',f:'fish',g:'goat',h:'hat',i:'itch',j:'jam',k:'kite',l:'lip',m:'moon',n:'nest',o:'octopus',p:'pig',q:'queen',r:'rat',s:'sun',t:'top',u:'up',v:'van',w:'web',x:'fox',y:'yes',z:'zip',
+ sh:'ship',ch:'chick',th:'bath',wh:'whale',ck:'duck',ng:'ring',qu:'queen',tch:'catch',ai:'rain',ay:'play',ee:'bee',ea:'leaf',oa:'boat',ow:'snow',ou:'cloud',oi:'coin',oy:'boy',oo:'moon',ar:'car',or:'fork',ir:'bird',ur:'burn',er:'her'};
+function graphs(w){const out=[];let i=0;while(i<w.length){const g=GR.find(g=>w.startsWith(g,i));if(g){out.push(g);i+=g.length}else{out.push(w[i]);i++}}
+ if(/[aeiou][^aeiou]e$/.test(w)&&!/(ee|oe)$/.test(w))out[out.length-1]='e*';return out}
+const gSay=g=>g==='e*'?'silent e. It makes the vowel say its name':`${g.length>1?g.split('').join(' '):g}, as in ${KEYW[g]||g}`;
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+function rErr(target,picked){const a=target,b=picked;if(!b)return 'other';if(a.length===b.length){const i=[...a].findIndex((c,k)=>c!==b[k]);if(i===0)return 'first sound';if(i===a.length-1&&!'aeiou'.includes(a[i]))return 'last sound';if('aeiou'.includes(a[i]))return 'vowel sound'}
+ if(Math.abs(a.length-b.length)===1)return 'blend or team';return 'other'}
+Object.assign(ERRN,{'first sound':'Misses the first sound','last sound':'Misses the last sound','vowel sound':'Mixes up vowel sounds','blend or team':'Drops or adds a sound in blends and teams','silent e':'Forgets what silent e does'});
+/* where each kid is: the first reading skill not yet Practicing */
+const rState=(p,sk)=>(p.skills[sk]||{}).state;
+const frontier=p=>RSEQ.find(sk=>!['practicing','strong'].includes(rState(p,sk)))||RSEQ[RSEQ.length-1];
+const unlocked=p=>RSEQ.slice(0,RSEQ.indexOf(frontier(p))+1);
+function pickRSkill(p){const fr=frontier(p),un=unlocked(p),t=dayN();if(missRun>=2&&un.length>1){const easy=un.filter(sk=>sk!==fr&&p.skills[sk]&&['practicing','strong'].includes(p.skills[sk].state));if(easy.length)return pick(easy)}
+ const shaky=un.filter(sk=>sk!==fr&&p.skills[sk]&&skillView(p.skills[sk]).cls==='help');
+ const due=un.filter(sk=>sk!==fr&&p.skills[sk]&&p.skills[sk].state==='strong'&&p.skills[sk].due<=t);
+ const rest=un.filter(sk=>sk!==fr);
+ const r=Math.random();if(r<.5||!rest.length)return fr;if(r<.8&&shaky.length)return pick(shaky);if(due.length)return pick(due);return pick(rest)}
+/* four pictures whose words differ by as little as possible from the target */
+function wordSet(p,sk,n=4){const w=pick(RSK[sk].words),T=RW[w],pool=Object.values(RW).filter(x=>x.w!==w&&RSEQ.indexOf(x.sk)<=Math.max(RSEQ.indexOf(sk),RSEQ.indexOf(frontier(p))));
+ const score=x=>lev(x.w,w)+(x.w[0]===w[0]?-.3:0)+(x.sk===sk?-.2:0)+Math.random()*.6;
+ const out=[T],emos=new Set([T.emo]);pool.sort((a,b)=>score(a)-score(b)).forEach(x=>{if(out.length<n&&!emos.has(x.emo)){out.push(x);emos.add(x.emo)}});return {T,choices:shuf(out)}}
+const RXP=10;
+const tileHtml=(w,cls='')=>`<div class="rword ${cls}">${graphs(w).map((g,i)=>`<span class="gph${g==='e*'?' sil':''}" data-i="${i}" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div>`;
+async function blendShow(root,w,{sayIt=true}={}){const els=[...root.querySelectorAll('.gph')];for(const e of els){e.classList.add('lit');await sleep(380)}if(sayIt)say(w,{raw:1,rate:.75});await sleep(500);els.forEach(e=>e.classList.remove('lit'))}
+function wireGph(root){root.querySelectorAll('.gph').forEach(e=>{e.onclick=()=>{e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),500);say(gSay(e.dataset.g),{raw:1})}})}
+/* finish a reading challenge just like a math one: XP, level ups, then done(firstTry) */
+function rDone(opt,done,first,fbk){fbk.className='fb2';fbk.innerHTML='<b class="yes">Yes! You read it!</b>';mod.querySelectorAll('button').forEach(b=>b.disabled=true);const xp=first?RXP:4;addXP(xp);if(opt.pet!=null)addPetXP(opt.pet,xp);setTimeout(()=>{closeModal();afterLv(()=>done(first))},1000)}
+/* Password Word: read the word, tap its picture */
+function askPassword(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retry=false,sk=sk0||pickRSkill(p),t0=0,set;
+ const render=()=>{set=wordSet(p,sk);const w=set.T.w;t0=performance.now();let wq=0,over=false;
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Read this one.</p>':''}<p class="dim2">Read the word. Tap a letter to hear its sound.</p>${tileHtml(w)}<div class="ch pics">${set.choices.map(x=>`<button class="cb pic" data-v="${x.w}" aria-label="picture">${x.emo}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say('Read the word. Then tap its picture.',{raw:1}),120);
+  const fbk=$('#fbk');wireGph(mod);
+  mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
+   if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w},ok,0,(performance.now()-t0)/1000,v,rErr(w,v))}
+   if(ok){over=true;b.classList.add('right');say(w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
+   wrong++;wq++;b.disabled=true;fbk.className='fb2 no';
+   if(wq>=2){over=true;mod.querySelectorAll('.cb').forEach(x=>{x.disabled=true;if(x.dataset.v===w)x.classList.add('right')});fbk.innerHTML=`Let's sound it out together. Watch the letters.<div class="mrow"><button class="btn go" id="tl" disabled>Try another word</button></div>`;await blendShow(mod,w);const tl=$('#tl');if(tl){tl.disabled=false;if(opt.scan){tl.textContent='Next word';tl.onclick=()=>{closeModal();done(false)}}else tl.onclick=()=>{retry=true;render()};tl.focus()}return}
+   fbk.textContent=`That picture is "${v}". Try again! Tap each letter, then put the sounds together.`;say(`That picture is ${v}. Try again. Tap each letter, then put the sounds together.`,{raw:1})});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
+/* Bridge Builder: hear the word, build it from letter tiles (each right tile lays a plank) */
+function askBuild(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retry=false,sk=sk0||pickRSkill(p);
+ const render=()=>{const w=pick(RSK[sk].words),T=RW[w],gs=graphs(w).map(g=>g==='e*'?'e':g),t0=performance.now();let at=0,wq=0,over=false;
+  const extra=shuf(['a','e','i','o','u','b','d','m','p','s','t','sh','ch','ck','ee','ai','oa','r','l','n'].filter(x=>!gs.includes(x))).slice(0,Math.min(4,8-gs.length));
+  const tiles=shuf(gs.map((g,i)=>({g,i})).concat(extra.map(g=>({g,i:-1}))));
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Build this one.</p>':''}<div class="qrow"><span class="bigemo">${T.emo}</span>${spk(w,'')}<span class="dim2">Hear the word, then build it.</span></div>
+   <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="rtiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  setTimeout(()=>say(w,{raw:1,force:1,rate:.8}),150);
+  const fbk=$('#fbk'),planks=[...mod.querySelectorAll('.plank')];
+  mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const t=tiles[+b.dataset.k],ok=t.g===gs[at];
+   if(ok){b.disabled=true;b.classList.add('used');planks[at].textContent=t.g;planks[at].classList.add('on');at++;if(at===gs.length){over=true;if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w,kind:'build'},true,0,(performance.now()-t0)/1000,w,'')}say(w,{raw:1});return rDone(opt,done,wrong===0,fbk)}return}
+   wrong++;wq++;if(!counted){counted=true;track({cat:'read',skill:sk,q:w,answer:w,kind:'build'},false,0,(performance.now()-t0)/1000,'',at===0?'first sound':at===gs.length-1?'last sound':'aeiou'.includes(gs[at][0])?'vowel sound':'blend or team')}
+   b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);fbk.className='fb2 no';
+   if(wq>=3){over=true;planks.forEach((pl,i)=>{pl.textContent=gs[i];pl.classList.add('on')});fbk.innerHTML=`Here's how it's built. Listen to each part.<div class="mrow"><button class="btn go" id="tl" disabled>Try another word</button></div>`;mod.querySelector('.planks').innerHTML=tileHtml(w).replace(/^<div class="rword ">|<\/div>$/g,'');await blendShow(mod,w);const tl=$('#tl');if(tl){tl.disabled=false;tl.onclick=()=>{retry=true;render()};tl.focus()}return}
+   fbk.textContent='Not that one. Say the word slowly. What sound comes next?';say(`Say ${w} slowly. What sound comes next?`,{raw:1})});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
+/* ---- Word Chain Mining: change one sound to make the next word ---- */
+function chainPairs(p,sk){const ok=new Set(unlocked(p)),out=[];const ws=Object.values(RW).filter(x=>ok.has(x.sk)&&x.sk!=='r.big');
+ for(const a of ws)for(const b of ws){if(a===b||a.emo===b.emo)continue;const ga=graphs(a.w),gb=graphs(b.w);if(ga.length!==gb.length)continue;const d=ga.map((g,i)=>g!==gb[i]?i:-1).filter(i=>i>=0);if(d.length===1&&ga[d[0]]!=='e*'&&gb[d[0]]!=='e*')out.push({a,b,i:d[0],from:ga[d[0]],to:gb[d[0]],sk:b.sk})}
+ const mine=out.filter(x=>x.sk===sk);return mine.length?mine:out}
+function askChain(title,opt,done){const p=P();let wrong=0,counted=false,retry=false;const sk0=pickRSkill(p);
+ if(!chainPairs(p,sk0).length)return askPassword(title,opt,done);
+ const render=()=>{const pr=pick(chainPairs(p,sk0)),ga=graphs(pr.a.w),gb=graphs(pr.b.w),t0=performance.now();let wq=0,over=false;
+  const V=['a','e','i','o','u','ee','ai','oa','oo','ow','oy','ar','or','ir'],pool=/^[aeiou]/.test(pr.to)?V:['b','c','d','f','g','h','l','m','n','p','r','s','t','sh','ch','ck','th'];
+  const ch=shuf([pr.to].concat(shuf(pool.filter(x=>x!==pr.to&&x!==pr.from)).slice(0,2)));
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try this chain.</p>':''}<p class="dim2">Change one sound to make the new word.</p>
+   <div class="chain"><div><span class="bigemo">${pr.a.emo}</span>${tileHtml(pr.a.w)}</div><span class="arrow">➜</span><div><span class="bigemo">${pr.b.emo}</span><div class="rword">${gb.map((g,i)=>i===pr.i?`<span class="gph slot" id="slot">?</span>`:`<span class="gph" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div></div></div>
+   <div class="rtiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say(`This says ${pr.a.w}. Change one sound to make ${pr.b.w}.`,{raw:1}),150);
+  wireGph(mod);const fbk=$('#fbk');
+  mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===pr.to;
+   if(!counted){counted=true;track({cat:'read',skill:pr.sk,q:pr.b.w,answer:pr.b.w,kind:'chain'},ok,0,(performance.now()-t0)/1000,v,pr.i===0?'first sound':'aeiou'.includes(pr.to)?'vowel sound':pr.i===gb.length-1?'last sound':'blend or team')}
+   if(ok){over=true;$('#slot').textContent=v;$('#slot').classList.add('lit');say(pr.b.w,{raw:1});return rDone(opt,done,wrong===0,fbk)}
+   wrong++;wq++;b.disabled=true;fbk.className='fb2 no';
+   if(wq>=2){over=true;$('#slot').textContent=pr.to;$('#slot').dataset.g=pr.to;fbk.innerHTML=`${esc(pr.a.w)} becomes ${esc(pr.b.w)}: ${esc(pr.from)} changes to ${esc(pr.to)}.<div class="mrow"><button class="btn go" id="tl" disabled>Try another chain</button></div>`;const rw=mod.querySelectorAll('.rword')[1];await blendShow(rw,pr.b.w);const tl=$('#tl');if(tl){tl.disabled=false;tl.onclick=()=>{retry=true;render()};tl.focus()}return}
+   fbk.textContent=`Not quite. Say ${pr.b.w} slowly. Which sound is new?`;say(`Say ${pr.b.w} slowly. Which sound is new?`,{raw:1})});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ render()}
+/* ---- Silly or True? short sentences made only of decodable words ---- */
+const ANIM={cat:['run','sit','nap','dig'],dog:['run','sit','nap','dig','swim'],pig:['run','sit','nap','dig'],rat:['run','dig','nap'],hen:['run','sit','nap'],fox:['run','dig','nap','swim'],duck:['swim','nap','sit'],frog:['hop','swim','sit'],crab:['dig','swim'],bug:['sit','dig']};
+const THINGS=['cup','pot','box','bed','hat','pen','bus','van','mop','sock','rock','drum','tent'];
+const VERBS=['run','sit','nap','dig','swim','hop'];
+const SENT=[['The sun is hot.',1],['A fish can swim.',1],['A duck can quack.',1],['A hen has an egg.',1],['A frog can hop.',1],['A crab can dig.',1],['A dog can run.',1],['A pig can nap.',1],
+ ['A fish can run.',0],['The sun is wet.',0],['A rock can sing.',0],['A cup can jump.',0],['A dog has six legs.',0],['A bus can swim.',0],['A sock can hop.',0],['A bed can run.',0],['A hat can dig.',0],['A drum can nap.',0]];
+function sentence(){if(Math.random()<.5){const [t,ok]=pick(SENT);return{t,ok:!!ok}}if(Math.random()<.5){const a=pick(Object.keys(ANIM));return{t:`A ${a} can ${pick(ANIM[a])}.`,ok:true}}return{t:`A ${pick(THINGS)} can ${pick(VERBS)}.`,ok:false}}
+function askSilly(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p));if(fi<RSEQ.indexOf('r.dig'))return askPassword(title,opt,done);
+ const ss=[];const seen=new Set();while(ss.length<3){const s1=sentence();if(!seen.has(s1.t)){seen.add(s1.t);ss.push(s1)}}let i=0,allFirst=true;const t0=performance.now();
+ const one=()=>{const s1=ss[i];let tried=false;
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Story Scroll ${i+1} of 3: read it. Is it true, or silly?</p><div class="scroll">${s1.t.split(' ').map(w=>`<span class="sw">${esc(w)}</span>`).join(' ')}</div>
+   <div class="ch"><button class="cb" data-v="1">✅ True</button><button class="cb" data-v="0">🤪 Silly</button></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  const fbk=$('#fbk');
+  mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(tried)return;tried=true;const ok=(b.dataset.v==='1')===s1.ok;mod.querySelectorAll('.cb').forEach(x=>x.disabled=true);
+   if(!ok)allFirst=false;
+   if(ok){b.classList.add('right');fbk.className='fb2';fbk.innerHTML=`<b class="yes">${s1.ok?'Yes, that\'s true!':'Ha, that\'s silly!'}</b>`;say(s1.t,{raw:1})}
+   else{fbk.className='fb2 no';fbk.innerHTML=`Let's read it together: "${esc(s1.t)}" That's ${s1.ok?'true':'silly'}!`;const ws=[...mod.querySelectorAll('.sw')];for(const w of ws){w.classList.add('lit');await sleep(450)}say(s1.t+(s1.ok?' That is true.':' That is silly.'),{raw:1});await sleep(900)}
+   await sleep(900);i++;if(i<3)return one();
+   if(!counted){counted=true;track({cat:'read',skill:'r.sent',q:ss.map(x=>x.t).join(' '),answer:''},allFirst,0,(performance.now()-t0)/1000,'',allFirst?'':'other')}
+   rDone(opt,done,allFirst,fbk)});
+  const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};let counted=false;
+ one()}
+/* ---- Heart Words: common words with a tricky part; hear it, find it ---- */
+const HEART=[['the','e'],['a','a'],['is','s'],['to','o'],['of','of'],['said','ai'],['was','as'],['you','ou'],['are','are'],['they','ey'],['what','a'],['have','e'],['do','o'],['one','one'],['two','wo'],['from','o'],['come','o'],['some','o'],['here','ere'],['there','ere'],['where','ere'],['could','oul'],['would','oul'],['who','wh']];
+const HLOOK={the:['then','she','he'],a:['at','an','I'],is:['it','in','his'],to:['too','go','do'],of:['off','on','if'],said:['sad','sand','sail'],was:['saw','wax','as'],you:['yes','your','yum'],are:['ear','art','car'],they:['then','the','them'],what:['that','wet','hat'],have:['hive','gave','had'],do:['go','to','dot'],one:['on','own','won'],two:['tow','too','twin'],from:['form','frog','for'],come:['cone','came','cub'],some:['same','sock','son'],here:['her','hear','hen'],there:['three','then','their'],where:['were','when','here'],could:['cold','cloud','cod'],would:['wood','world','wild'],who:['how','why','hop']};
+function askHeart(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p)),n=Math.min(HEART.length,8+fi*2),k=p.skills['r.heart'];
+ let wrong=0,counted=false;const [w,tricky]=pick(HEART.slice(0,n)),ch=shuf([w].concat(HLOOK[w])),t0=performance.now();let over=false;
+ const shown=w.replace(tricky,`<span class="heart">${tricky}</span>`);
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Heart word! Listen, then tap the word you hear.</p><div class="qrow">${spk(w,'')}<span class="dim2">Hear it again</span></div>
+  <div class="ch">${ch.map(c=>`<button class="cb hw" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+ setTimeout(()=>say(`Find the word: ${w}.`,{raw:1,force:1}),150);const fbk=$('#fbk');
+ mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
+  if(!counted){counted=true;track({cat:'read',skill:'r.heart',q:w,answer:w},ok,0,(performance.now()-t0)/1000,v,'heart word')}
+  if(ok||wrong>=1){over=true;mod.querySelectorAll('.cb').forEach(x=>{x.disabled=true;if(x.dataset.v===w){x.classList.add('right');x.innerHTML=shown}});
+   fbk.className=ok?'fb2':'fb2 no';fbk.innerHTML=`${ok?'<b class="yes">Yes!</b> ':''}<b>${esc(w)}</b>: the part with the heart is the tricky part to learn by heart.`;say(w,{raw:1});await sleep(1600);return rDone(opt,done,ok&&wrong===0,fbk)}
+  wrong++;b.disabled=true;fbk.className='fb2 no';fbk.textContent=`That says "${v}". Listen again!`;say(`That says ${v}. Listen again. ${w}.`,{raw:1})});
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}}
+Object.assign(ERRN,{'heart word':'Mixes up common tricky words','split':'Splits big words in the wrong place'});
+/* ---- Rune Reading: split a big word into chunks, then read it ---- */
+function askRune(title,opt,done){const p=P();if(RSEQ.indexOf(frontier(p))<RSEQ.indexOf('r.rc'))return askPassword(title,opt,done);
+ const w=pick(RSK['r.big'].words),T=RW[w],cut=T.parts[0].length,t0=performance.now();let wrong=0,stage=0,over=false,counted=false;
+ const letters=[...w];
+ modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2" id="rh">Magic rune! Tap between two letters to split the big word into two chunks.</p>
+  <div class="rune" id="rune">${letters.map((c,i)=>`<span class="rl">${c}</span>${i<letters.length-1?`<button class="cut" data-c="${i+1}" aria-label="split here"></button>`:''}`).join('')}</div><div id="rp"></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+ if(speakOn()&&p.learn.autoRead!==false)setTimeout(()=>say('Magic rune! Tap between two letters to split the big word into two chunks.',{raw:1}),150);
+ const fbk=$('#fbk');
+ const toPics=()=>{stage=1;$('#rune').innerHTML=T.parts.map(x=>`<span class="chunk">${x}</span>`).join('<span class="dot">·</span>');$('#rh').textContent='Now read each chunk, then put them together. Which picture is it?';
+  const set=[T].concat(shuf(RSK['r.big'].words.filter(x=>x!==w).map(x=>RW[x])).slice(0,3));$('#rp').innerHTML=`<div class="ch pics">${shuf(set).map(x=>`<button class="cb pic" data-v="${x.w}">${x.emo}</button>`).join('')}</div>`;
+  $('#rp').querySelectorAll('.cb').forEach(b=>b.onclick=()=>{if(over)return;const ok=b.dataset.v===w;if(ok){over=true;b.classList.add('right');say(T.parts.join(', ')+'. '+w,{raw:1});if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},wrong===0,0,(performance.now()-t0)/1000,w,'')}return rDone(opt,done,wrong===0,fbk)}
+   wrong++;b.disabled=true;fbk.className='fb2 no';fbk.textContent=`That's "${b.dataset.v}". Read the chunks: ${T.parts.join(' · ')}.`;say(`That's ${b.dataset.v}. Read the chunks: ${T.parts.join(', ')}.`,{raw:1})})};
+ mod.querySelectorAll('.cut').forEach(b=>b.onclick=()=>{if(stage)return;const c=+b.dataset.c;
+  if(c===cut){fbk.className='fb2';fbk.innerHTML='<b class="yes">Good split!</b>';toPics()}
+  else{wrong++;fbk.className='fb2 no';if(!counted){counted=true;track({cat:'read',skill:'r.big',q:w,answer:w,kind:'rune'},false,0,(performance.now()-t0)/1000,'','split')}
+   if(wrong>=2){fbk.textContent=`Split it like this: ${T.parts.join(' · ')}. Each chunk has one vowel sound.`;toPics()}else fbk.textContent='Try another spot. Each chunk needs a vowel (a, e, i, o, u).'}});
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}}
+
+/* which reading challenge fits each obstacle */
+const RFIT={bridge:'build',bat:'password',boulder:'chain',chest:'silly',egg:'heart',craft:'password',enchant:'rune',battle:'any'};
+function readingTurn(opt){const p=P(),L=p.learn;if(!L.reading||!L.reading.on||!L.reading.placed||opt.noRead)return false;const mix=(L.mix&&L.mix.reading!=null)?L.mix.reading:40;return Math.random()*100<mix}
+function askReading(title,opt,done){const kind=RFIT[opt.kind]||'any',k=kind==='any'?pick(['password','password','build','chain','heart']):kind;return ({build:askBuild,chain:askChain,silly:askSilly,heart:askHeart,rune:askRune}[k]||askPassword)(title,opt,done)}
+/* Cave Scan: a short solo check (Password Words, getting harder) that finds where each kid starts */
+const SCAN=[['r.cvc.a','r.cvc.i','r.cvc.o','r.cvc.u','r.cvc.e'],['r.dig'],['r.blend'],['r.vce'],['r.vt'],['r.rc'],['r.dip'],['r.big']];
+function caveScan(then){const p=P();let lv=0,n=0,right=0;
+ const finish=()=>{const passed=SCAN.slice(0,lv).flat();passed.forEach(sk=>{const k=p.skills[sk]||(p.skills[sk]={log:[]});k.state='practicing'});
+  (SCAN[lv]||[]).forEach(sk=>{if(!p.skills[sk])p.skills[sk]={log:[],state:'learning'}});p.learn.reading.placed=true;p.learn.reading.level=frontier(p);save();
+  notice(`${img('hog',null,'big')}<h2>Cave Scan done!</h2><p>Great reading, ${esc(p.name)}! Reading challenges will pop up in your adventures now. Start: <b>${esc(RSK[frontier(p)].n)}</b>.</p>`,[['Yay!',()=>then&&then()]])};
+ const step=()=>{if(lv>=SCAN.length)return finish();const sk=pick(SCAN[lv]);
+  askPassword(`Cave Scan · Level ${lv+1} of ${SCAN.length}`,{spr:'hog',scan:1},ok=>{if(ok===null)return then&&then();n++;if(ok)right++;
+   if(n>=4){if(right>=3){lv++;n=0;right=0;return step()}return finish()}if(n-right>=2)return finish();step()},sk)};
+ notice(`${img('hog',null,'big')}<h2>New: reading challenges!</h2><p>Crystal wants to see how you read. Read each word and tap its picture. It gets harder as you go, and that's OK!</p>`,[['Start the Cave Scan',step],['Later',()=>then&&then(),'ghost']])}
+/* reading part of Learning settings */
+function readingSettings(p,back){const box=$('#rdset');if(!box)return;const R=p.learn.reading,mix=(p.learn.mix&&p.learn.mix.reading!=null)?p.learn.mix.reading:40;
+ box.innerHTML=`<h2 style="margin-top:22px">Reading</h2><div class="lrow"><label><input type="checkbox" id="ron" ${R.on?'checked':''}> Reading challenges in the game</label>
+  <label>Reading share of challenges: <input type="range" id="rmix" min="10" max="80" step="10" value="${mix}" style="min-height:0"> <b id="rmv">${mix}%</b></label>
+  <p class="dim2">${R.placed?`Now working on: <b>${esc(RSK[frontier(p)].n)}</b> (for example "${esc(RSK[frontier(p)].ex)}").`:'A short Cave Scan runs the first time, to find the starting level.'}</p>
+  <div class="row"><button class="btn ghost" id="rscan">${R.placed?'Run the Cave Scan again':'Run the Cave Scan now'}</button></div></div>`;
+ $('#ron').onchange=()=>{R.on=$('#ron').checked;save()};$('#rmix').oninput=()=>{$('#rmv').textContent=$('#rmix').value+'%'};$('#rmix').onchange=()=>{p.learn.mix=Object.assign({},p.learn.mix,{reading:+$('#rmix').value});save()};
+ $('#rscan').onclick=()=>caveScan(()=>show('settings',back))}
+window.readingSettings=readingSettings;
+
 /* ---------- screens ---------- */
 let scrName='';
-function show(n,...a){scrName=n;held=null;hud();SCREENS[n](...a);window.scrollTo(0,0)}
+let lastArgs=[],scanAsked={},remindAsked=0;function show(n,...a){hush();lastArgs=a;scrName=n;held=null;hud();SCREENS[n](...a);addSpk(scr);window.scrollTo(0,0)}
+function addSpk(root){if(!speakOn())return;root.querySelectorAll('.tile,.card,.hc,.say').forEach(el=>{if(el.querySelector(':scope>.spk'))return;const t=plain(el.innerHTML);if(t)el.insertAdjacentHTML('afterbegin',spk(t,'sm'))})}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function openAdv(mode){const p=P();if(p.adv[mode])notice(`${img(mode==='rescue'?'hog':'dummy',null,'big')}<h2>${mode==='rescue'?'Rescue Crystal':'Battle Quest'}</h2><p>You have an adventure in progress${p.adv[mode]?' in the '+esc(areaOf(p.adv[mode].area).n):''}. Keep going where you left off, or start over?</p>`,[['Continue',()=>startWorld(mode)],['New adventure',()=>pickArea(mode),'ghost']]);else pickArea(mode)}
-function saveFile(){let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed)return notice(`<h2>Save files work in the Mac copy</h2><p>This online version can't save files. Open the copy of Max and Ellie-Craft saved on your Mac to save a game file.</p>`,[['OK',()=>{}]]);const p=P(),d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- const blob=new Blob([JSON.stringify({app:'MaxEllieCraft',ver:2,saved:d.toString(),profile:p},null,1)],{type:'application/json'});
+function saveFile(){try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()))}catch(e){}const p=P(),d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const blob=new Blob([JSON.stringify({app:'MaxEllieCraft',ver:2,schema:SCHEMA,saved:d.toString(),profile:p},null,1)],{type:'application/json'});
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${p.name} Max and Ellie-Craft save ${stamp}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){}
  notice(`${heroImg(p,'big')}<h2>Game saved!</h2><p>${esc(p.name)}'s save file went to the <b>Downloads</b> folder. Level ${p.level}, ${p.gems} gems, ${p.team.length} pet${p.team.length===1?'':'s'}.</p><p class="dim2">To load it later, pick "Load a save file" on the start screen.</p>`,[['OK',()=>{}]])}
 function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),src=o.profile||o;if(!src||!src.name||src.level==null)throw 0;const np=fixProfile(src);
  let id=Object.keys(DB.profiles).find(k=>DB.profiles[k].name.toLowerCase()===np.name.toLowerCase());
- const go=()=>{if(!id){id=np.name.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.order.push(id)}DB.profiles[id]=np;save();notice(`${heroImg(np,'big')}<h2>Welcome back, ${esc(np.name)}!</h2><p>Level ${np.level} with ${np.gems} gems is loaded.</p>`,[['Play',()=>{cur=id;show(np.hero?'camp':'hero')}]])};
+ const go=()=>{if(!id){id=np.name.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';keepUndo(id);DB.order.push(id)}else keepUndo(id);DB.profiles[id]=np;save();notice(`${heroImg(np,'big')}<h2>Welcome back, ${esc(np.name)}!</h2><p>Level ${np.level} with ${np.gems} gems is loaded.</p>`,[['Play',()=>{cur=id;show(np.hero?'camp':'hero')}]])};
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.4</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.9</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
-  <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Math settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
-  <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div></section>`;
-  scr.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{cur=b.dataset.id;const p=P(),go=()=>show(p.hero?'camp':'hero');if(!['ellie','max'].includes(cur)||(p.gift1&&p.gift2))return go();
-  let msg='';const from=p.level;
-  if(!p.gift1){p.gift1=true;p.level=Math.max(p.level,7);for(let l=from+1;l<=p.level;l++)LQ.push({k:'h',lv:l});p.gems+=72;p.eggs+=6;msg+='<b>Level 7</b>, <b>72 gems</b> and <b>6 creature eggs</b>! '}
-  p.gift2=true;p.hero=cur==='max'?'dragon':'kitty';p.items={sword:4,armor:4,pick:4};msg+=`You start as the <b>${HEROES[p.hero].n}</b> with a <b>Crystal Sword</b>, <b>Crystal Armor</b> and <b>Crystal Pickaxe</b>!`;save();
-  notice(`<div>${img(p.hero,null,'big')}</div><div>${itemImg('sword',4)}${itemImg('armor',4)}${itemImg('pick',4)}</div><h2>A fresh-start gift for ${esc(p.name)}!</h2><p>${msg}</p>${LQ.length?`<p class="dim2">Now pick your ${LQ.length} level-up rewards. Hatch your eggs at the Egg Nest!</p>`:''}`,[['Yay!',()=>afterLv(go)]])});
+  <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Learning settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
+  <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>${(()=>{const u=getUndo();return u&&u.profile&&!DB.profiles[u.id]?`<div class="addp"><button class="btn ghost" id="undorm">Bring back ${esc(u.profile.name)} (removed today)</button></div>`:''})()}</section>`;
+  scr.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{cur=b.dataset.id;show(P().hero?'camp':'hero')});
   scr.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{cur=b.dataset.set;show('settings','title')});scr.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{cur=b.dataset.gear;show('gear','title')});
+  const ur=$('#undorm');if(ur)ur.onclick=()=>{const u=getUndo();if(!u||!u.profile)return;DB.profiles[u.id]=fixProfile(u.profile);if(!DB.order.includes(u.id))DB.order.push(u.id);try{localStorage.removeItem(UNDO)}catch(e){}save();show('title')};
   $('#lf').onchange=e=>loadFile(e.target.files[0]);$('#addp').onsubmit=e=>{e.preventDefault();const n=$('#np').value.trim();if(!n)return;let id=n.toLowerCase().replace(/[^a-z0-9]/g,'')||'p';while(DB.profiles[id])id+='1';DB.profiles[id]=newProfile(n,$('#npg').value);DB.order.push(id);save();show('title')}},
  hero(){const p=P();scr.innerHTML=`<h2>${esc(p.name)}, choose your hero!</h2><p class="dim2">You can change heroes any time at camp.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hc${p.hero===k?' on':''}" data-h="${k}">${img(k)}<b>${h.n}</b><span>${h.sub}</span><span>Special: ${h.special}</span></button>`).join('')}</div>`;
   scr.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{p.hero=b.dataset.h;save();show('camp')})},
@@ -534,52 +877,72 @@ const SCREENS={
    <button class="tile" id="t2">${img('dummy')}<b>Battle Quest</b><span>${p.adv.battle?'<em>Adventure in progress!</em> ':''}Battle teams of silly monsters with your pets. Stage ${p.stage}.</span></button>
    <button class="tile" id="t3">${img('sword',{W:TIERC[2]})}<b>Workshop</b><span>Craft and enchant swords, armor and pickaxes.</span></button>
    <button class="tile" id="t4">${img('egg')}<b>Egg Nest</b><span>Hatch eggs and pick your battle team. You have ${p.eggs} egg${p.eggs===1?'':'s'}${p.rareEggs?` and ${p.rareEggs} rare egg${p.rareEggs===1?'':'s'}`:''}.</span></button>
-  </div><div class="row"><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Math settings</button><button class="btn" id="gs">${GEAR}Settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
+  </div><div class="row"><button class="btn" id="ch">Change hero</button><button class="btn" id="ms">Learning settings</button><button class="btn" id="gs">${GEAR}Settings</button><button class="btn ghost" id="sw">Switch player</button></div>`;
   $('#t1').onclick=()=>openAdv('rescue');$('#t2').onclick=()=>openAdv('battle');$('#t3').onclick=()=>show('shop');$('#t4').onclick=()=>show('nest');
+  {let lf=0;try{lf=+localStorage.getItem('maxellie.craft.lastfile')||0}catch(e){}if(!(BK.dir&&BK.perm==='granted')&&!remindAsked&&Date.now()-lf>7*864e5&&(p.learn.reading.placed||!p.learn.reading.on)){remindAsked=1;if(!lf)try{localStorage.setItem('maxellie.craft.lastfile',String(Date.now()-6*864e5))}catch(e){}else setTimeout(()=>{if(scrName==='camp'&&!modalOpen)notice(`${img('chest',null,'big')}<h2>Backup time!</h2><p>Save a backup file of your progress. It goes to the Downloads folder.</p>`,[['Save backup file',saveFile],['Later',()=>{},'ghost']])},350)}}
+  if(p.learn.reading.on&&!p.learn.reading.placed&&!scanAsked[cur]){scanAsked[cur]=1;setTimeout(()=>{if(scrName==='camp'&&!modalOpen)caveScan(()=>show('camp'))},350)}
   $('#ch').onclick=()=>show('hero');$('#ms').onclick=()=>show('settings','camp');$('#gs').onclick=()=>show('gear','camp');$('#sw').onclick=()=>{cur=null;show('title')}},
  settings(back){const p=P(),s=p.settings;const st=Object.keys(CATS).filter(k=>p.stats[k]);
-  scr.innerHTML=`<div class="panel"><h2>Math settings for ${esc(p.name)}</h2><p class="dim2">Pick what to practice. Changes save right away.</p>
+  const L=p.learn;scr.innerHTML=`<div class="panel"><h2>Learning settings for ${esc(p.name)}</h2><p class="dim2">For grown-ups. Pick what to practice. Changes save right away.</p>
+  <h3>Read-aloud</h3><div class="lrow srow2"><label><input type="checkbox" id="lra" ${L.readAloud!==false?'checked':''}> Speaker buttons read questions, hints and messages</label><label><input type="checkbox" id="lar" ${L.autoRead!==false?'checked':''}> Read each question out loud by itself</label>${window.speechSynthesis?'':'<p class="dim2">This browser has no voice, so read-aloud is off.</p>'}<button class="btn ghost" id="ltest">Test the voice</button></div>
+  <h2 style="margin-top:22px">Math</h2><div class="lrow"><label><input type="checkbox" id="lad" ${L.adaptive!==false?'checked':''}> Adapt by itself: more of what's hard, review of what's learned, an easy one after two misses. The choices below are the limits.</label></div>
   <h3>Quick start</h3><div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button class="btn" data-pre="${k}">${v.n}</button>`).join('')}</div>
   <h3>Problem types</h3><div class="cats">${Object.entries(CATS).map(([k,c])=>`<label class="tog"><input type="checkbox" id="c_${k}" ${s.cats[k]?'checked':''}><span>${c.n}<small>${c.d}</small></span></label>`).join('')}</div>
   <h3>How big?</h3><div class="srow"><label>Numbers up to <select id="smax">${[10,20,100,1000].map(n=>`<option ${s.max===n?'selected':''}>${n}</option>`).join('')}</select></label><label>Times tables up to <select id="stimes">${[5,10,12].map(n=>`<option ${s.times===n?'selected':''}>${n}</option>`).join('')}</select></label></div>
   <h3>Answers</h3><div class="srow"><label><input type="radio" name="sty" id="sch" ${s.style==='choice'?'checked':''}> Tap a choice</label><label><input type="radio" name="sty" id="sty" ${s.style==='type'?'checked':''}> Type the answer</label><label><input type="checkbox" id="spics" ${s.pics?'checked':''}> Picture helpers (gems, dots, blocks)</label></div>
-  <h3>How ${esc(p.name)} is doing</h3>${st.length?st.map(k=>{const [r,t]=p.stats[k];return `<div class="stat"><span>${CATS[k].n}</span><div class="bar"><i style="width:${Math.round(r/t*100)}%"></i></div><span>${r} of ${t} first try</span></div>`}).join(''):'<p class="dim2">No problems solved yet. Go play!</p>'}
+  <div id="rdset"></div>
+  <h2 style="margin-top:22px">How ${esc(p.name)} is doing</h2>${progressHtml(p)}
   <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
   const sync=()=>{Object.keys(CATS).forEach(k=>s.cats[k]=$('#c_'+k).checked);if(!Object.values(s.cats).some(Boolean)){s.cats.add=true;$('#c_add').checked=true}s.max=+$('#smax').value;s.times=+$('#stimes').value;s.style=$('#sty').checked?'type':'choice';s.pics=$('#spics').checked;save()};
   scr.querySelectorAll('.cats input,.srow input,.srow select').forEach(e=>e.onchange=sync);
+  $('#lra').onchange=()=>{L.readAloud=$('#lra').checked;save();show('settings',back)};$('#lar').onchange=()=>{L.autoRead=$('#lar').checked;save()};$('#lad').onchange=()=>{L.adaptive=$('#lad').checked;save()};$('#ltest').onclick=()=>say(`Hi ${p.name}! This is how questions will sound. What is 3 plus 4?`,{force:1,raw:1});
+  if(window.readingSettings)readingSettings(p,back);
   scr.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{applyPreset(s,b.dataset.pre);save();show('settings',back)});
   $('#done').onclick=()=>show(back==='camp'&&p.hero?'camp':'title')},
  gear(back){const p=P();
   scr.innerHTML=`<div class="panel"><h2>${GEAR}Settings for ${esc(p.name)}</h2><p class="dim2">Progress saves by itself on this computer. These are extra tools for keeping it safe.</p>
   <h3>Save file</h3><p class="dim2">Download a copy of ${esc(p.name)}'s progress, or load one back in.</p><div class="row"><button class="btn" id="gsv">Save game to file</button><label class="btn ghost" for="glf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="glf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>
+  <h3>Automatic backup files</h3><div id="bkbox"></div>
+  <h3>Backups kept in this browser</h3><p class="dim2">The game keeps a copy of every player each day (last 7 days) and before every update (last 5 updates).</p><div id="snapbox"></div>
   <h3>Backup code</h3><p class="dim2">Copy this code to keep ${esc(p.name)}'s progress safe, or paste a code to restore it on any computer.</p>
-  <div class="row"><button class="btn" id="bcopy">Copy backup code</button><button class="btn ghost" id="bshow">Restore from a code</button></div><div id="bbox"></div>
+  <div class="row"><button class="btn" id="bcopy">Copy backup code</button><button class="btn ghost" id="bshow">Restore from a code</button></div><div id="bbox"></div>${(()=>{const u=getUndo();return u&&u.id===cur?`<h3>Undo</h3><p class="dim2">${esc(p.name)} was replaced by a restore or a save file. You can put back how ${esc(p.name)} was before (level ${u.profile?u.profile.level:"-"}).</p><div class="row"><button class="btn ghost" id="bundo">Undo the last restore</button></div>`:""})()}
   <h3>Remove player</h3><p class="dim2">Take ${esc(p.name)} off this computer. Their progress here is deleted, so copy a backup code first if you want to keep it.</p><div class="row"><button class="btn ghost" id="bdel" style="color:var(--pink)">Remove ${esc(p.name)} from this computer</button></div>
   <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
+  const bkUI=()=>{const b=$('#bkbox');if(!b)return;if(!hasFS()){b.innerHTML='<p class="dim2">This browser can\'t save backup files by itself. Use "Save game to file" now and then.</p>';return}
+   b.innerHTML=!BK.dir?`<p class="dim2">For a grown-up, one time on each Mac login: pick a folder (for example Documents). The game then saves a backup file for every player there each day, plus one before every update. If Chrome asks, choose <b>Allow on every visit</b>.</p><div class="row"><button class="btn go" id="bkp">Pick a backup folder</button></div>`
+    :BK.perm==='granted'?`<p>Saving backup files to the folder <b>${esc(BK.dir.name)}</b>. One file per player per day, named like "${esc(p.name)} backup ${today()}.json". To restore one, use Load a save file.</p><div class="row"><button class="btn ghost" id="bkp">Change folder</button><button class="btn ghost" id="bkn">Save a backup now</button></div>`
+    :`<p>Backup folder <b>${esc(BK.dir.name)}</b> needs permission again.</p><div class="row"><button class="btn go" id="bka">Allow backups</button><button class="btn ghost" id="bkp">Change folder</button></div>`;
+   const x=$('#bkp');if(x)x.onclick=async()=>{await bkPick();bkUI()};const y=$('#bka');if(y)y.onclick=async()=>{await bkAsk();bkUI()};const z=$('#bkn');if(z)z.onclick=async()=>{BK.last={};await writeBackups();z.textContent='Saved!'}};bkUI();
+  {const list=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SNAP)||k.startsWith(PRE))list.push(k)}}catch(e){}list.sort((a,b)=>a.replace(/^.*\.(snap|pre)\./,'')<b.replace(/^.*\.(snap|pre)\./,'')?1:-1);
+   const rows=list.map(k=>{let d;try{d=JSON.parse(localStorage.getItem(k))}catch(e){return ''}const q=d&&d.profiles&&d.profiles[cur];if(!q)return '';const isPre=k.startsWith(PRE),dt=k.replace(isPre?PRE:SNAP,'').split('.from-');
+    return `<div class="stat" style="grid-template-columns:1.4fr 1fr auto"><span>${isPre?`Before update (${esc(dt[0])})`:esc(dt[0])}</span><span class="dim2">Level ${q.level} · ${q.gems} gems · ${(q.team||[]).length} pet${(q.team||[]).length===1?'':'s'}</span><button class="btn ghost" data-snap="${esc(k)}">Restore</button></div>`}).join('');
+   $('#snapbox').innerHTML=rows||'<p class="dim2">No backups yet. One is made today.</p>';
+   scr.querySelectorAll('[data-snap]').forEach(b=>b.onclick=()=>{const d=JSON.parse(localStorage.getItem(b.dataset.snap)),q=fixProfile(JSON.parse(JSON.stringify(d.profiles[cur])));notice(`<h2>Restore ${esc(p.name)} from this backup?</h2><p>${esc(p.name)} goes back to level ${q.level} with ${q.gems} gems. You can undo this for one day.</p>`,[['Yes, restore',()=>{keepUndo(cur);DB.profiles[cur]=q;save();show('gear',back)}],['Cancel',()=>show('gear',back),'ghost']])})}
   $('#gsv').onclick=saveFile;$('#glf').onchange=e=>loadFile(e.target.files[0]);
   $('#bcopy').onclick=async()=>{const code='MEC2:'+enc(p);$('#bbox').innerHTML='<textarea id="bcode" readonly aria-label="Backup code"></textarea><p class="dim2" id="bmsg">Select all and copy this code.</p>';$('#bcode').value=code;$('#bcode').select();try{await navigator.clipboard.writeText(code);$('#bmsg').textContent='Copied! Paste it somewhere safe, like a note.'}catch(e){}};
   $('#bshow').onclick=()=>{$('#bbox').innerHTML='<textarea id="bin" aria-label="Paste backup code" placeholder="Paste a backup code here"></textarea><div class="row" style="margin-top:8px"><button class="btn go" id="brest">Restore ${esc(p.name)}</button></div><p class="dim2" id="bmsg"></p>';
-   $('#brest').onclick=()=>{try{const v=$('#bin').value.replace(/^MEC2:/,'');const np=fixProfile(dec(v));const from=np.name;const doIt=()=>{np.name=p.name;DB.profiles[cur]=np;save();notice(`${heroImg(np,'big')}<h2>Restored!</h2><p>${esc(np.name)} is back at level ${np.level} with ${np.gems} gems.</p>`,[['Great',()=>show('gear',back)]])};if(from&&from.toLowerCase()!==p.name.toLowerCase())notice(`<h2>Wait! This is ${esc(from)}'s save</h2><p>You're putting ${esc(from)}'s progress into <b>${esc(p.name)}</b>. Is that right?</p>`,[[`Yes, put it in ${p.name}`,doIt],['No, cancel',()=>show('gear',back),'ghost']]);else doIt()}catch(e){$('#bmsg').textContent="That code didn't work. Check that you pasted all of it."}}};
-  $('#bdel').onclick=()=>notice(`${heroImg(p,'big')}<h2>Remove ${esc(p.name)}?</h2><p>This deletes ${esc(p.name)}'s level ${p.level}, ${p.gems} gems and pets from this computer. It can't be undone unless you have a backup code or save file.</p>`,[[`Yes, remove ${p.name}`,()=>{delete DB.profiles[cur];DB.order=DB.order.filter(i=>i!==cur);if(!DB.order.length){DB.profiles.player=newProfile('Player','g1');DB.order=['player']}cur=null;save();show('title')},'ghost'],['Keep them',()=>show('gear',back)]]);
+   $('#brest').onclick=()=>{try{const v=$('#bin').value.replace(/^MEC2:/,'');const np=fixProfile(dec(v));const from=np.name;const doIt=()=>{keepUndo(cur);np.name=p.name;DB.profiles[cur]=np;save();notice(`${heroImg(np,'big')}<h2>Restored!</h2><p>${esc(np.name)} is back at level ${np.level} with ${np.gems} gems.</p>`,[['Great',()=>show('gear',back)]])};if(from&&from.toLowerCase()!==p.name.toLowerCase())notice(`<h2>Wait! This is ${esc(from)}'s save</h2><p>You're putting ${esc(from)}'s progress into <b>${esc(p.name)}</b>. Is that right?</p>`,[[`Yes, put it in ${p.name}`,doIt],['No, cancel',()=>show('gear',back),'ghost']]);else doIt()}catch(e){$('#bmsg').textContent="That code didn't work. Check that you pasted all of it."}}};
+  const bu=$('#bundo');if(bu)bu.onclick=()=>{const u=getUndo();if(!u)return;if(u.profile)DB.profiles[u.id]=fixProfile(u.profile);else{delete DB.profiles[u.id];DB.order=DB.order.filter(i=>i!==u.id)}try{localStorage.removeItem(UNDO)}catch(e){}save();if(!DB.profiles[cur]){cur=null;return show('title')}notice(`${heroImg(P(),'big')}<h2>Put back!</h2><p>${esc(P().name)} is back at level ${P().level} with ${P().gems} gems.</p>`,[['OK',()=>show('gear',back)]])};
+  $('#bdel').onclick=()=>notice(`${heroImg(p,'big')}<h2>Remove ${esc(p.name)}?</h2><p>This deletes ${esc(p.name)}'s level ${p.level}, ${p.gems} gems and pets from this computer. It can't be undone unless you have a backup code or save file.</p>`,[[`Yes, remove ${p.name}`,()=>{keepUndo(cur);delete DB.profiles[cur];DB.order=DB.order.filter(i=>i!==cur);if(!DB.order.length){DB.profiles.player=newProfile('Player','g1');DB.order=['player']}cur=null;save();show('title')},'ghost'],['Keep them',()=>show('gear',back)]]);
   $('#done').onclick=()=>show(back==='camp'&&P()&&P().hero?'camp':'title')},
- shop(){const p=P();scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Workshop</h2><button class="btn" id="bk">Back to camp</button></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
-  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<TIERS.length?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems${t>=4?'<small>Forge it: 3 problems in a row</small>':''}</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
-  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||5)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
+ shop(){const p=P();scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><h2 style="margin:0">Workshop</h2></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
+  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<TIERS.length?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems${p.gems<COST[t]?`<small>Need ${COST[t]-p.gems} more gems</small>`:''}${t>=4?'<small>Forge it: 3 problems in a row</small>':''}</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
+  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||5)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}${p.gems<ecost(x,nx)?` · need ${ecost(x,nx)-p.gems} more gems`:''}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
   $('#bk').onclick=()=>show('camp');
-  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];const N=t>=4?3:1;let i=0;const step=()=>ask(N>1?`Forge the ${TIERS[t]} ${ITEMS[k].n}! Problem ${i+1} of 3`:`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return show('shop');if(++i<N)return step();p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])});step()});
-  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
- nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Egg Nest</h2><button class="btn" id="bk">Back to camp</button></div>
+  scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];const N=t>=4?3:1;let i=0;const step=()=>ask(N>1?`Forge the ${TIERS[t]} ${ITEMS[k].n}! Problem ${i+1} of 3`:`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,kind:'craft',spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return show('shop');if(++i<N)return step();p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])});step()});
+  scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,kind:'enchant',spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
+ nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><h2 style="margin:0">Egg Nest</h2></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
-  <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',GOLDEGG,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.rareEggs}</b> rare egg${p.rareEggs===1?'':'s'}. Rare eggs come from bosses and from battles in Stage 3 and up. Five special pets hide inside! (${p.team.filter(t=>petDef(t.id).rare).length} of ${RARE_PETS.length} found)</p><button class="btn go" id="warmr" ${p.rareEggs?'':'disabled'}>Warm a rare egg</button></div></div>
-  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${p.team.length?p.team.map((t,i)=>{const d=petDef(t.id);return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
+  <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',GOLDEGG,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.rareEggs}</b> rare egg${p.rareEggs===1?'':'s'}. Rare eggs come from bosses and from battles in Stage 3 and up. Five special pets hide inside! (${p.team.filter(t=>(petDef(t.id)||{}).rare).length} of ${RARE_PETS.length} found)</p><button class="btn go" id="warmr" ${p.rareEggs?'':'disabled'}>Warm a rare egg</button></div></div>
+  <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${myTeam(p).length?p.team.map((t,i)=>{const d=petDef(t.id);if(!d)return '';return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
   $('#bk').onclick=()=>show('camp');
-  scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const f=p.team.find(x=>x.on);f.on=false}t.on=!t.on;save();show('nest')});
-  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
-  $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
+  scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const ons=p.team.filter(x=>x.on);return notice(`${img(petDef(t.id).spr,petDef(t.id).pal,'big')}<h2>Who should rest?</h2><p>Your team has 2 pets. Pick one to rest so ${esc(petDef(t.id).n)} can join.</p>`,ons.map(x=>[`Rest ${petDef(x.id).n}`,()=>{x.on=false;t.on=true;save();show('nest')}]).concat([['Cancel',()=>show('nest'),'ghost']]))}t.on=!t.on;save();show('nest')});
+  $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
+  $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
 };
 function hatch(rare){const p=P();if(rare)p.rareEggs--;else p.eggs--;const pool=rare?RARE_PETS:PETS,left=pool.filter(d=>!p.team.some(t=>t.id===d.id));let d,msg;
  if(left.length){d=pick(left);p.team.push(fixPet({id:d.id,on:p.team.filter(t=>t.on).length<2}));msg=`Meet <b>${d.n}</b>! Their first move is ${d.mv[0][0]}.`}
- else{const mine=p.team.filter(t=>pool.some(d=>d.id===t.id)),t=pick(mine.length?mine:p.team);t.power++;d=petDef(t.id);msg=`It was a power snack! <b>${d.n}</b> got stronger (Power ${t.power}).`}
+ else{const mine=p.team.filter(t=>pool.some(d=>d.id===t.id)),t=pick(mine.length?mine:myTeam(p));t.power++;d=petDef(t.id);msg=`It was a power snack! <b>${d.n}</b> got stronger (Power ${t.power}).`}
  save();notice(`${img(d.spr,d.pal,'big')}<h2>${rare&&left.length?'A RARE pet hatched!':'It hatched!'}</h2><p>${msg}</p>`,[['Yay!',()=>show('nest')]])}
 
 /* ---------- cave world ---------- */
@@ -615,6 +978,34 @@ battle:[
 "######.....########..#",
 "#g.........5.........#",
 "######################"]};
+/* more cave layouts; a saved adventure remembers which one (map), old saves use layout 0 */
+const MAPSET={rescue:[MAPS.rescue,["########################",
+"#P..g...#.......C......#",
+"#.......B..............#",
+"#...e...#.....g........#",
+"#####t###~~~~~~=~~~~####",
+"#.......#..............#",
+"#..C....b......g.......#",
+"#.......#..........e...#",
+"###B#####t######B#######",
+"#......g.......#.......#",
+"#..............b...C...#",
+"#....~~~~=~~...#.......#",
+"#....~~....~~..#####B###",
+"#.g..~~....~~..........#",
+"#....~~.H..~~.....C....#",
+"########################"]],battle:[MAPS.battle,["####################",
+"#P.....#......g....#",
+"#......#...2.......#",
+"#..1...t...........#",
+"#......#####..######",
+"##.#####...........#",
+"#.......g...3......#",
+"#...........#####..#",
+"#..4....#...#......#",
+"#.......#...#..5...#",
+"#g......#.......g..#",
+"####################"]]};
 let Wd=null,held=null,raf=0;
 function mkTex(base,sp,seed,extra){const c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,T,T);let s=seed*7919+13;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<20;i++){x.fillStyle=sp[Math.floor(r()*sp.length)];x.fillRect(Math.floor(r()*T),Math.floor(r()*T),r()<.5?1:2,1)}extra&&extra(x,r);return c}
 let TX=null;const TXA={};
@@ -628,10 +1019,10 @@ function buildTex(a){if(TXA[a.id])return TXA[a.id];const [fb,fs]=a.floor,[wb,ws,
   else if(a.id==='diamond'){if(i>=2){x.fillStyle=o1;[[4,4],[10,9],[6,12]].forEach(([px,py])=>{x.fillRect(px,py,2,2)});x.fillStyle=o2;x.fillRect(4,4,1,1);x.fillRect(10,9,1,1)}}}));
  const liq=[0,1].map(i=>mkTex(L[0],[L[1]],i+30,x=>{x.fillStyle=L[2];for(let y=2;y<T;y+=5){x.fillRect((y*3+i*5)%12,y,4,1)}if(a.lava){x.fillStyle=L[1];x.fillRect((i*7+3)%14,(i*5+8)%14,2,2)}}));
  return TXA[a.id]={floor,wall,liq}}
-function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face,area:Wd.area.id};save()}
-function startWorld(mode,areaId){const p=P(),sv=p.adv[mode],area=areaOf(areaId||(sv&&sv.area)||'cave'),base=areaMap(mode,area);
+function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face,area:Wd.area.id,map:Wd.mi||0};save()}
+function startWorld(mode,areaId){const p=P(),sv=p.adv[mode],area=areaOf(areaId||(sv&&sv.area)||'cave'),cont=sv&&(sv.area||'cave')===area.id,mi=cont?(sv.map||0):R(0,MAPSET[mode].length-1),base=areaMap(mode,area,mi);
  const okSave=sv&&(sv.area||'cave')===area.id&&Array.isArray(sv.g)&&sv.g.length===base.length&&sv.g.every((r,i)=>typeof r==='string'&&r.length===base[i].length);
- Wd={mode,area,parts:[],g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
+ Wd={mode,area,mi,parts:[],g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
  Wd.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){Wd.px=Wd.dx=x;Wd.py=Wd.dy=y;r[x]='.'}}));
  if(okSave){Wd.px=Wd.dx=sv.px;Wd.py=Wd.dy=sv.py}
  renderWorld();saveAdv();
@@ -643,10 +1034,10 @@ function pickArea(mode){const p=P(),open=areasOpen(p);
  notice(`<h2>Where to, ${esc(p.name)}?</h2><p class="dim2">Clear a Battle Quest stage or rescue Crystal to unlock the next area.</p><div class="areas">${AREAS.map((a,i)=>i<open?`<button class="btn area a-${a.id}" data-ar="${a.id}"><span class="aimg">${a.mon.slice(0,3).map(m=>img(m.spr,m.pal)).join('')}</span><b>${esc(a.n)}</b><small>${esc(a.blurb)}</small></button>`:`<div class="area locked"><span class="aimg">🔒</span><b>${esc(a.n)}</b><small>Clear ${i-open+1} more battle stage${i-open>0?'s':''} or rescue${i-open>0?'s':''} to open</small></div>`).join('')}</div>`,[['Back to camp',()=>show('camp'),'ghost']]);
  mod.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{closeModal();p.adv[mode]=null;save();startWorld(mode,b.dataset.ar)})}
 function renderWorld(){scrName='world';hud();buildTex(Wd.area);
- scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><span class="goal" id="goal"></span></div><div class="cvwrap"><canvas id="cv" width="${VW*T}" height="${VH*T}"></canvas><div id="toast"></div></div>
- <div class="pad"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="d" data-d="0,1" aria-label="Down">▼</button><button class="r" data-d="1,0" aria-label="Right">▶</button></div><div class="keys">Arrow keys or W A S D to move. Your spot saves when you go back to camp.</div>`;
+ scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><span class="goal" id="goal"></span></div><div class="wbody"><div class="cvwrap"><canvas id="cv" width="${VW*T}" height="${VH*T}"></canvas><div id="toast"></div></div>
+ <div class="side"><div class="pad"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="d" data-d="0,1" aria-label="Down">▼</button><button class="r" data-d="1,0" aria-label="Right">▶</button></div><div class="keys">Arrow keys or W A S D to move. Your spot saves when you go back to camp.</div></div></div>`;
  $('#bk').onclick=()=>{saveAdv();Wd=null;show('camp')};
- $('#goal').textContent=(Wd.mode==='rescue'?'Find Crystal the hedgehog!':`Monster gangs left: ${countMon()}`)+' · '+Wd.area.n;
+ {const gt=(Wd.mode==='rescue'?'Find Crystal the hedgehog!':`Monster gangs left: ${countMon()}`)+' · '+Wd.area.n;$('#goal').innerHTML=esc(gt)+' '+spk(gt+'. Use the arrows to walk.','sm')}
  scr.querySelectorAll('[data-d]').forEach(b=>{const d=b.dataset.d.split(',').map(Number);b.onpointerdown=e=>{e.preventDefault();press(d)};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>release(d)))});
  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 const countMon=()=>Wd.g.flat().filter(c=>/[1-5]/.test(c)).length;
@@ -669,13 +1060,13 @@ function tryMove(dx,dy){if(dx)Wd.face=dx;const x=Wd.px+dx,y=Wd.py+dy,g=Wd.g,c=g[
  if('#t'.includes(c))return;
  if(c==='~'){held=null;return toast(Wd.area.lava?'Too hot! That\'s lava. Find a bridge.':'Too deep to swim! Find a bridge.')}
  if(c==='o')return;
- if(c==='=')return solve('The bridge is broken! Solve to fix it.',{},()=>{floodSet(x,y,'=','_');toast('Bridge fixed!')});
- if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{spr:'boulder',pal:Wd.area.boulder},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
- if(c==='b')return solve(`A ${Wd.area.sleepy.n}! Solve quietly to tiptoe past.`,{spr:Wd.area.sleepy.spr,pal:Wd.area.sleepy.pal},()=>{g[y][x]='.';toast(`The ${Wd.area.sleepy.n.replace('sleepy ','')} wanders off. Shhh!`)});
- if(c==='C')return solve('A locked chest! Solve to open it.',{spr:'chest'},()=>{g[y][x]='o';const n=R(3,5)+2*enchLv(p,'pick','treasure');p.gems+=n;const egg=Math.random()<.4+eggBonus(p);if(egg)p.eggs++;toast(`+${n} gems${egg?' and a creature egg!':''}`)});
+ if(c==='=')return solve('The bridge is broken! Solve to fix it.',{kind:'bridge'},()=>{floodSet(x,y,'=','_');toast('Bridge fixed!')});
+ if(c==='B')return solve('A boulder blocks the way! Solve to mine it.',{kind:'boulder',spr:'boulder',pal:Wd.area.boulder},()=>{g[y][x]='.';const n=1+p.items.pick+enchLv(p,'pick','dig');p.gems+=n;toast(`Crunch! +${n} gem${n>1?'s':''}`)});
+ if(c==='b')return solve(`A ${Wd.area.sleepy.n}! Solve quietly to tiptoe past.`,{kind:'bat',spr:Wd.area.sleepy.spr,pal:Wd.area.sleepy.pal},()=>{g[y][x]='.';toast(`The ${Wd.area.sleepy.n.replace('sleepy ','')} wanders off. Shhh!`)});
+ if(c==='C')return solve('A locked chest! Solve to open it.',{kind:'chest',spr:'chest'},()=>{g[y][x]='o';const n=R(3,5)+2*enchLv(p,'pick','treasure');p.gems+=n;const egg=Math.random()<.4+eggBonus(p);if(egg)p.eggs++;toast(`+${n} gems${egg?' and a creature egg!':''}`)});
  if(c==='g'){g[y][x]='.';p.gems++;save();hud();toast('+1 gem');return step(x,y)}
  if(c==='e'){g[y][x]='.';p.eggs++;save();hud();toast('A creature egg! Hatch it at the Egg Nest.');return step(x,y)}
- if(c==='H'){Wd.busy=true;held=null;p.gems+=10;p.eggs++;p.rescues++;p.adv.rescue=null;save();hud();return notice(`<div>${heroImg(p,'big')} ${img('hog',null,'big')}</div><h2>You found Crystal!</h2><p>Crystal the hedgehog is safe and snuggly. She gives you <b>10 gems</b> and a <b>creature egg</b> as a thank you!</p>${areasOpen(p)<=AREAS.length&&areasOpen(p)>areasOpen(Object.assign({},p,{rescues:p.rescues-1}))?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(AREAS[areasOpen(p)-1].n)}!</p>`:''}`,[['Back to camp',()=>{Wd=null;show('camp')}],['Play again',()=>startWorld('rescue'),'cy']])}
+ if(c==='H'){Wd.busy=true;held=null;p.gems+=10;p.eggs++;p.rescues++;p.adv.rescue=null;save();hud();return notice(`<div>${heroImg(p,'big')} ${img('hog',null,'big')}</div><h2>You found Crystal!</h2><p>Crystal the hedgehog is safe and snuggly. She gives you <b>10 gems</b> and a <b>creature egg</b> as a thank you!</p>${areasOpen(p)<=AREAS.length&&areasOpen(p)>areasOpen(Object.assign({},p,{rescues:p.rescues-1}))?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(AREAS[areasOpen(p)-1].n)}!</p>`:''}`,[['Back to camp',()=>{Wd=null;show('camp')}],['Play again',()=>startWorld('rescue',Wd.area.id),'cy']])}
  if(/[1-5]/.test(c)){held=null;if(c==='5'&&countMon()>1)return toast(`${Wd.area.mon[4].n}: "Beat my friends first!"`);return startBattle(+c,x,y)}
  step(x,y)}
 function draw(ts){const cv=$('#cv');if(!cv)return;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const W=VW*T,H=VH*T;
@@ -719,7 +1110,7 @@ const STAL=(()=>{let s='0 0,100% 0,100% 30%';for(let i=19;i>=1;i--){const x=i*5;
 function startBattle(n,x,y){const p=P(),AM=Wd.area.mon,lead=AM[n-1],L=p.level,sk=1+.15*(p.stage-1);Wd.busy=true;saveAdv();
  const team=p.team.map((t,i)=>[t,i]).filter(([t])=>t.on).slice(0,2);
  const allies=[{kind:'h',name:p.name,spr:p.hero,hp:maxHp(p),max:maxHp(p)}].concat(team.map(([t,i])=>{const d=petDef(t.id);return{kind:'p',i,name:d.n,spr:d.spr,pal:d.pal,hp:petHp(t),max:petHp(t)}}));
- const mk=(m,role)=>{const hp=Math.round((14+L*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+L*.9)*sk+(m.boss?2:0)),boss:m.boss}};
+ const mk=(m,role)=>{const ML=1+(L-1)*.85,hp=Math.round((14+ML*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+ML*.9)*sk+(m.boss?2:0)),boss:m.boss}};
  const foes=[mk(lead,lead.boss?1.8:1)];for(let i=1;i<allies.length;i++)foes.push(mk(AM[R(0,3)],.8));
  B={x,y,allies,foes,turn:0,round:1,lead,area:Wd.area};scrName='battle';renderBattle();
  log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
@@ -729,7 +1120,7 @@ function renderBattle(){const card=(f,i,side)=>`<div class="ft${f.boss?' boss':'
  scr.innerHTML=`<div class="arena a-${(B.area||AREAS[0]).id}" id="arena"><div class="stal" style="clip-path:${STAL}"></div>${crys}<i class="torch" style="left:6%"></i><i class="torch" style="right:6%"></i>
  <div class="team2">${B.allies.map((f,i)=>card(f,i,'a')).join('')}</div><div class="team2 foes">${B.foes.map((f,i)=>card(f,i,'f')).join('')}</div><div class="fxl" id="fxl"></div></div>
  <div class="turn" id="turn"></div><div class="log" id="log" aria-live="polite"></div><div class="moves" id="moves"></div>`}
-function log(t){const l=$('#log');if(l)l.textContent=t}
+function log(t){const l=$('#log');if(l)l.innerHTML=`${spk(t,'sm')} ${esc(t)}`}
 function upd(){B.allies.forEach((f,i)=>{const e=$('#a'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('ko',f.hp<=0)});
  B.foes.forEach((f,i)=>{const e=$('#f'+i);if(!e)return;e.querySelector('.bar i').style.width=Math.max(0,f.hp/f.max*100)+'%';e.querySelector('.hpn').textContent=`${Math.max(0,f.hp)} / ${f.max}`;e.classList.toggle('dead',f.hp<=0)})}
 function center(el){const a=$('#arena').getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-a.left+r.width*(el.closest('.foes')?.75:.25),r.top-a.top+r.height/2]}
@@ -749,6 +1140,7 @@ function showTurn(){if(!B)return;scr.querySelectorAll('.ft').forEach(e=>e.classL
   if(a.kind==='h')html=(p.items.sword?['sword']:[]).concat(p.moves).map(id=>{const mv=MOVES[id];if(id==='sword'){const el=enchList(p,'sword');return `<button class="mv sw" data-m="sword">${itemImgE(p,'sword',p.items.sword,'mvi')}${esc(moveName('sword'))}<small>Power ${swordDmg(p)}${el.length?' · '+el.map(x=>enm(x,enchLv(p,'sword',x.id))).join(', '):''}</small></button>`}return `<button class="mv" data-m="${id}">${esc(moveName(id))}${mv.area?AT:''}<small>${mv.heal?`Heals the whole team ${mv.heal}`:mv.area?`Power ${Math.round(dmgOf(p,mv.pw)*.65)} to every monster`:`Power ${dmgOf(p,mv.pw)}`}</small></button>`}).join('');
   else{const t=p.team[a.i],d=petDef(t.id);html=d.mv.slice(0,t.moves).map((m,k)=>`<button class="mv" data-pm="${k}">${esc(m[0])}${m[2]?AT:''}<small>${m[2]?`Power ${Math.round(petDmg(t,m[1])*.65)} to every monster`:`Power ${petDmg(t,m[1])}`}</small></button>`).join('')}}
  $('#moves').innerHTML=html+`<button class="mv" id="run">Run away<small>Back to the cave</small></button>`;
+ {const nm=[...$('#moves').querySelectorAll('.mv')].map(b=>{const c=b.cloneNode(true);c.querySelectorAll('small,.tag,img').forEach(x=>x.remove());return c.textContent.trim()});$('#turn').insertAdjacentHTML('afterbegin',spk(plain($('#turn').innerHTML)+' The moves are: '+nm.join(', ')+'.','sm')+' ')}
  $('#moves').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>heroMove(b.dataset.m));
  $('#moves').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>petMove(+b.dataset.pm));
  const rv=$('#rev');if(rv)rv.onclick=revive;
@@ -791,7 +1183,7 @@ async function attackFx(kind,fromEl,toEls){const L=$('#fxl');if(!L||!fromEl||!to
  }}
 /* --- choosing a target --- */
 function chooseTargets(area,who){const foes=alive(B.foes);if(area)return Promise.resolve(foes);if(foes.length===1)return Promise.resolve(foes);
- return new Promise(res=>{$('#turn').innerHTML=`<b>${esc(who)}</b>: tap the monster you want to hit!`;$('#moves').innerHTML='<button class="mv" id="tcx">Pick a different move<small>Go back</small></button>';
+ return new Promise(res=>{$('#turn').innerHTML=`${spk(who+': tap the monster you want to hit!','sm')} <b>${esc(who)}</b>: tap the monster you want to hit!`;$('#moves').innerHTML='<button class="mv" id="tcx">Pick a different move<small>Go back</small></button>';
   const els=foes.map(f=>$('#f'+B.foes.indexOf(f)));const done=v=>{els.forEach(e=>{e.classList.remove('pickable');e.onclick=null;e.onkeydown=null;e.removeAttribute('tabindex');e.removeAttribute('role')});res(v)};
   els.forEach((e,i)=>{e.classList.add('pickable');e.setAttribute('role','button');e.tabIndex=0;e.onclick=()=>done([foes[i]]);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();done([foes[i]])}}});els[0]&&els[0].focus();
   $('#tcx').onclick=()=>{done(null);showTurn()}})}
@@ -800,7 +1192,7 @@ async function strike(attIdx,targets,dmg,kind,big,sup){const ae=$('#a'+attIdx);a
  targets.forEach((t,i)=>{t.hp-=dmg;anim(els[i],'hit');if(sup==='KNOCKOUT!'){fx(els[i],'ring');fx(els[i],'confetti')}fx(els[i],imp,(typeof sup==='string'?sup+' ':sup?'SUPER! ':'')+'-'+dmg,sup?'sup':'')});if(big||sup||targets.length>1)shake();upd()}
 async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='special'?HERO_PJ[HEROES[p.hero].fx]||'star':mv.pj;
  let targets=[];if(!mv.heal){targets=await chooseTargets(mv.area,nm);if(!targets)return}
- lockMoves();const first=await askP(`${nm}! Solve it to power up your move.`,{});
+ lockMoves();const first=await askP(`${nm}! Solve it to power up your move.`,{kind:'battle'});
  if(mv.heal){const h=first?mv.heal:Math.ceil(mv.heal/2);const al=alive(B.allies);await attackFx('heal',$('#a0'),al.map(f=>$('#a'+B.allies.indexOf(f))));al.forEach(f=>{f.hp=Math.min(f.max,f.hp+h);fx($('#a'+B.allies.indexOf(f)),'heal','+'+h,'heal')});upd();log(`Your team cheers! Everyone heals ${h}.`);await sleep(1000);return next()}
  const isS=id==='sword';let d=isS?swordDmg(p):dmgOf(p,mv.pw);if(mv.area)d=Math.round(d*.65);if(!first)d=Math.ceil(d/2);const sup=first&&Math.random()<.15+(isS?.1*enchLv(p,'sword','lucky'):0);if(sup)d=Math.round(d*1.5);
  const ko=isS&&enchLv(p,'sword','ko')&&Math.random()<.1;if(ko)d=Math.max(d,targets[0].hp);
@@ -811,16 +1203,16 @@ async function heroMove(id){const p=P(),mv=MOVES[id],nm=moveName(id),pj=id==='sp
  log(msg);await sleep(1000);next()}
 async function petMove(k){const a=B.allies[B.turn],ai=B.turn,t=P().team[a.i],d=petDef(t.id),m=d.mv[k];
  const targets=await chooseTargets(m[2],`${d.n}'s ${m[0]}`);if(!targets)return;lockMoves();
- const first=await askP(`${d.n} uses ${m[0]}! Solve it to power it up.`,{spr:d.spr,pal:d.pal,pet:a.i});
+ const first=await askP(`${d.n} uses ${m[0]}! Solve it to power it up.`,{kind:'battle',spr:d.spr,pal:d.pal,pet:a.i});
  let dm=petDmg(t,m[1]);if(m[2])dm=Math.round(dm*.65);if(!first)dm=Math.ceil(dm/2);const sup=first&&Math.random()<.12;if(sup)dm=Math.round(dm*1.5);
  await strike(ai,targets,dm,m[3]||d.fx,k===2,sup);log(m[2]?`${d.n}'s ${m[0]} hits ALL the monsters for ${dm} each!${sup?' SUPER HIT!':''}`:`${d.n}'s ${m[0]} hits ${targets[0].name} for ${dm}!${sup?' SUPER HIT!':''}`);await sleep(1000);next()}
-async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn++;if(B.turn<B.allies.length)return showTurn();await foesTurn();if(!B)return;B.turn=0;B.round++;
+async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn++;if(B.turn<B.allies.length)return showTurn();await foesTurn();if(!B)return;B.turn=0;B.round++;if(!alive(B.allies).length){log('Oh no, the whole team is knocked out! Solve problems to help everyone back up.');await sleep(1400);if(!B)return}
  const p=P(),hl=enchLv(p,'armor','heal'),h=B.allies[0];if(hl&&h.hp>0&&h.hp<h.max){h.hp=Math.min(h.max,h.hp+2*hl);upd();fx($('#a0'),'heal','+'+2*hl,'heal');log(`Healing armor gives ${h.name} +${2*hl} health.`)}
  showTurn()}
 async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> are attacking!';lockMoves();scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));
  for(const f of alive(B.foes)){const targets=alive(B.allies);if(!targets.length)break;const tg=pick(targets),ti=B.allies.indexOf(tg),fe=$('#f'+B.foes.indexOf(f)),te=$('#a'+ti);
   const area=f.m.area&&targets.length>1&&Math.random()<f.m.area,hitList=area?targets:[tg];
-  const dmgTo=x=>x.kind==='h'?Math.max(1,Math.round(f.atk*(area?.6:1))-p.items.armor-enchLv(p,'armor','shield')):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
+  const dmgTo=x=>x.kind==='h'?(r=>Math.max(1,Math.ceil(r*.4),r-p.items.armor-enchLv(p,'armor','shield')))(Math.round(f.atk*(area?.6:1))):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
   anim(fe,'lunge');await attackFx(f.m.pj||'blob',fe,hitList.map(x=>$('#a'+B.allies.indexOf(x))));
   let msg=area?`${f.name}: "${f.m.areaSay}"`:`${f.name}: "${f.m.say}"`,ko=[];
   hitList.forEach(x=>{const d=dmgTo(x),xe=$('#a'+B.allies.indexOf(x));x.hp=Math.max(0,x.hp-d);anim(xe,'hit');fx(xe,IMPACT[f.m.pj]||'sparkle','-'+d);if(x.kind==='h'){const raw=Math.round(f.atk*(area?.6:1)),bl=raw-d;if(bl>0){setTimeout(()=>fx(xe,'diamond','Blocked '+bl,'heal'),350);msg+=` ${p.name}'s armor blocked ${bl}!`}}if(!area)msg+=` ${x.name} takes ${d}.`;if(x.hp<=0)ko.push(x.name)});if(area){shake();msg+=' Everyone takes damage!'}upd();
@@ -837,9 +1229,9 @@ async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(
   if(left){renderWorld();return}const ar=Wd.area,was=areasOpen(p);p.stage++;p.adv.battle=null;save();Wd=null;const nu=areasOpen(p)>was?AREAS[was]:null;notice(`${img(ar.mon[4].spr,ar.mon[4].pal,'big')}<h2>${esc(ar.n)} cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>${nu?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(nu.n)}!</p>`:''}`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
-window.claude?.hot?.snapshot?.(()=>({cur}));
-const boot=d=>{if(d&&d.cur&&DB.profiles[d.cur]){cur=d.cur;show(P().hero?'camp':'hero')}else show('title')};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB,RW,RSK,graphs,chainPairs,wordSet,setCur:id=>{cur=id},read:{askPassword,askBuild,askChain,askSilly,askHeart,askRune}};/* for tests/check.js */
+show('title');
+if(bootMsg)notice(bootMsg==='snap'?'<h2>We fixed a save problem</h2><p>The saved game on this computer was damaged, so we loaded the most recent daily backup. A copy of the damaged save was kept too.</p>':'<h2>We found a save problem</h2><p>The saved game on this computer could not be read. A copy was kept safe. Ask a grown-up to load a save file or backup code.</p>',[['OK',()=>{}]]);
 }
 </script>
 </body>
