@@ -404,7 +404,7 @@ const AREAS=[
   bg:'#040a10',floor:['#28303a',['#323c48','#1f262e','#3a4655','#5a7080']],wall:['#56606b',['#646f7b','#4a535d'],'#3f4750','#8a96a3'],ore:['#7ff0ff','#ffffff'],glowOre:1,liq:['#3f8fbf','#5aa8d8','#d0f0ff'],amb:'glints',vig:'4,10,16',decor:['#bff8ff','#ffffff']}];
 const areaOf=id=>AREAS.find(a=>a.id===id)||AREAS[0];
 const areasOpen=p=>Math.min(AREAS.length,1+Math.max(0,(p.stage||1)-1)+(p.rescues||0));
-function areaMap(mode,a){const i=AREAS.indexOf(a);let m=MAPS[mode].slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0)m=addPools(m,i);return m}
+function areaMap(mode,a,mi=0){const i=AREAS.indexOf(a);let m=(MAPSET[mode][mi]||MAPSET[mode][0]).slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0)m=addPools(m,i);return m}
 function addPools(m,seed){const g=m.map(r=>[...r]),H=g.length,W=g[0].length;let sx,sy;g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){sx=x;sy=y}}));
  const ok=()=>{const seen=new Set([sx+','+sy]),q=[[sx,sy]];while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||'#t~'.includes(c)||seen.has(k))continue;seen.add(k);q.push([X,Y])}}
   return g.every((r,y)=>r.every((c,x)=>'#t~'.includes(c)||seen.has(x+','+y)))};
@@ -466,7 +466,7 @@ const CATS={
  missing:{n:'Missing numbers',d:'4 + ? = 10',make(s){const c=R(3,s.max),a=R(1,c-1);return{q:`${a} + ? = ${c}`,answer:c-a,vis:s.pics&&c<=20?gems(a)+OP('+ ? =')+gems(c):'',steps:c<=20?[`You start with ${a}. You need to get to ${c}.`,`Count up from ${a}, putting up one finger for each number, until you say ${c}.`,`How many fingers are up? That's the missing number!`]:[`Think: what do I add to ${a} to make ${c}?`,`It's the same as ${c} − ${a}.`,`Subtract ones first, then tens. What do you get?`]}}},
  compare:{n:'Comparing numbers',d:'Which is bigger?',make(s){const a=R(0,s.max);let b=R(0,s.max);while(b===a)b=R(0,s.max);return{q:'Which number is bigger?',answer:Math.max(a,b),choices:[a,b].map(String),force:1,vis:s.pics&&Math.max(a,b)<=20?`<div>${gems(a)}</div>${OP('or')}<div>${gems(b)}</div>`:'',steps:Math.max(a,b)<=20?[`Say the two numbers out loud: ${a} and ${b}.`,`Count from 1. Which number do you say later?`,`The number you say later is the bigger one!`]:[`Count the digits. More digits means a bigger number.`,`Same number of digits? Compare the first digit on the left.`,`If those match, compare the next digit. Which is bigger?`]}}},
  place:{n:'Tens and ones',d:'Place value',make(s){if(s.max>=1000&&Math.random()<.5){const n=R(100,999),pl=pick(['hundreds','tens','ones']),dg={hundreds:Math.floor(n/100),tens:Math.floor(n/10)%10,ones:n%10}[pl];return{q:`What digit is in the ${pl} place of ${n}?`,answer:dg,steps:[`A 3-digit number has hundreds, tens and ones.`,`From left to right: hundreds, then tens, then ones.`,`Point to the ${pl} spot in ${n}. What digit is there?`]}}const n=R(11,99),t=Math.floor(n/10),o=n%10,v=s.pics?`<span class="pv">${'<i class="rod"></i>'.repeat(t)}${'<i class="one"></i>'.repeat(o)}</span>`:'';return Math.random()<.5?{q:`How many tens are in ${n}?`,answer:t,vis:v,steps:[`${n} has two digits.`,`The left digit is the tens. The right digit is the ones.`,s.pics?`Count the tall yellow sticks. Each one is a ten!`:`What is the left digit of ${n}?`]}:{q:`${t} tens and ${o} ones make what number?`,answer:n,vis:v,steps:[`Each ten is a stick of 10.`,`Count the tens by 10s: 10${t>2?', 20':''}... Stop after ${t} tens.`,`Now count on ${o} more ones. What number did you reach?`]}}},
- mult:{n:'Multiplication',d:'4 × 6',make(s){const T=s.times,a=R(1,T),b=R(2,T);return{q:`${a} × ${b} = ?`,answer:a*b,vis:s.pics&&a*b<=50?`<span class="arr" style="--c:${b}">${'<i></i>'.repeat(a*b)}</span>`:'',steps:a===1?[`${a} × ${b} means 1 group of ${b}.`,`One group of something is just that thing!`,`So what is 1 × ${b}?`]:[`${a} × ${b} means ${a} groups of ${b}.`,`Skip count by ${b}, one jump for each group: ${b}${a>2?', '+2*b:''}...`,`Keep jumping until you've made ${a} jumps. Where did you land?`]}}},
+ mult:{n:'Multiplication',d:'4 × 6',make(s){const T=s.times,[a,b]=s._fact?shuf(s._fact.slice()):[R(1,T),R(2,T)];return{q:`${a} × ${b} = ?`,answer:a*b,vis:s.pics&&a*b<=50?`<span class="arr" style="--c:${b}">${'<i></i>'.repeat(a*b)}</span>`:'',steps:a===1?[`${a} × ${b} means 1 group of ${b}.`,`One group of something is just that thing!`,`So what is 1 × ${b}?`]:[`${a} × ${b} means ${a} groups of ${b}.`,`Skip count by ${b}, one jump for each group: ${b}${a>2?', '+2*b:''}...`,`Keep jumping until you've made ${a} jumps. Where did you land?`]}}},
  div:{n:'Division',d:'24 ÷ 6',make(s){const b=R(2,s.times),a=R(1,s.times),n=a*b;return{q:`${n} ÷ ${b} = ?`,answer:a,steps:[`${n} ÷ ${b} asks: how many groups of ${b} fit into ${n}?`,`Skip count by ${b} and keep track of your jumps: ${b}, ${2*b}...`,`Stop when you reach ${n}. How many jumps did you make?`]}}},
  story:{n:'Story problems',d:'Word problems',make(s,H){const ops=['add','sub'];if(s.cats.mult)ops.push('mult','mult');if(s.cats.div)ops.push('div');const op=pick(ops),sm=s.max<=20;let a,b,q,ans,steps,vis='';
   if(op==='add'){const hi=Math.min(9,s.max-1);a=sm?R(2,Math.max(2,hi)):R(12,Math.min(s.max,99));b=sm?R(1,Math.max(1,Math.min(9,s.max-a))):R(5,Math.min(s.max,99));ans=a+b;
@@ -484,7 +484,17 @@ const CATS={
  area:{n:'Area and perimeter',d:'Squares and sides',make(s){const w=R(2,6),h=R(2,5),v=`<span class="grid" style="--c:${w}">${'<i></i>'.repeat(w*h)}</span>`;return Math.random()<.6?{q:'What is the area? (How many squares?)',answer:w*h,vis:v,steps:[`Count the squares in the top row.`,`Count how many rows there are.`,`Multiply: rows × squares in a row. (Or count them all!)`]}:{q:`What is the perimeter? The sides are ${w} and ${h} long.`,answer:2*(w+h),vis:v,steps:[`Perimeter means the distance all the way around.`,`The top and bottom are ${w} each. The two sides are ${h} each.`,`Add all four sides: ${w} + ${h} + ${w} + ${h}.`]}}}
 };
 function numChoices(ans){const n=+ans,set=new Set([n]),ds=shuf(n>=20?[1,2,10,-1,-2,-10,5,-5]:[1,2,-1,-2,3,-3,4]);for(const d of ds){if(set.size>=4)break;if(n+d>=0)set.add(n+d)}return shuf([...set]).map(String)}
-function gen(s,H,force){const ks=Object.keys(CATS).filter(k=>s.cats[k]);const k=force&&CATS[force]?force:ks.length?pick(ks):'add';const p=CATS[k].make(s,H);p.cat=k;p.answer=String(p.answer);if(!p.choices)p.choices=numChoices(p.answer);p.choices=p.choices.map(String);return p}
+let missRun=0;
+/* adaptive picking: more of what's shaky, some review, an easy win after two misses in a row; the grown-up settings stay the limits */
+function catWeight(p,k){const ks=Object.keys(p.skills).filter(id=>id==='m.'+k||id.startsWith('m.'+k+'.'));if(!ks.length)return 2;const W={help:3,learning:2.5,practicing:1.2,strong:.5};
+ return ks.reduce((t,id)=>{const v=skillView(p.skills[id]);return t+(v.due?2:W[v.cls])},0)/ks.length}
+function adapt(s,ks){const p=cur&&P();if(!p||!p.learn||p.learn.adaptive===false||!ks.length)return {k:ks.length?pick(ks):'add',s};
+ let k;if(missRun>=2){k=ks.slice().sort((a,b)=>catWeight(p,a)-catWeight(p,b))[0]}else{const ws=ks.map(x=>catWeight(p,x)),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot;k=ks[ks.length-1];for(let i=0;i<ks.length;i++){r-=ws[i];if(r<=0){k=ks[i];break}}}
+ let s2=s;const B=[10,20,100,1000];
+ if(['add','sub','missing'].includes(k)){const bi=B.indexOf(s.max),id=`m.${k}.${s.max}`,sk=p.skills[id];if(bi>0&&(missRun>=2||(sk&&skillView(sk).cls==='help'&&Math.random()<.35)))s2=Object.assign({},s,{max:B[bi-1]})}
+ if(k==='mult'){const miss=[];Object.keys(p.skills).filter(id=>id.startsWith('m.mult.')).forEach(id=>Object.keys(p.skills[id].miss||{}).forEach(f=>{const [a,b]=f.split('×').map(Number);if(b<=s.times)miss.push([a,b])}));if(miss.length&&Math.random()<.4&&missRun<2)s2=Object.assign({},s,{_fact:pick(miss)})}
+ return {k,s:s2}}
+function gen(s,H,force){const ks=Object.keys(CATS).filter(k=>s.cats[k]);let k;if(force&&CATS[force])k=force;else{const a=adapt(s,ks);k=a.k;s=a.s}const p=CATS[k].make(s,H);p.cat=k;p.answer=String(p.answer);if(!p.choices)p.choices=numChoices(p.answer);p.choices=p.choices.map(String);return p}
 
 /* ---------- save data (v2, migrates v1) ---------- */
 const PRESETS={
@@ -523,7 +533,7 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
 /* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
-const APPVER='3.8',PRE='maxellie.craft.pre.';
+const APPVER='3.9',PRE='maxellie.craft.pre.';
 let preRaw=null;
 if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
@@ -563,7 +573,7 @@ const need=l=>40+l*20+(l>10?(l-10)*15:0),petNeed=l=>30+l*15;
 const maxHp=p=>30+p.level*5+p.items.armor*10+p.hpBonus,petHp=t=>18+t.lv*5;
 const dmgOf=(p,pw)=>Math.round(pw*(1+p.power*.25));
 const swordPw=p=>6+4*p.items.sword,swordDmg=p=>dmgOf(p,swordPw(p))+2*enchLv(p,'sword','fire');
-const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.08));
+const petDmg=(t,pw)=>Math.round(pw*(1+t.power*.25+t.lv*.12));
 const moveName=id=>id==='special'?HEROES[P().hero].special:id==='sword'?`${TIERS[P().items.sword-1]||''} Sword Strike`.trim():MOVES[id].n;
 const heroImg=(p,cls)=>p.hero?img(p.hero,null,cls):`<span class="ini">${esc(p.name[0]||'?')}</span>`;
 const eggBonus=p=>.1*enchLv(p,'pick','eggs');
@@ -602,7 +612,7 @@ const n2=q=>{const n=(String(q.q).match(/\d+/g)||[]).map(Number);return n.length
 const ERRN={'off by one':'Off by one (often counts the start number)','place value slip':'Mixes up tens and ones','skip counting slip':'Slips when skip counting','added instead of subtracting':'Adds when it should take away','other':'Other mistakes'};
 function track(q,ok,hints,secs,v,e6){const p=P(),id=skillOf(q),cat=q.cat;let k=p.skills[id];
  if(!k){const old=p.stats[cat];k=p.skills[id]={log:[],state:old&&old[1]>=10&&old[0]/old[1]>=.85?'practicing':'learning'}}
- const err=ok?'':(e6||errOf(q,v));k.log.push([ok?1:0,hints||0,Math.round(secs),dayN(),err]);if(k.log.length>20)k.log.shift();
+ const err=ok?'':(e6||errOf(q,v));missRun=ok?0:missRun+1;k.log.push([ok?1:0,hints||0,Math.round(secs),dayN(),err]);if(k.log.length>20)k.log.shift();
  const f=factOf(q);if(f){k.miss=k.miss||{};if(!ok)k.miss[f]=(k.miss[f]||0)+2;else if(k.miss[f]){k.miss[f]--;if(k.miss[f]<=0)delete k.miss[f]}}
  const L=k.log,last=n=>L.slice(-n),firsts=n=>last(n).filter(x=>x[0]).length,days=n=>new Set(last(n).map(x=>x[3])).size,t=dayN();
  if(k.state==='learning'){if(L.length>=10&&firsts(10)>=8&&days(10)>=2)k.state='practicing'}
@@ -687,7 +697,7 @@ Object.assign(ERRN,{'first sound':'Misses the first sound','last sound':'Misses 
 const rState=(p,sk)=>(p.skills[sk]||{}).state;
 const frontier=p=>RSEQ.find(sk=>!['practicing','strong'].includes(rState(p,sk)))||RSEQ[RSEQ.length-1];
 const unlocked=p=>RSEQ.slice(0,RSEQ.indexOf(frontier(p))+1);
-function pickRSkill(p){const fr=frontier(p),un=unlocked(p),t=dayN();
+function pickRSkill(p){const fr=frontier(p),un=unlocked(p),t=dayN();if(missRun>=2&&un.length>1){const easy=un.filter(sk=>sk!==fr&&p.skills[sk]&&['practicing','strong'].includes(p.skills[sk].state));if(easy.length)return pick(easy)}
  const shaky=un.filter(sk=>sk!==fr&&p.skills[sk]&&skillView(p.skills[sk]).cls==='help');
  const due=un.filter(sk=>sk!==fr&&p.skills[sk]&&p.skills[sk].state==='strong'&&p.skills[sk].due<=t);
  const rest=un.filter(sk=>sk!==fr);
@@ -851,7 +861,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.8</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 3.9</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Learning settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>${(()=>{const u=getUndo();return u&&u.profile&&!DB.profiles[u.id]?`<div class="addp"><button class="btn ghost" id="undorm">Bring back ${esc(u.profile.name)} (removed today)</button></div>`:''})()}</section>`;
@@ -875,7 +885,7 @@ const SCREENS={
  settings(back){const p=P(),s=p.settings;const st=Object.keys(CATS).filter(k=>p.stats[k]);
   const L=p.learn;scr.innerHTML=`<div class="panel"><h2>Learning settings for ${esc(p.name)}</h2><p class="dim2">For grown-ups. Pick what to practice. Changes save right away.</p>
   <h3>Read-aloud</h3><div class="lrow srow2"><label><input type="checkbox" id="lra" ${L.readAloud!==false?'checked':''}> Speaker buttons read questions, hints and messages</label><label><input type="checkbox" id="lar" ${L.autoRead!==false?'checked':''}> Read each question out loud by itself</label>${window.speechSynthesis?'':'<p class="dim2">This browser has no voice, so read-aloud is off.</p>'}<button class="btn ghost" id="ltest">Test the voice</button></div>
-  <h2 style="margin-top:22px">Math</h2>
+  <h2 style="margin-top:22px">Math</h2><div class="lrow"><label><input type="checkbox" id="lad" ${L.adaptive!==false?'checked':''}> Adapt by itself: more of what's hard, review of what's learned, an easy one after two misses. The choices below are the limits.</label></div>
   <h3>Quick start</h3><div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button class="btn" data-pre="${k}">${v.n}</button>`).join('')}</div>
   <h3>Problem types</h3><div class="cats">${Object.entries(CATS).map(([k,c])=>`<label class="tog"><input type="checkbox" id="c_${k}" ${s.cats[k]?'checked':''}><span>${c.n}<small>${c.d}</small></span></label>`).join('')}</div>
   <h3>How big?</h3><div class="srow"><label>Numbers up to <select id="smax">${[10,20,100,1000].map(n=>`<option ${s.max===n?'selected':''}>${n}</option>`).join('')}</select></label><label>Times tables up to <select id="stimes">${[5,10,12].map(n=>`<option ${s.times===n?'selected':''}>${n}</option>`).join('')}</select></label></div>
@@ -885,7 +895,7 @@ const SCREENS={
   <div class="mrow" style="justify-content:flex-start"><button class="btn go" id="done">Done</button></div></div>`;
   const sync=()=>{Object.keys(CATS).forEach(k=>s.cats[k]=$('#c_'+k).checked);if(!Object.values(s.cats).some(Boolean)){s.cats.add=true;$('#c_add').checked=true}s.max=+$('#smax').value;s.times=+$('#stimes').value;s.style=$('#sty').checked?'type':'choice';s.pics=$('#spics').checked;save()};
   scr.querySelectorAll('.cats input,.srow input,.srow select').forEach(e=>e.onchange=sync);
-  $('#lra').onchange=()=>{L.readAloud=$('#lra').checked;save();show('settings',back)};$('#lar').onchange=()=>{L.autoRead=$('#lar').checked;save()};$('#ltest').onclick=()=>say(`Hi ${p.name}! This is how questions will sound. What is 3 plus 4?`,{force:1,raw:1});
+  $('#lra').onchange=()=>{L.readAloud=$('#lra').checked;save();show('settings',back)};$('#lar').onchange=()=>{L.autoRead=$('#lar').checked;save()};$('#lad').onchange=()=>{L.adaptive=$('#lad').checked;save()};$('#ltest').onclick=()=>say(`Hi ${p.name}! This is how questions will sound. What is 3 plus 4?`,{force:1,raw:1});
   if(window.readingSettings)readingSettings(p,back);
   scr.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{applyPreset(s,b.dataset.pre);save();show('settings',back)});
   $('#done').onclick=()=>show(back==='camp'&&p.hero?'camp':'title')},
@@ -915,18 +925,18 @@ const SCREENS={
   const bu=$('#bundo');if(bu)bu.onclick=()=>{const u=getUndo();if(!u)return;if(u.profile)DB.profiles[u.id]=fixProfile(u.profile);else{delete DB.profiles[u.id];DB.order=DB.order.filter(i=>i!==u.id)}try{localStorage.removeItem(UNDO)}catch(e){}save();if(!DB.profiles[cur]){cur=null;return show('title')}notice(`${heroImg(P(),'big')}<h2>Put back!</h2><p>${esc(P().name)} is back at level ${P().level} with ${P().gems} gems.</p>`,[['OK',()=>show('gear',back)]])};
   $('#bdel').onclick=()=>notice(`${heroImg(p,'big')}<h2>Remove ${esc(p.name)}?</h2><p>This deletes ${esc(p.name)}'s level ${p.level}, ${p.gems} gems and pets from this computer. It can't be undone unless you have a backup code or save file.</p>`,[[`Yes, remove ${p.name}`,()=>{keepUndo(cur);delete DB.profiles[cur];DB.order=DB.order.filter(i=>i!==cur);if(!DB.order.length){DB.profiles.player=newProfile('Player','g1');DB.order=['player']}cur=null;save();show('title')},'ghost'],['Keep them',()=>show('gear',back)]]);
   $('#done').onclick=()=>show(back==='camp'&&P()&&P().hero?'camp':'title')},
- shop(){const p=P();scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Workshop</h2><button class="btn" id="bk">Back to camp</button></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
-  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<TIERS.length?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems${t>=4?'<small>Forge it: 3 problems in a row</small>':''}</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
-  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||5)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
+ shop(){const p=P();scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><h2 style="margin:0">Workshop</h2></div><p class="dim2">Spend gems, then solve a problem to hammer it together. You have ${p.gems} gems.</p><div class="cards">${Object.entries(ITEMS).map(([k,it])=>{const t=p.items[k],el=enchList(p,k);
+  return `<div class="card">${itemImgE(p,k,t||1)}<b>${t?TIERS[t-1]+' '+it.n:'No '+it.n.toLowerCase()+' yet'}${el.length?`<br><span style="color:var(--cy)">${el.map(x=>enm(x,enchLv(p,k,x.id))).join(' · ')}</span>`:''}</b><span class="dim2">${it.does}.${el.map(x=>' '+x.d(enchLv(p,k,x.id))+'.').join('')}</span>${t<TIERS.length?`<button class="btn go" data-k="${k}" ${p.gems<COST[t]?'disabled':''}>Craft ${TIERS[t]} ${it.n} · ${COST[t]} gems${p.gems<COST[t]?`<small>Need ${COST[t]-p.gems} more gems</small>`:''}${t>=4?'<small>Forge it: 3 problems in a row</small>':''}</button>`:'<span class="pix" style="font-size:11px;color:var(--gold)">Maxed out!</span>'}
+  <div class="ench">${t?ENCH[k].map(x=>{const lv=enchLv(p,k,x.id),nx=lv+1;return lv>=(x.max||5)?`<span class="dim2">${enm(x,lv)} is maxed!</span>`:`<button class="btn ${lv?'cy':''}" data-e="${k}:${x.id}" ${p.gems<ecost(x,nx)?'disabled':''}>${lv?'Upgrade':'Add'} ${enm(x,nx)} · ${ecost(x,nx)} gems<small>${x.d(nx)}${p.gems<ecost(x,nx)?` · need ${ecost(x,nx)-p.gems} more gems`:''}</small></button>`}).join(''):'<span class="dim2">Craft it first, then you can enchant it.</span>'}</div></div>`}).join('')}</div>`;
   $('#bk').onclick=()=>show('camp');
   scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=p.items[k];const N=t>=4?3:1;let i=0;const step=()=>ask(N>1?`Forge the ${TIERS[t]} ${ITEMS[k].n}! Problem ${i+1} of 3`:`Hammer time! Solve to craft the ${TIERS[t]} ${ITEMS[k].n}.`,{cancel:1,kind:'craft',spr:k,pal:{W:TIERC[t]}},ok=>{if(ok===null)return show('shop');if(++i<N)return step();p.gems-=COST[t];p.items[k]++;save();notice(`${itemImg(k,t+1,'big')}<h2>You crafted a ${TIERS[t]} ${ITEMS[k].n}!</h2>`,[['Awesome',()=>show('shop')]])});step()});
   scr.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.e.split(':'),x=enchDef(k,id),nx=enchLv(p,k,id)+1;ask(`Magic time! Solve to add ${enm(x,nx)}.`,{cancel:1,kind:'enchant',spr:k,pal:{W:TIERC[p.items[k]-1]}},ok=>{if(ok===null)return;p.gems-=ecost(x,nx);p.ench[k]=Object.assign({},p.ench[k],{[id]:nx});save();notice(`${itemImgE(p,k,p.items[k],'big')}<h2>${enm(x,nx)}!</h2><p>Your ${TIERS[p.items[k]-1]} ${ITEMS[k].n} glows with magic. ${x.d(nx)}.${enchList(p,k).length>1?` It now has ${enchList(p,k).length} enchantments!`:''}</p>`,[['Awesome',()=>show('shop')]])})})},
- nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><h2 style="margin:0">Egg Nest</h2><button class="btn" id="bk">Back to camp</button></div>
+ nest(){const p=P(),on=p.team.filter(t=>t.on).length;scr.innerHTML=`<div class="wtop"><button class="btn" id="bk">Back to camp</button><h2 style="margin:0">Egg Nest</h2></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',null,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.eggs}</b> egg${p.eggs===1?'':'s'}. Find eggs in chests, caves and battles. Warm an egg by solving 3 problems in a row and it hatches!</p><button class="btn go" id="warm" ${p.eggs?'':'disabled'}>Warm an egg</button></div></div>
   <div class="panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${img('egg',GOLDEGG,'big')}<div style="flex:1;min-width:200px"><p>You have <b>${p.rareEggs}</b> rare egg${p.rareEggs===1?'':'s'}. Rare eggs come from bosses and from battles in Stage 3 and up. Five special pets hide inside! (${p.team.filter(t=>(petDef(t.id)||{}).rare).length} of ${RARE_PETS.length} found)</p><button class="btn go" id="warmr" ${p.rareEggs?'':'disabled'}>Warm a rare egg</button></div></div>
   <h3>Your battle team</h3><p class="dim2">Tap a pet to bring them into battles. Your hero plus 2 pets makes a trio! (${on} of 2 picked)</p><div class="cards">${myTeam(p).length?p.team.map((t,i)=>{const d=petDef(t.id);if(!d)return '';return `<button class="card${t.on?' on':''}" data-t="${i}" style="border:0">${img(d.spr,d.pal)}<b>${d.n}${d.rare?' <span style="color:var(--gold)">★ Rare</span>':''}</b><span class="dim2">Level ${t.lv} · Power ${t.power} · Health ${petHp(t)}</span><div class="bar" style="width:100%"><i style="width:${Math.round(t.xp/petNeed(t.lv)*100)}%"></i></div><span class="dim2">Moves: ${d.mv.slice(0,t.moves).map(m=>m[0]).join(', ')}</span><span style="font-weight:900;color:${t.on?'var(--gold)':'var(--dim)'}">${t.on?'In battle team':'Resting'}</span></button>`}).join(''):'<p class="dim2">No pets yet. Hatch an egg!</p>'}</div>`;
   $('#bk').onclick=()=>show('camp');
-  scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const f=p.team.find(x=>x.on);f.on=false}t.on=!t.on;save();show('nest')});
+  scr.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=p.team[b.dataset.t];if(!t.on&&on>=2){const ons=p.team.filter(x=>x.on);return notice(`${img(petDef(t.id).spr,petDef(t.id).pal,'big')}<h2>Who should rest?</h2><p>Your team has 2 pets. Pick one to rest so ${esc(petDef(t.id).n)} can join.</p>`,ons.map(x=>[`Rest ${petDef(x.id).n}`,()=>{x.on=false;t.on=true;save();show('nest')}]).concat([['Cancel',()=>show('nest'),'ghost']]))}t.on=!t.on;save();show('nest')});
   $('#warm').onclick=()=>{let n=0;const step=()=>ask(`Warm the egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg'},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch()});step()};
   $('#warmr').onclick=()=>{let n=0;const step=()=>ask(`Warm the RARE egg! Problem ${n+1} of 3`,{cancel:1,kind:'egg',spr:'egg',pal:GOLDEGG},ok=>{if(ok===null)return show('nest');if(++n<3)return step();hatch(1)});step()}},
 };
@@ -968,6 +978,34 @@ battle:[
 "######.....########..#",
 "#g.........5.........#",
 "######################"]};
+/* more cave layouts; a saved adventure remembers which one (map), old saves use layout 0 */
+const MAPSET={rescue:[MAPS.rescue,["########################",
+"#P..g...#.......C......#",
+"#.......B..............#",
+"#...e...#.....g........#",
+"#####t###~~~~~~=~~~~####",
+"#.......#..............#",
+"#..C....b......g.......#",
+"#.......#..........e...#",
+"###B#####t######B#######",
+"#......g.......#.......#",
+"#..............b...C...#",
+"#....~~~~=~~...#.......#",
+"#....~~....~~..#####B###",
+"#.g..~~....~~..........#",
+"#....~~.H..~~.....C....#",
+"########################"]],battle:[MAPS.battle,["####################",
+"#P.....#......g....#",
+"#......#...2.......#",
+"#..1...t...........#",
+"#......#####..######",
+"##.#####...........#",
+"#.......g...3......#",
+"#...........#####..#",
+"#..4....#...#......#",
+"#.......#...#..5...#",
+"#g......#.......g..#",
+"####################"]]};
 let Wd=null,held=null,raf=0;
 function mkTex(base,sp,seed,extra){const c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,T,T);let s=seed*7919+13;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<20;i++){x.fillStyle=sp[Math.floor(r()*sp.length)];x.fillRect(Math.floor(r()*T),Math.floor(r()*T),r()<.5?1:2,1)}extra&&extra(x,r);return c}
 let TX=null;const TXA={};
@@ -981,10 +1019,10 @@ function buildTex(a){if(TXA[a.id])return TXA[a.id];const [fb,fs]=a.floor,[wb,ws,
   else if(a.id==='diamond'){if(i>=2){x.fillStyle=o1;[[4,4],[10,9],[6,12]].forEach(([px,py])=>{x.fillRect(px,py,2,2)});x.fillStyle=o2;x.fillRect(4,4,1,1);x.fillRect(10,9,1,1)}}}));
  const liq=[0,1].map(i=>mkTex(L[0],[L[1]],i+30,x=>{x.fillStyle=L[2];for(let y=2;y<T;y+=5){x.fillRect((y*3+i*5)%12,y,4,1)}if(a.lava){x.fillStyle=L[1];x.fillRect((i*7+3)%14,(i*5+8)%14,2,2)}}));
  return TXA[a.id]={floor,wall,liq}}
-function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face,area:Wd.area.id};save()}
-function startWorld(mode,areaId){const p=P(),sv=p.adv[mode],area=areaOf(areaId||(sv&&sv.area)||'cave'),base=areaMap(mode,area);
+function saveAdv(){if(!Wd)return;P().adv[Wd.mode]={g:Wd.g.map(r=>r.join('')),px:Wd.px,py:Wd.py,face:Wd.face,area:Wd.area.id,map:Wd.mi||0};save()}
+function startWorld(mode,areaId){const p=P(),sv=p.adv[mode],area=areaOf(areaId||(sv&&sv.area)||'cave'),cont=sv&&(sv.area||'cave')===area.id,mi=cont?(sv.map||0):R(0,MAPSET[mode].length-1),base=areaMap(mode,area,mi);
  const okSave=sv&&(sv.area||'cave')===area.id&&Array.isArray(sv.g)&&sv.g.length===base.length&&sv.g.every((r,i)=>typeof r==='string'&&r.length===base[i].length);
- Wd={mode,area,parts:[],g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
+ Wd={mode,area,mi,parts:[],g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
  Wd.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){Wd.px=Wd.dx=x;Wd.py=Wd.dy=y;r[x]='.'}}));
  if(okSave){Wd.px=Wd.dx=sv.px;Wd.py=Wd.dy=sv.py}
  renderWorld();saveAdv();
@@ -1072,7 +1110,7 @@ const STAL=(()=>{let s='0 0,100% 0,100% 30%';for(let i=19;i>=1;i--){const x=i*5;
 function startBattle(n,x,y){const p=P(),AM=Wd.area.mon,lead=AM[n-1],L=p.level,sk=1+.15*(p.stage-1);Wd.busy=true;saveAdv();
  const team=p.team.map((t,i)=>[t,i]).filter(([t])=>t.on).slice(0,2);
  const allies=[{kind:'h',name:p.name,spr:p.hero,hp:maxHp(p),max:maxHp(p)}].concat(team.map(([t,i])=>{const d=petDef(t.id);return{kind:'p',i,name:d.n,spr:d.spr,pal:d.pal,hp:petHp(t),max:petHp(t)}}));
- const mk=(m,role)=>{const hp=Math.round((14+L*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+L*.9)*sk+(m.boss?2:0)),boss:m.boss}};
+ const mk=(m,role)=>{const ML=1+(L-1)*.85,hp=Math.round((14+ML*6)*role*sk);return{m,name:m.n,spr:m.spr,pal:m.pal,hp,max:hp,atk:Math.round((2+ML*.9)*sk+(m.boss?2:0)),boss:m.boss}};
  const foes=[mk(lead,lead.boss?1.8:1)];for(let i=1;i<allies.length;i++)foes.push(mk(AM[R(0,3)],.8));
  B={x,y,allies,foes,turn:0,round:1,lead,area:Wd.area};scrName='battle';renderBattle();
  log(`${lead.boss?'The boss':'A monster gang'} appears!${lead.by?` (${lead.n} was invented by ${lead.by}!)`:''}`);showTurn()}
@@ -1174,7 +1212,7 @@ async function next(){if(!B)return;if(!alive(B.foes).length)return win();B.turn+
 async function foesTurn(){const p=P();$('#turn').innerHTML='<b>The monsters</b> are attacking!';lockMoves();scr.querySelectorAll('.ft').forEach(e=>e.classList.remove('act','tgt'));
  for(const f of alive(B.foes)){const targets=alive(B.allies);if(!targets.length)break;const tg=pick(targets),ti=B.allies.indexOf(tg),fe=$('#f'+B.foes.indexOf(f)),te=$('#a'+ti);
   const area=f.m.area&&targets.length>1&&Math.random()<f.m.area,hitList=area?targets:[tg];
-  const dmgTo=x=>x.kind==='h'?Math.max(1,Math.round(f.atk*(area?.6:1))-p.items.armor-enchLv(p,'armor','shield')):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
+  const dmgTo=x=>x.kind==='h'?(r=>Math.max(1,Math.ceil(r*.4),r-p.items.armor-enchLv(p,'armor','shield')))(Math.round(f.atk*(area?.6:1))):Math.max(1,Math.round(f.atk*.8*(area?.6:1)));
   anim(fe,'lunge');await attackFx(f.m.pj||'blob',fe,hitList.map(x=>$('#a'+B.allies.indexOf(x))));
   let msg=area?`${f.name}: "${f.m.areaSay}"`:`${f.name}: "${f.m.say}"`,ko=[];
   hitList.forEach(x=>{const d=dmgTo(x),xe=$('#a'+B.allies.indexOf(x));x.hp=Math.max(0,x.hp-d);anim(xe,'hit');fx(xe,IMPACT[f.m.pj]||'sparkle','-'+d);if(x.kind==='h'){const raw=Math.round(f.atk*(area?.6:1)),bl=raw-d;if(bl>0){setTimeout(()=>fx(xe,'diamond','Blocked '+bl,'heal'),350);msg+=` ${p.name}'s armor blocked ${bl}!`}}if(!area)msg+=` ${x.name} takes ${d}.`;if(x.hp<=0)ko.push(x.name)});if(area){shake();msg+=' Everyone takes damage!'}upd();

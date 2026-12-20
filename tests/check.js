@@ -3,7 +3,7 @@
 // 2) the problem generators always give exactly one right choice
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const PAGE='file://'+path.resolve(__dirname,'../index.html');
-let fails=0;const bad=m=>{fails++;console.log('  FAIL',m)};
+let fails=0;const APPVER=(fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8').match(/const APPVER='([^']+)'/)||[])[1];const bad=m=>{fails++;console.log('  FAIL',m)};
 const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
 (async()=>{const b=await chromium.launch();
  for(const f of fs.readdirSync(path.join(__dirname,'saves')).filter(x=>x.endsWith('.json'))){
@@ -21,7 +21,9 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
     (a.team||[]).forEach(t=>{const u=n.team.find(x=>x.id===t.id);if(!u)bad(`${id} lost pet ${t.id}`);else if(t.lv)num(t.lv,u.lv,`${id} pet ${t.id} lv`)});
     for(const it in a.ench||{}){const e=a.ench[it];const want=typeof e.id==='string'?{[e.id]:e.lv}:e;for(const x in want)num(want[x],(n.ench[it]||{})[x]||0,`${id} ench ${it}.${x}`)}
     for(const c in a.stats||{})num(a.stats[c][1],(n.stats[c]||[0,0])[1],`${id} stats ${c}`);
-    for(const m in a.adv||{})if(a.adv[m]&&!n.adv[m])bad(`${id} lost ${m} adventure`)}}
+    for(const m in a.adv||{})if(a.adv[m]&&!n.adv[m])bad(`${id} lost ${m} adventure`);
+    for(const sk in a.skills||{}){const o=a.skills[sk],u=(n.skills||{})[sk];if(!u||u.state!==o.state||u.log.length<o.log.length)bad(`${id} skill ${sk} changed`)}
+    if(a.learn){if(!n.learn||n.learn.reading.placed!==a.learn.reading.placed||JSON.stringify(n.learn.mix)!==JSON.stringify(a.learn.mix))bad(`${id} learning settings changed`)}}}
   // open every screen for every player
   for(const id of Object.keys(src.profiles)){await pg.click(`[data-id="${id}"]`);await pg.waitForTimeout(600);
    if(await pg.$('#modal:not(.hide)')){const t=await pg.textContent('#modal');if(/gift/i.test(t))bad(`${id}: the fresh-start gift ran again`);const later=await pg.$('#modal .btn.ghost');if(later)await later.click();else bad(`${id}: unexpected pop-up: ${t.slice(0,60)}`)}
@@ -31,7 +33,7 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
    await pg.click('#t2');await pg.waitForTimeout(80);const mb=await pg.$('#modal .btn');if(mb)await mb.click();await pg.waitForTimeout(200);
    if(await pg.$('#modal:not(.hide) .btn')){await pg.click('#modal:not(.hide) .btn')}await pg.waitForTimeout(150);const bk=await pg.$('#bk');if(bk)await bk.click();else{const g=await pg.$('#modal .btn.ghost');g&&await g.click()}
    await pg.waitForTimeout(100);const sw=await pg.$('#sw');if(sw)await sw.click();else await pg.evaluate(()=>location.reload());await pg.waitForTimeout(100)}
-  {const ks=await pg.evaluate(()=>Object.keys(localStorage));if(!ks.some(k=>k.startsWith('maxellie.craft.pre.')))bad('no before-update copy was kept');if(!ks.some(k=>k.startsWith('maxellie.craft.snap.')))bad('no daily snapshot')}
+  {const ks=await pg.evaluate(()=>Object.keys(localStorage));if(src.appVer!==APPVER&&!ks.some(k=>k.startsWith('maxellie.craft.pre.')))bad('no before-update copy was kept');if(!ks.some(k=>k.startsWith('maxellie.craft.snap.')))bad('no daily snapshot')}
   errs.forEach(e=>bad('page error: '+e));await ctx.close()}
  // corrupt save is parked, not thrown away
  {const ctx=await b.newContext();const pg=await ctx.newPage();await pg.goto(PAGE);await pg.evaluate(()=>{localStorage.clear();localStorage.setItem('maxellie.craft.v2','{"profiles":{"max":{"name":"Ma')});await pg.reload();
