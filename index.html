@@ -297,6 +297,7 @@ button:focus-visible,label.btn:focus-visible{outline:4px solid var(--cy);outline
 .rune{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font:900 52px/1 Nunito,system-ui,sans-serif;color:#d07bff;text-shadow:0 0 12px rgba(208,123,255,.6)}
 .rune .cut{width:26px;height:64px;border:0;background:repeating-linear-gradient(to bottom,rgba(255,207,63,.55) 0 6px,transparent 6px 12px) center/3px 100% no-repeat;border-radius:8px;cursor:pointer;position:relative}.rune .cut:hover{background:rgba(255,207,63,.35)}.rune .cut::after{content:"";position:absolute;inset:-4px -6px}
 .rune .chunk{background:#2a1f3a;border-radius:10px;padding:6px 12px;box-shadow:0 0 0 3px #6b4a9b}.rune .dot{margin:0 8px;color:var(--gold)}
+.perim{display:grid;justify-items:center;gap:4px}.perim svg{max-width:100%;height:auto}
 .sndon{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px auto;padding:8px 12px;border-radius:12px;background:#1d3a2a;box-shadow:0 0 0 3px #4fd07a;font-weight:900;max-width:520px}.sndon .bigspk svg{width:40px;height:40px;color:#7bffa8;animation:spkp 1.2s infinite alternate}@keyframes spkp{to{transform:scale(1.15)}}
 p.say{display:flex;align-items:center;gap:10px}
 .px.sil{filter:brightness(0) drop-shadow(0 0 2px #6b5a7b);opacity:.8}
@@ -493,7 +494,7 @@ const CATS={
  shapes:{n:'Shapes',d:'Count the sides',make(s){const n=pick([3,4,5,6,8]);if(s.max>20&&Math.random()<.5)return{q:'What is this shape called?',answer:SHAPES[n],choices:shuf(Object.values(SHAPES).filter(x=>x!==SHAPES[n])).slice(0,3).concat(SHAPES[n]).sort(()=>Math.random()-.5),force:1,vis:poly(n),steps:[`First count the straight sides.`,`Triangle = 3, square = 4, pentagon = 5.`,`Hexagon = 6, octagon = 8. Which one matches?`]};return{q:'How many sides does this shape have?',answer:n,vis:poly(n),steps:[`Put your finger on one corner of the shape.`,`Slide along each straight side and count: 1, 2, 3...`,`Stop when you get back to where you started. How many sides?`]}}},
  time:{n:'Telling time',d:'Read the clock',make(s){const mins=s.max<=20?[0,30]:s.max<=100?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];const h=R(1,12),m=pick(mins),a=fmtT(h,m);return{q:'What time does the clock show?',answer:a,force:1,vis:clock(h,m),choices:fill(new Set([a,fmtT(h===1?12:h-1,m),fmtT(h,(m+30)%60)]),()=>fmtT(R(1,12),pick(mins))),steps:[`Find the short dark hand. It points to the hour.${m>=30?' If it is between two numbers, use the smaller one.':''}`,`Find the long pink hand. It shows the minutes.`,m===0?'Long hand straight up at 12 means :00.':m===30?'Long hand straight down at 6 means :30.':'For the long hand, count by 5s from the 12 to where it points.']}}},
  frac:{n:'Fractions',d:'Parts of a whole',make(s){const ds=s.max<=100?[2,3,4]:[2,3,4,6,8];if(s.max>=1000&&Math.random()<.35){let d1=pick(ds),d2=pick(ds);while(d2===d1)d2=pick(ds);return{q:'Which fraction is bigger?',answer:`1/${Math.min(d1,d2)}`,choices:[`1/${d1}`,`1/${d2}`],force:1,vis:`<div>${fbar(1,d1)}</div><div>${fbar(1,d2)}</div>`,steps:[`Look at the two bars. Each has one pink piece.`,`Which pink piece is longer?`,`Fewer pieces means each piece is bigger!`]}}const d=pick(ds),n=R(1,d-1),a=`${n}/${d}`;const fv=x=>{const [t,b]=x.split('/').map(Number);return t/b},cs=[a],addc=x=>{if(!cs.some(c=>Math.abs(fv(c)-fv(x))<1e-9))cs.push(x)};[`${d-n}/${d}`,`${n}/${d+1}`].forEach(addc);let g=0;while(cs.length<4&&g++<80){const y=pick([2,3,4,5,6,8]);addc(`${R(1,y-1)}/${y}`)}return{q:'What fraction of the bar is colored?',answer:a,force:1,vis:fbar(n,d),choices:shuf(cs),steps:[`Count the pink parts. That's the TOP number.`,`Count ALL the parts. That's the BOTTOM number.`,`Put them together: pink parts / all parts.`]}}},
- area:{n:'Area and perimeter',d:'Squares and sides',make(s){const w=R(2,6),h=R(2,5),v=`<span class="grid" style="--c:${w}">${'<i></i>'.repeat(w*h)}</span>`;return Math.random()<.6?{q:'What is the area? (How many squares?)',answer:w*h,vis:v,steps:[`Count the squares in the top row.`,`Count how many rows there are.`,`Multiply: rows × squares in a row. (Or count them all!)`]}:{q:`What is the perimeter? The sides are ${w} and ${h} long.`,answer:2*(w+h),vis:v,steps:[`Perimeter means the distance all the way around.`,`The top and bottom are ${w} each. The two sides are ${h} each.`,`Add all four sides: ${w} + ${h} + ${w} + ${h}.`]}}}
+ area:{n:'Area and perimeter',d:'Squares and sides',make(s){const w=R(2,6),h=R(2,5),v=`<span class="grid" style="--c:${w}">${'<i></i>'.repeat(w*h)}</span>`;return Math.random()<.6?{q:'What is the area? (How many squares?)',answer:w*h,vis:v,steps:[`Count the squares in the top row.`,`Count how many rows there are.`,`Multiply: rows × squares in a row. (Or count them all!)`]}:{q:`What is the perimeter? The sides are ${w} and ${h} long.`,answer:2*(w+h),vis:perimVis(w,h),steps:[`Perimeter means the distance all the way around.`,`The top and bottom are ${w} each. The two sides are ${h} each.`,`Add all four sides: ${w} + ${h} + ${w} + ${h}.`]}}}
 };
 function numChoices(ans){const n=+ans,set=new Set([n]),ds=shuf(n>=20?[1,2,10,-1,-2,-10,5,-5]:[1,2,-1,-2,3,-3,4]);for(const d of ds){if(set.size>=4)break;if(n+d>=0)set.add(n+d)}return shuf([...set]).map(String)}
 let missRun=0;
@@ -547,7 +548,7 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
 /* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
-const APPVER='4.1',PRE='maxellie.craft.pre.';
+const APPVER='4.2',PRE='maxellie.craft.pre.';
 let preRaw=null;
 if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
@@ -650,30 +651,46 @@ function progressHtml(p){const ids=Object.keys(p.skills).filter(id=>p.skills[id]
 function skillView(k){const L=k.log,n=Math.min(10,L.length),r=L.slice(-n).filter(x=>x[0]).length,help=k.state==='learning'&&n>=5&&r/n<.6;
  return {label:help?'Needs help':{learning:'Learning',practicing:'Practicing',strong:'Strong'}[k.state],cls:help?'help':k.state,r,n,due:k.state==='strong'&&k.due<=dayN()}}
 
+/* perimeter: a fence around the field, side lengths on all four sides, a dot on every step of the fence, and a little bug walking all the way around */
+function perimVis(w,h){const c=40,m=34,W=w*c,H=h*c,x0=m,y0=m,X=x0+W,Y=y0+H;let g='';for(let i=1;i<w;i++)g+=`<line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${Y}"/>`;for(let j=1;j<h;j++)g+=`<line x1="${x0}" y1="${y0+j*c}" x2="${X}" y2="${y0+j*c}"/>`;
+ let dots='';for(let i=0;i<=w;i++){dots+=`<circle cx="${x0+i*c}" cy="${y0}" r="3.5"/><circle cx="${x0+i*c}" cy="${Y}" r="3.5"/>`}for(let j=1;j<h;j++){dots+=`<circle cx="${x0}" cy="${y0+j*c}" r="3.5"/><circle cx="${X}" cy="${y0+j*c}" r="3.5"/>`}
+ const lab=(x,y,t,col)=>`<text x="${x}" y="${y}" fill="${col}" text-anchor="middle" dominant-baseline="middle">${t}</text>`,path=`M${x0} ${y0}H${X}V${Y}H${x0}Z`;
+ return `<div class="perim"><svg viewBox="0 0 ${W+2*m} ${H+2*m}" width="${W+2*m}" height="${H+2*m}" role="img" aria-label="A rectangle ${w} long and ${h} tall with a fence all the way around it">
+ <rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#2f5a2a"/><g stroke="#4f7a46" stroke-width="1">${g}</g>
+ <path d="${path}" fill="none" stroke="#ffcf3f" stroke-width="6" stroke-linejoin="round"/><g fill="#fff">${dots}</g>
+ <g font-weight="900" font-size="24">${lab(x0+W/2,y0-17,w,'#ffe27a')}${lab(x0+W/2,Y+19,w,'#ffe27a')}${lab(x0-17,y0+H/2,h,'#7ff3e8')}${lab(X+17,y0+H/2,h,'#7ff3e8')}</g>
+ <g><circle r="8" fill="#ff6fae" stroke="#fff" stroke-width="2"/><circle r="2" cx="3" cy="-2" fill="#000"/><animateMotion dur="${(w+h)*.9}s" repeatCount="indefinite" path="${path}"/></g></svg>
+ <span class="dim2">The perimeter is the fence all the way around the outside. Add up every side.</span></div>`}
 const norm=v=>String(v).trim().toLowerCase().replace(/\s+/g,'');
-function ask(title,opt,done){if(readingTurn(opt))return askReading(title,opt,done);const p=P();let q=null,choice,wrong=0,wq=0,counted=false,over=false,shown=0,retry=false;
+/* under every problem: Back away (where allowed), Skip (math only, costs gems, once per problem) and Back to camp (in an adventure) */
+const SKIPC=5;
+const exitRow=(opt,extra='')=>{const b=(opt.cancel?'<button class="btn ghost" id="cx">Back away</button>':'')+extra+(Wd?'<button class="btn ghost" id="tocamp">Back to camp</button>':'');return b?`<div class="mrow">${b}</div>`:''};
+function goCamp(){closeModal();B=null;held=null;if(Wd){Wd.busy=false;saveAdv();Wd=null}show('camp')}
+mod.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tocamp'))goCamp()});
+function ask(title,opt,done){if(readingTurn(opt))return askReading(title,opt,done);const p=P();let q=null,choice,wrong=0,wq=0,counted=false,over=false,shown=0,retry=false,skipped=false;
  let t0=0;const render=()=>{q=retry?gen(p.settings,p.name,q.cat):gen(p.settings,p.name);choice=p.settings.style==='choice'||q.force;wq=0;shown=0;t0=performance.now();const wordy=q.choices.some(c=>/[a-z]{2}/i.test(c));
  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try one like it.</p>':''}<div class="qrow"><div class="q${q.long?' long':''}">${esc(q.q)}</div>${spk(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
  ${choice?`<div class="ch">${q.choices.map(c=>`<button class="cb" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${wordy?`<div class="qrow" style="margin-top:8px">${spk('The choices are: '+q.choices.join(', '),'sm')}<span class="dim2">Hear the choices</span></div>`:''}`:`<form class="af" id="af"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn go">Check</button></form>`}
- <div class="fb2" id="fbk" aria-live="polite"></div><button class="hintbtn" id="hb">Need a hint?</button><ol class="hints" id="hints" aria-live="polite"></ol>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+ <div class="fb2" id="fbk" aria-live="polite"></div><button class="hintbtn" id="hb">Need a hint?</button><ol class="hints" id="hints" aria-live="polite"></ol>${exitRow(opt,skipped?'':`<button class="btn ghost" id="skp"${p.gems<SKIPC?' disabled':''}>${p.gems<SKIPC?`Skip needs ${SKIPC} gems`:`Skip this one: ${SKIPC} gems`}</button>`)}`,{say:''});
  if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say((retry?'Your turn! Try one like it. ':title+(/[.!?]$/.test(title)?' ':'. '))+q.q),120);
  const fbk=$('#fbk'),hb=$('#hb'),hl=$('#hints');
  const more=o=>{if(shown>=q.steps.length)return;const li=document.createElement('li');li.dataset.n=shown+1;li.innerHTML=esc(q.steps[shown])+spk(q.steps[shown],'sm');hl.appendChild(li);if(o&&o.speak&&p.learn.autoRead===true)say(q.steps[shown]);shown++;hb.textContent=shown<q.steps.length?'Next hint':'You can do it!';if(shown>=q.steps.length)hb.disabled=true};
  hb.onclick=()=>more({speak:1});
  /* after too many wrong taps, guessing stops paying: show the worked steps, then a fresh problem of the same kind */
- const worked=()=>{over=true;while(shown<q.steps.length)more();hb.classList.add('hide');mod.querySelectorAll('.cb').forEach(b=>{b.disabled=true;if(norm(b.dataset.v)===norm(q.answer))b.classList.add('right')});
+ const worked=()=>{over=true;while(shown<q.steps.length)more();mod.querySelectorAll('#ans,#af .btn').forEach(x=>x.disabled=true);hb.classList.add('hide');mod.querySelectorAll('.cb').forEach(b=>{b.disabled=true;if(norm(b.dataset.v)===norm(q.answer))b.classList.add('right')});
   fbk.className='fb2';fbk.innerHTML=`Let's work it out together. Read the steps below. The answer is <b>${esc(q.answer)}</b>.<div class="mrow"><button class="btn go" id="tl">Try one like it</button></div>`;
   $('#tl').onclick=()=>{retry=true;over=false;render()};$('#tl').focus();if(p.learn.autoRead===true)say(`Let's work it out together. The answer is ${q.answer}.`)};
  const check=(v,btn)=>{if(over)return;const ok=norm(v)===norm(q.answer);if(!counted){counted=true;stat(q.cat,ok);track(q,ok,shown,(performance.now()-t0)/1000,v)}
   if(ok){over=true;fbk.className='fb2';fbk.innerHTML='<b class="yes">Yes! Great job!</b>';mod.querySelectorAll('button,input').forEach(b=>b.disabled=true);btn&&btn.classList.add('right');const xp=wrong?4:10;addXP(xp);if(opt.pet!=null)addPetXP(opt.pet,xp);setTimeout(()=>{closeModal();afterLv(()=>done(wrong===0))},900)}
   else{wrong++;wq++;if(btn)btn.disabled=true;fbk.className='fb2 no';
    if(choice&&wq>=Math.min(2,q.choices.length-1))return worked();
-   if(wq>=4&&!choice){fbk.innerHTML=`The answer is <b>${esc(q.answer)}</b>. Type it in to keep going!`}
+   if(wq>=4&&!choice)return worked();
    else{fbk.textContent=wq===1?'Not quite! Here is a hint:':'Try again! Here is another hint:';more({speak:1});hb.classList.remove('pulse');void hb.offsetWidth;hb.classList.add('pulse')}
    const i=$('#ans');if(i){i.value='';i.focus()}}};
  mod.querySelectorAll('.cb').forEach(b=>b.onclick=()=>check(b.dataset.v,b));
  const f=$('#af');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#ans').value;if(v.trim())check(v)};
- const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)}};
+ const cx=$('#cx');if(cx)cx.onclick=()=>{closeModal();done(null)};
+ const sk=$('#skp');if(sk)sk.onclick=()=>{if(p.gems<SKIPC||skipped)return;p.gems-=SKIPC;skipped=true;save();hud();retry=false;over=false;render();const f2=$('#fbk');if(f2){f2.className='fb2';f2.textContent=`Skipped! That cost ${SKIPC} gems. Here is a new one.`}}};
  render()}
 const askP=(title,opt)=>new Promise(r=>ask(title,opt,r));
 function notice(html,btns){modal(html+`<div class="mrow">${btns.map((b,i)=>`<button class="btn ${b[2]||'go'}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`);mod.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeModal();btns[b.dataset.i][1]()})}
@@ -731,7 +748,7 @@ function rDone(opt,done,first,fbk){fbk.className='fb2';fbk.innerHTML='<b class="
 /* Password Word: read the word, tap its picture */
 function askPassword(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retry=false,sk=sk0||pickRSkill(p),t0=0,set;
  const render=()=>{set=wordSet(p,sk);const w=set.T.w;t0=performance.now();let wq=0,over=false;
-  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Read this one.</p>':''}<p class="dim2">Read the word. Tap a letter to hear its sound.</p>${tileHtml(w)}<div class="ch pics">${set.choices.map(x=>`<button class="cb pic" data-v="${x.w}" aria-label="picture">${x.emo}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Read this one.</p>':''}<p class="dim2">Read the word. Tap a letter to hear its sound.</p>${tileHtml(w)}<div class="ch pics">${set.choices.map(x=>`<button class="cb pic" data-v="${x.w}" aria-label="picture">${x.emo}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${exitRow(opt)}`,{say:''});
   if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say('Read the word. Then tap its picture.',{raw:1}),120);
   const fbk=$('#fbk');wireGph(mod);
   mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
@@ -748,7 +765,7 @@ function askBuild(title,opt,done,sk0){const p=P();let wrong=0,counted=false,retr
   const extra=shuf(['a','e','i','o','u','b','d','m','p','s','t','sh','ch','ck','ee','ai','oa','r','l','n'].filter(x=>!gs.includes(x))).slice(0,Math.min(4,8-gs.length));
   const tiles=shuf(gs.map((g,i)=>({g,i})).concat(extra.map(g=>({g,i:-1}))));
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Build this one.</p>':''}<div class="qrow"><span class="bigemo">${T.emo}</span><span class="dim2">Hear the word, then build it.</span></div>${hearIt(w)}
-   <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="rtiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+   <div class="planks">${gs.map((g,i)=>`<span class="plank" data-i="${i}"></span>`).join('')}</div><div class="rtiles">${tiles.map((t,k)=>`<button class="cb tile2" data-k="${k}">${t.g}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${exitRow(opt)}`,{say:''});
   setTimeout(()=>say(w,{raw:1,force:1,rate:.8}),150);
   const fbk=$('#fbk'),planks=[...mod.querySelectorAll('.plank')];
   mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const t=tiles[+b.dataset.k],ok=t.g===gs[at];
@@ -770,7 +787,7 @@ function askChain(title,opt,done){const p=P();let wrong=0,counted=false,retry=fa
   const ch=shuf([pr.to].concat(shuf(pool.filter(x=>x!==pr.to&&x!==pr.from)).slice(0,2)));
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2>${retry?'<p class="yes2">Your turn! Try this chain.</p>':''}<p class="dim2">Change one sound to make the new word.</p>
    <div class="chain"><div><span class="bigemo">${pr.a.emo}</span>${tileHtml(pr.a.w)}</div><span class="arrow">➜</span><div><span class="bigemo">${pr.b.emo}</span><div class="rword">${gb.map((g,i)=>i===pr.i?`<span class="gph slot" id="slot">?</span>`:`<span class="gph" data-g="${g}">${g==='e*'?'e':g}</span>`).join('')}</div></div></div>
-   <div class="rtiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+   <div class="rtiles">${ch.map(c=>`<button class="cb tile2" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${exitRow(opt)}`,{say:''});
   if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say(`This says ${pr.a.w}. Change one sound to make ${pr.b.w}.`,{raw:1}),150);
   wireGph(mod);const fbk=$('#fbk');
   mod.querySelectorAll('.tile2').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===pr.to;
@@ -792,7 +809,7 @@ function askSilly(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p));if(fi
  const ss=[];const seen=new Set();while(ss.length<3){const s1=sentence();if(!seen.has(s1.t)){seen.add(s1.t);ss.push(s1)}}let i=0,allFirst=true;const t0=performance.now();
  const one=()=>{const s1=ss[i];let tried=false;
   modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Story Scroll ${i+1} of 3: read it. Is it true, or silly?</p><div class="scroll">${s1.t.split(' ').map(w=>`<span class="sw">${esc(w)}</span>`).join(' ')}</div>
-   <div class="ch"><button class="cb" data-v="1">✅ True</button><button class="cb" data-v="0">🤪 Silly</button></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+   <div class="ch"><button class="cb" data-v="1">✅ True</button><button class="cb" data-v="0">🤪 Silly</button></div><div class="fb2" id="fbk" aria-live="polite"></div>${exitRow(opt)}`,{say:''});
   const fbk=$('#fbk');
   mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(tried)return;tried=true;const ok=(b.dataset.v==='1')===s1.ok;mod.querySelectorAll('.cb').forEach(x=>x.disabled=true);
    if(!ok)allFirst=false;
@@ -810,7 +827,7 @@ function askHeart(title,opt,done){const p=P(),fi=RSEQ.indexOf(frontier(p)),n=Mat
  let wrong=0,counted=false;const [w,tricky]=pick(HEART.slice(0,n)),ch=shuf([w].concat(HLOOK[w])),t0=performance.now();let over=false;
  const shown=w.replace(tricky,`<span class="heart">${tricky}</span>`);
  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2">Heart word! Listen, then tap the word you hear.</p>${hearIt(w)}
-  <div class="ch">${ch.map(c=>`<button class="cb hw" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  <div class="ch">${ch.map(c=>`<button class="cb hw" data-v="${c}">${c}</button>`).join('')}</div><div class="fb2" id="fbk" aria-live="polite"></div>${exitRow(opt)}`,{say:''});
  setTimeout(()=>say(`Find the word: ${w}.`,{raw:1,force:1}),150);const fbk=$('#fbk');
  mod.querySelectorAll('.cb').forEach(b=>b.onclick=async()=>{if(over)return;const v=b.dataset.v,ok=v===w;
   if(!counted){counted=true;track({cat:'read',skill:'r.heart',q:w,answer:w},ok,0,(performance.now()-t0)/1000,v,'heart word')}
@@ -824,7 +841,7 @@ function askRune(title,opt,done){const p=P();if(RSEQ.indexOf(frontier(p))<RSEQ.i
  const w=pick(RSK['r.big'].words),T=RW[w],cut=T.parts[0].length,t0=performance.now();let wrong=0,stage=0,over=false,counted=false;
  const letters=[...w];
  modal(`${opt.spr?img(opt.spr,opt.pal,'mspr'):''}<h2>${esc(title)}</h2><p class="dim2" id="rh">Magic rune! Tap between two letters to split the big word into two chunks.</p>
-  <div class="rune" id="rune">${letters.map((c,i)=>`<span class="rl">${c}</span>${i<letters.length-1?`<button class="cut" data-c="${i+1}" aria-label="split here"></button>`:''}`).join('')}</div><div id="rp"></div><div class="fb2" id="fbk" aria-live="polite"></div>${opt.cancel?'<div class="mrow"><button class="btn ghost" id="cx">Back away</button></div>':''}`,{say:''});
+  <div class="rune" id="rune">${letters.map((c,i)=>`<span class="rl">${c}</span>${i<letters.length-1?`<button class="cut" data-c="${i+1}" aria-label="split here"></button>`:''}`).join('')}</div><div id="rp"></div><div class="fb2" id="fbk" aria-live="polite"></div>${exitRow(opt)}`,{say:''});
  if(speakOn()&&p.learn.autoRead===true)setTimeout(()=>say('Magic rune! Tap between two letters to split the big word into two chunks.',{raw:1}),150);
  const fbk=$('#fbk');
  const toPics=()=>{stage=1;$('#rune').innerHTML=T.parts.map(x=>`<span class="chunk">${x}</span>`).join('<span class="dot">·</span>');$('#rh').textContent='Now read each chunk, then put them together. Which picture is it?';
@@ -877,7 +894,7 @@ function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
  if(id){const old=DB.profiles[id];notice(`<h2>Load ${esc(np.name)}'s save?</h2><p>The file has level ${np.level} and ${np.gems} gems. It will replace the ${esc(old.name)} on this computer (level ${old.level}, ${old.gems} gems).</p>`,[['Yes, load it',go],['Cancel',()=>show('title'),'ghost']])}else go()}catch(e){notice("<h2>Hmm, that file didn't work</h2><p>Pick a save file made by the Save game to file button.</p>",[['OK',()=>show('title')]])}};r.readAsText(f)}
 const GEAR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 const SCREENS={
- title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version 4.0</p>
+ title(){scr.innerHTML=`<section class="title"><h1>Max and<br>Ellie-Craft</h1><p class="by">A cave adventure designed by Max and Ellie · Version ${APPVER}</p>
   <div class="lineup">${['ellie','dragon','hog','unicorn','kitty','max'].map(n=>img(n)).join('')}</div>
   <h2>Who's playing?</h2><div class="players">${DB.order.map(id=>{const p=DB.profiles[id];return `<div class="pl"><button class="pbtn" data-id="${esc(id)}">${heroImg(p,'')}<span class="nm">${esc(p.name)}</span><span class="lv">Level ${p.level} · ${p.gems} gems</span></button><div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="btn ghost" data-set="${esc(id)}" style="flex:1">Learning settings</button><button class="btn ghost" data-gear="${esc(id)}" aria-label="Settings for ${esc(p.name)}" title="Settings">${GEAR.replace('margin-right:6px','')}</button></div></div>`}).join('')}</div>
   <form class="addp" id="addp"><input id="np" placeholder="New player name" maxlength="14" aria-label="New player name"><select id="npg" aria-label="Grade">${Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn">Add player</button></form><div class="addp"><label class="btn cy" for="lf" style="display:inline-flex;align-items:center">Load a save file</label><input type="file" id="lf" accept=".json,application/json" style="position:absolute;left:-9999px"></div>${(()=>{const u=getUndo();return u&&u.profile&&!DB.profiles[u.id]?`<div class="addp"><button class="btn ghost" id="undorm">Bring back ${esc(u.profile.name)} (removed today)</button></div>`:''})()}</section>`;
