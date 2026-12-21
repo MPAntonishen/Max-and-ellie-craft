@@ -51,6 +51,15 @@ const num=(a,b,m)=>{if(!(b>=a))bad(`${m}: was ${a}, now ${b}`)};
     for(let i=0;i<400;i++){const q=M.gen(s,'Max');const right=q.choices.filter(c=>val(c)===val(q.answer));if(right.length!==1)out.push(`${pre}/${k}: ${q.q} answer ${q.answer} choices ${q.choices}`);if(new Set(q.choices).size!==q.choices.length)out.push(`${pre}/${k}: duplicate choices ${q.choices}`);if(!q.steps||q.steps.length<1)out.push(`${pre}/${k}: no hints`);
      if(k==='story'&&s.max<=20&&(+q.answer>Math.max(20,s.max)))out.push(`${pre}/story too big ${q.q}`)}}}return out.slice(0,10)});
   r.forEach(x=>bad('generator: '+x));console.log('generators checked');await ctx.close()}
+ // every map in every area can be finished: Crystal and every monster reachable, the boss last
+ {const ctx=await b.newContext();const pg=await ctx.newPage();await pg.goto(PAGE);
+  const r=await pg.evaluate(()=>{const {AREAS,MAPSET,areaMap}=window.__MEC,out=[];for(const mode of ['rescue','battle'])for(const a of AREAS)for(let mi=0;mi<MAPSET[mode].length;mi++){
+   const g=areaMap(mode,a,mi).map(r=>[...r]);let sx,sy;g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){sx=x;sy=y;r[x]='.'}}));
+   let changed=true;while(changed){changed=false;const left=g.flat().filter(c=>/[1-5]/.test(c)).length,seen=new Set([sx+','+sy]),q=[[sx,sy]];
+    while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||seen.has(k)||'#t~oC'.includes(c)||(c==='5'&&left>1))continue;seen.add(k);if(/[1-5Bb=]/.test(c)){g[Y][X]=c==='='?'_':'.';changed=true}q.push([X,Y])}}}
+   const f=g.flat();if(mode==='battle'&&f.some(c=>/[1-5]/.test(c)))out.push(`${mode} ${a.id} map ${mi}`);
+   if(mode==='rescue'){const seen=new Set([sx+','+sy]),q=[[sx,sy]];let hit=false;while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||seen.has(k)||'#t~oC'.includes(c))continue;if(c==='H')hit=true;seen.add(k);q.push([X,Y])}}if(!hit)out.push(`${mode} ${a.id} map ${mi}: Crystal unreachable`)}}return out});
+  r.forEach(x=>bad('map can not be finished: '+x));console.log('maps checked');await ctx.close()}
  // reading challenges: each one opens, takes the right answer, and finishes
  {const ctx=await b.newContext();const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto(PAGE);
   const raw=fs.readFileSync(path.join(__dirname,'saves','v3.4-rich.json'),'utf8');await pg.evaluate(v=>{localStorage.clear();localStorage.setItem('maxellie.craft.v2',v)},raw);await pg.reload();

@@ -417,10 +417,14 @@ const AREAS=[
   bg:'#040a10',floor:['#28303a',['#323c48','#1f262e','#3a4655','#5a7080']],wall:['#56606b',['#646f7b','#4a535d'],'#3f4750','#8a96a3'],ore:['#7ff0ff','#ffffff'],glowOre:1,liq:['#3f8fbf','#5aa8d8','#d0f0ff'],amb:'glints',vig:'4,10,16',decor:['#bff8ff','#ffffff']}];
 const areaOf=id=>AREAS.find(a=>a.id===id)||AREAS[0];
 const areasOpen=p=>Math.min(AREAS.length,1+Math.max(0,(p.stage||1)-1)+(p.rescues||0));
-function areaMap(mode,a,mi=0){const i=AREAS.indexOf(a);let m=(MAPSET[mode][mi]||MAPSET[mode][0]).slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0)m=addPools(m,i);return m}
+function areaMap(mode,a,mi=0,noPools){const i=AREAS.indexOf(a);let m=(MAPSET[mode][mi]||MAPSET[mode][0]).slice();if(i===1||i===3)m=m.map(r=>[...r].reverse().join(''));if(i===2||i===3)m=m.reverse();if(mode==='battle'&&i>0&&!noPools)m=addPools(m,i);return m}
+/* can the kid still finish? walls, water/lava, opened chests and the boss (5) block the way; other monsters can be beaten, so they don't.
+   Every tile that isn't blocked must be reachable (all=true), or at least every monster, and the boss must sit next to a reachable tile. */
+function canFinish(g,sx,sy,all){const seen=new Set([sx+','+sy]),q=[[sx,sy]],B='#t~o5';while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||B.includes(c)||seen.has(k))continue;seen.add(k);q.push([X,Y])}}
+ const near=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>seen.has((x+dx)+','+(y+dy)));
+ return g.every((r,y)=>r.every((c,x)=>c==='5'?near(x,y):B.includes(c)||seen.has(x+','+y)||(!all&&!/[1-4]/.test(c))))}
 function addPools(m,seed){const g=m.map(r=>[...r]),H=g.length,W=g[0].length;let sx,sy;g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){sx=x;sy=y}}));
- const ok=()=>{const seen=new Set([sx+','+sy]),q=[[sx,sy]];while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,c=g[Y]?.[X],k=X+','+Y;if(c==null||'#t~'.includes(c)||seen.has(k))continue;seen.add(k);q.push([X,Y])}}
-  return g.every((r,y)=>r.every((c,x)=>'#t~'.includes(c)||seen.has(x+','+y)))};
+ const ok=()=>canFinish(g,sx,sy,true);
  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(g[y][x]!=='.'||Math.abs(x-sx)+Math.abs(y-sy)<3||((((x*73856093)^(y*19349663)^(seed*83492791))>>>0)%9)>0)continue;g[y][x]='~';if(!ok())g[y][x]='.'}
  return g.map(r=>r.join(''))}
 const PETS=[
@@ -548,7 +552,7 @@ function readDB(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 function snapKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SNAP))ks.push(k)}}catch(e){}return ks.sort().reverse()}
 DB=readDB();
 /* before any update changes the save, keep an untouched copy of it (newest 5 kept) */
-const APPVER='4.2',PRE='maxellie.craft.pre.';
+const APPVER='4.3',PRE='maxellie.craft.pre.';
 let preRaw=null;
 if(DB&&DB.profiles&&DB.appVer!==APPVER){preRaw={from:DB.appVer||'3.4 or older',db:JSON.parse(JSON.stringify(DB))};try{localStorage.setItem(PRE+today()+'.from-'+(DB.appVer||'3.4-or-older'),JSON.stringify(DB));const pk=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))pk.push(k)}pk.sort().reverse().slice(5).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 if(!DB||!DB.profiles||!Object.keys(DB.profiles).length)DB={profiles:{ellie:newProfile('Ellie','g1'),max:newProfile('Max','g3')},order:['ellie','max']};
@@ -1103,7 +1107,9 @@ function startWorld(mode,areaId){const p=P(),sv=p.adv[mode],area=areaOf(areaId||
  const okSave=sv&&(sv.area||'cave')===area.id&&Array.isArray(sv.g)&&sv.g.length===base.length&&sv.g.every((r,i)=>typeof r==='string'&&r.length===base[i].length);
  Wd={mode,area,mi,parts:[],g:(okSave?sv.g:base).map(r=>[...r]),face:okSave?sv.face||1:1,busy:false};Wd.h=Wd.g.length;Wd.w=Wd.g[0].length;
  Wd.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='P'){Wd.px=Wd.dx=x;Wd.py=Wd.dy=y;r[x]='.'}}));
- if(okSave){Wd.px=Wd.dx=sv.px;Wd.py=Wd.dy=sv.py}
+ if(okSave){Wd.px=Wd.dx=sv.px;Wd.py=Wd.dy=sv.py;
+  /* v4.3: older pool placement could trap a saved battle map (Amethyst Grotto). If it can't be finished, drain the added pools; beaten monsters stay beaten */
+  if(mode==='battle'&&!canFinish(Wd.g,Wd.px,Wd.py,false)){const raw=areaMap(mode,area,mi,true);Wd.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='~'&&raw[y][x]!=='~')r[x]='.'}))}}
  renderWorld();saveAdv();
  if(okSave)return toast(`Welcome back to the ${area.n}!`);
  const who=`<div class="who">${area.mon.map(m=>`<span>${img(m.spr,m.pal)}<small>${esc(m.n)}${m.boss?' (boss)':''}${m.by?' · by '+m.by:''}</small></span>`).join('')}</div>`;
@@ -1313,7 +1319,7 @@ async function win(){if(!B||B.won)return;B.won=true;const p=P(),lead=B.lead,n=R(
   if(left){renderWorld();return}const ar=Wd.area,was=areasOpen(p);p.stage++;p.adv.battle=null;save();Wd=null;const nu=areasOpen(p)>was?AREAS[was]:null;notice(`${img(ar.mon[4].spr,ar.mon[4].pal,'big')}<h2>${esc(ar.n)} cleared!</h2><p>You beat every monster gang. Next time they come back stronger: Stage ${p.stage}!</p>${nu?`<p style="color:var(--gold);font-weight:900">New area unlocked: ${esc(nu.n)}!</p>`:''}`,[['Back to camp',()=>show('camp')]])}]])}
 
 /* ---------- boot ---------- */
-window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB,RW,RSK,graphs,chainPairs,wordSet,setCur:id=>{cur=id},startBattle:n=>startBattle(n,Wd.px,Wd.py),B:()=>B,read:{askPassword,askBuild,askChain,askSilly,askHeart,askRune}};/* for tests/check.js */
+window.__MEC={CATS,gen,fixProfile,PRESETS,applyPreset,DB:()=>DB,RW,RSK,graphs,chainPairs,wordSet,setCur:id=>{cur=id},startBattle:n=>startBattle(n,Wd.px,Wd.py),B:()=>B,AREAS,MAPSET,areaMap,read:{askPassword,askBuild,askChain,askSilly,askHeart,askRune}};/* for tests/check.js */
 show('title');
 if(bootMsg)notice(bootMsg==='snap'?'<h2>We fixed a save problem</h2><p>The saved game on this computer was damaged, so we loaded the most recent daily backup. A copy of the damaged save was kept too.</p>':'<h2>We found a save problem</h2><p>The saved game on this computer could not be read. A copy was kept safe. Ask a grown-up to load a save file or backup code.</p>',[['OK',()=>{}]]);
 }
